@@ -257,6 +257,67 @@ class Authoring:
                 "visible_count":len(names),"complete_inventory":False,
                 "note":"Only currently rendered My flows rows. Search, filters, pagination and virtualization may hide other flows. No edits."}
 
+    def show_my_flows(self,confirm=False):
+        if not confirm:
+            fail("CONFIRM_REQUIRED","Explicit confirmation is required to select the PAD console Flows tab.")
+
+        root,meta=self._console()
+        hwnd=meta.get("hwnd")
+        pid=meta.get("pid")
+        process_created=meta.get("process_created")
+        if not isinstance(hwnd,int) or hwnd<=0 or not isinstance(pid,int) or pid<=0:
+            fail("CONSOLE_IDENTITY_INVALID","The PAD console HWND and PID could not be validated.")
+        if not isinstance(process_created,(int,float)) or process_created<=0:
+            fail("CONSOLE_IDENTITY_INVALID","The PAD console process creation time could not be validated.")
+
+        def grid_visible(console_root):
+            grids=candidates(console_root,"DataGrid","MyFlowsListGrid")
+            visible=[grid for grid in grids
+                     if not hasattr(grid,"is_visible") or grid.is_visible()]
+            return visible
+
+        if grid_visible(root):
+            return {"console_hwnd":hwnd,"grid_visible":True}
+
+        tabs=candidates(root,"TabItem","FlowsTab")
+        if len(tabs)!=1:
+            fail("UI_AMBIGUOUS","Expected exactly one visible FlowsTab control.")
+        tab=tabs[0]
+        if not tab.is_visible():
+            fail("CONTROL_UNAVAILABLE","The FlowsTab control is not visible.")
+        if not tab.is_enabled():
+            fail("CONTROL_UNAVAILABLE","The FlowsTab control is not enabled.")
+        tab_pid=safe(lambda:int(tab.element_info.process_id),0)
+        if tab_pid!=pid:
+            fail("CONTROL_PROCESS_MISMATCH","The FlowsTab control is not owned by the validated PAD console process.")
+
+        def identity_unchanged():
+            console_root,console_meta=self._console()
+            if (console_meta.get("hwnd")!=hwnd
+                    or console_meta.get("pid")!=pid
+                    or console_meta.get("process_created")!=process_created):
+                fail("CONSOLE_CHANGED","The PAD console process or window changed during navigation.")
+            if console_meta.get("title")!="Power Automate":
+                fail("CONSOLE_CHANGED","The PAD console title changed during navigation.")
+            return console_root
+
+        tab.iface_selection_item.Select()
+
+        def grid_observed():
+            console_root=identity_unchanged()
+            grids=grid_visible(console_root)
+            return grids[0] if grids else None
+
+        wait_for(grid_observed,7)
+        final_root,final_meta=self._console()
+        if (final_meta.get("hwnd")!=hwnd
+                or final_meta.get("pid")!=pid
+                or final_meta.get("process_created")!=process_created):
+            fail("CONSOLE_CHANGED","The PAD console process or window changed during navigation.")
+        if not grid_visible(final_root):
+            fail("POSTCONDITION_TIMEOUT","MyFlowsListGrid did not become visible.")
+        return {"console_hwnd":hwnd,"grid_visible":True}
+
     def reopen(self,name,dry_run,confirm):
         if not valid_flow_name(name):
             fail("INVALID_FLOW_NAME","Provide a valid flow name.")

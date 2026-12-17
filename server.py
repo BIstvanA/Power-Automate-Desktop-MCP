@@ -172,7 +172,7 @@ async def pad_get_capabilities() -> dict:
         "catalog_persistence_enabled": settings.catalog_persistence_enabled,
         "implemented": ["tool inventory", "offline knowledge search and action lookup", "semantic validation", "conditional flow outline", "UIA truncation reasons", "installation detection", "PAD window discovery", "UIA inspection", "supervised control interaction", "candidate catalog", "opt-in screenshot",
             "adaptive flow creation", "console-visible flow reopening", "lost-window recovery overview", "dialog inspection and supervised recovery", "five native action adapters", "visible flow inventory and validation",
-            "draft save request", "structured authoring", "opt-in run and stop requests", "explicit post-restart semantic execution reauthorization", "native category and action leaf discovery", "supervised discovered-action dialog authoring", "known output previews"],
+        "draft save request", "structured authoring", "opt-in run and stop requests", "explicit post-restart semantic execution reauthorization", "native category and action leaf discovery", "supervised discovered-action dialog authoring", "known output previews", "native PAD console My flows navigation"],
         "compatibility_mode": "adaptive", "tested_pad_version": TESTED_VERSION, "semantic_adapter_version": __version__, "knowledge_base": knowledge.status(), "execution_enabled": settings.semantic_execution_enabled,
         "supported_action_names": list(ADAPTERS),
         "not_supported": ["arbitrary flow CRUD", "native backup/restore", "full action schemas", "durable execution identity/logs/debugging", "selector management", "unrestricted autonomous authoring"],
@@ -220,6 +220,11 @@ async def pad_list_console_flows(query: str = "") -> dict:
     if len(query)>512:
         return {"ok":False,"error":{"code":"INVALID_QUERY","message":"Query must be 512 characters or fewer."}}
     return await worker.call("console_flows", author.list_console_flows, query)
+
+@mcp.tool()
+async def pad_show_my_flows(confirm: bool = False) -> dict:
+    """Select the PAD console Flows tab and verify My flows. Never opens a flow."""
+    return await worker.call("show_my_flows", author.show_my_flows, confirm)
 
 @mcp.tool()
 async def pad_reopen_flow(name: Short, dry_run: bool = True, confirm: bool = False) -> dict:

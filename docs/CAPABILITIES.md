@@ -8,6 +8,7 @@
 | Flow creation and structured five-step authoring | Live-tested on PAD 2.75.152.26342 |
 | Single-subflow action inventory and visible error validation | Live-tested |
 | Console-visible flow reopening | Implemented; live read-only row discovery and dry run verified; actual reopen not yet live-tested |
+| Native console My flows navigation | Implemented; select the verified PAD console Flows tab and verify MyFlowsListGrid; unit-tested; live Windows verification not yet claimed |
 | Native action dialog inspection/recovery | Implemented, mock-tested; live modal recovery not yet verified |
 | Native Save draft | PAD Saved draft status live-tested; reopen persistence not checked |
 | Protected semantic execution checkpoint + explicitly confirmed session restoration | Implemented and unit-tested with Windows DPAPI; end-to-end close/reopen/run not yet live verified. Defaults remain disabled. |
@@ -22,6 +23,12 @@
 See LIVE_TEST_20261215.md for actual evidence. Never interpret observed UI leaves as verified action schemas or runtime coverage. Default configuration is read-only and execution disabled. Local write rules stay in force.
 
 Adaptive compatibility uses live UIA checks across builds. pad_check_compatibility reports visible targets, not certification. Other builds have simulated coverage only.
+
+`pad_show_my_flows(confirm=true)` navigates the verified native `PAD.Console.Host.exe`
+console to its `FlowsTab` and verifies `MyFlowsListGrid` visibility. It does not open
+a flow or modify flow content. The call requires confirmation and rejects a changed
+console HWND, PID or process creation time. Live grid/virtualization coverage may vary
+by PAD build and console state.
 
 ## read-only diagnostics
 

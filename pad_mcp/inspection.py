@@ -5,7 +5,7 @@ GROUPS = {
     "designer_change": ("apply_ui_change reopen_flow create_flow add_action save_flow "
                         "create_flow_from_spec begin_discovered_action commit_discovered_action "
                         "cancel_discovered_action"),
-    "ui_navigation": "list_native_categories scan_action_library scan_native_action_batch",
+    "ui_navigation": "list_native_categories scan_action_library scan_native_action_batch show_my_flows",
     "local_state": "connect disconnect refresh_action_catalog recover_action_dialog",
     "screenshot": "get_screen",
     "inspection": ("get_version get_installed_version list_windows get_status get_active_window "
