@@ -1,0 +1,426 @@
+from mcp.server.fastmcp import FastMCP, Image
+from pydantic import Field
+from typing import Annotated
+from pad_mcp import __version__
+from pad_mcp.inspection import inventory, outline
+from pad_mcp.config import load_settings, configure_logging
+from pad_mcp.models import ControlRef, Selector, UIChange
+from pad_mcp.worker import Worker
+from pad_mcp.windows import Windows
+from pad_mcp.catalog import Catalog
+from pad_mcp.detection import installed
+from pad_mcp.authoring import Authoring, ActionSpec, FlowSpec, ADAPTERS, TESTED_VERSION
+from pad_mcp.library import NativeLibrary
+from pad_mcp.discovered import DiscoveredAuthoring, FieldBinding
+from pad_mcp.knowledge import KnowledgeBase
+from pad_mcp.kb_guard import KBGuard
+
+settings = load_settings()
+worker = Worker(settings, configure_logging())
+windows = Windows(settings)
+catalog = Catalog(windows, settings)
+author = Authoring(windows, settings)
+native_library = NativeLibrary(author)
+discovered = DiscoveredAuthoring(author,native_library)
+mcp = FastMCP("Power Automate MCP")
+mcp._mcp_server.version = __version__
+knowledge = KnowledgeBase()
+kb_guard = KBGuard(knowledge)
+author.guard = kb_guard
+
+async def guarded_call(guard, *args):
+    result = await worker.call(*args)
+    if result["ok"]:
+        result.update(guard)
+        data = result["data"]
+        if isinstance(data, dict):
+            evidence = data.get("semantic", data).get("kb_evidence")
+            if evidence is not None:
+                result["kb_evidence"] = evidence
+    return result
+Handle = Annotated[int, Field(gt=0)]
+Depth = Annotated[int, Field(ge=1, le=30)]
+Limit = Annotated[int, Field(ge=1, le=3000)]
+Short = Annotated[str, Field(min_length=1, max_length=512)]
+
+@mcp.tool()
+async def pad_tool_inventory(include_schemas: bool = False) -> dict:
+    """List registered tools, potential effects, settings and optional input schemas."""
+    return inventory(await mcp.list_tools(), settings, include_schemas)
+
+
+@mcp.tool()
+async def pad_inspect_flow(hwnd: Handle) -> dict:
+    """Read visible action order with tentative English conditional nesting. No edits."""
+    return await worker.call("inspect_flow", lambda: outline(author.inventory(hwnd)))
+
+
+@mcp.tool()
+async def pad_get_version() -> dict:
+    """Return server version."""
+    return {"ok": True, "version": __version__}
+
+@mcp.tool()
+async def pad_get_installed_version() -> dict:
+    """Detect installed PAD versions and running candidate processes."""
+    return await worker.call("installed", installed)
+
+@mcp.tool()
+async def pad_list_windows() -> dict:
+    """List visible PAD console and designer top-level windows."""
+    return await worker.call("windows", windows.list_windows)
+
+@mcp.tool()
+async def pad_connect(hwnd: Handle) -> dict:
+    """Connect to a specific PAD window without taking focus."""
+    return await worker.call("connect", windows.connect, hwnd)
+
+@mcp.tool()
+async def pad_disconnect() -> dict:
+    """Clear the connected window reference."""
+    return await worker.call("disconnect", windows.disconnect)
+
+@mcp.tool()
+async def pad_get_status() -> dict:
+    """Return connection state or timeout quarantine error."""
+    return await worker.call("status", windows.status)
+
+@mcp.tool()
+async def pad_get_active_window() -> dict:
+    """Check whether the foreground window belongs to PAD."""
+    return await worker.call("active", windows.active)
+
+@mcp.tool()
+async def pad_get_accessibility_tree(hwnd: Handle | None = None, depth: Depth | None = None, limit: Limit | None = None) -> dict:
+    """Read bounded live UIA metadata. Hidden controls may not be present."""
+    return await worker.call("tree", windows.tree, hwnd, depth, limit)
+
+@mcp.tool()
+async def pad_inspect_control(ref: ControlRef) -> dict:
+    """Revalidate and inspect a control reference returned by a live tree."""
+    return await worker.call("inspect", windows.inspect, ref)
+
+@mcp.tool()
+async def pad_inspect_ui(ref: ControlRef, depth: Depth | None = None, limit: Limit | None = None) -> dict:
+    """Inspect a bounded subtree rooted at a freshly observed control."""
+    return await worker.call("subtree", windows.subtree, ref, depth, limit)
+
+@mcp.tool()
+async def pad_find_control(selector: Selector, hwnd: Handle | None = None) -> dict:
+    """Find exact observed UIA name or automation ID; multiple matches are possible."""
+    return await worker.call("find", windows.find, selector, hwnd)
+
+@mcp.tool()
+async def pad_apply_ui_change(change: UIChange) -> dict:
+    """Dry-run or explicitly confirmed supervised designer UIA edit. Never use for production flows."""
+    if not change.dry_run:
+        revoke=await worker.call("invalidate_generic_change", author.revoke_for_window, change.target.hwnd)
+        if not revoke["ok"]:
+            return revoke
+    guard = kb_guard.check("pad_apply_ui_change", kind="selectors", query=change.target.automation_id or change.target.name)
+    if not guard["ok"]: return guard
+    return await guarded_call(guard, "change", windows.apply, change)
+
+@mcp.tool()
+async def pad_get_flow_metadata(hwnd: Handle | None = None) -> dict:
+    """Inspect window-level metadata only; does not determine native flow ID or dirty state."""
+    return await worker.call("metadata", windows.flow_metadata, hwnd)
+
+@mcp.tool()
+async def pad_observe_pane(ref: ControlRef) -> dict:
+    """Read candidate tree/list/data items from a caller-identified pane, not a complete flow inventory."""
+    return await worker.call("pane", windows.observe_items, ref, {"TreeItem","ListItem","DataItem"})
+
+@mcp.tool()
+async def pad_refresh_action_catalog(pane: ControlRef, category: Short) -> dict:
+    """Observe candidates from the selected installed designer pane. Category is supplied by caller."""
+    return await worker.call("catalog_refresh", catalog.refresh, pane, category)
+
+@mcp.tool()
+async def pad_search_actions(query: Annotated[str, Field(max_length=512)] = "", version: Short | None = None, limit: Annotated[int, Field(ge=1, le=500)] = 100) -> dict:
+    """Search previously observed candidates; not a complete PAD library."""
+    return await worker.call("catalog_search", catalog.search, query, version, limit)
+
+@mcp.tool()
+async def pad_list_action_categories() -> dict:
+    """List labels supplied by the caller during observed catalog refreshes."""
+    return await worker.call("catalog_categories", catalog.categories)
+
+@mcp.tool()
+async def pad_get_action_schema(dialog: ControlRef) -> dict:
+    """Inspect actual UIA fields and labels of a caller-identified dialog. Does not infer requiredness or defaults."""
+    return await worker.call("schema", catalog.schema, dialog)
+
+@mcp.tool()
+async def pad_get_screen(hwnd: Handle | None = None):
+    """Capture a foreground PAD window image only when locally enabled; may show sensitive content."""
+    result = await worker.call("screenshot", windows.screenshot, hwnd)
+    if not result["ok"]:
+        return result
+    return Image(data=result["data"], format="png")
+
+@mcp.tool()
+async def pad_check_compatibility(hwnd: Handle) -> dict:
+    """Inspect exact live designer controls without changing focus or flow state."""
+    return await worker.call("compatibility", author.compatibility, hwnd)
+
+@mcp.tool()
+async def pad_get_capabilities() -> dict:
+    """Report actual scope and limitations; no placeholder authoring tools."""
+    return {"version": __version__, "read_only": not settings.ui_write_enabled,
+        "screenshots_enabled": settings.screenshots_enabled,
+        "catalog_persistence_enabled": settings.catalog_persistence_enabled,
+        "implemented": ["tool inventory", "offline knowledge search and action lookup", "semantic validation", "conditional flow outline", "UIA truncation reasons", "installation detection", "PAD window discovery", "UIA inspection", "supervised control interaction", "candidate catalog", "opt-in screenshot",
+            "adaptive flow creation", "console-visible flow reopening", "lost-window recovery overview", "dialog inspection and supervised recovery", "five native action adapters", "visible flow inventory and validation",
+            "draft save request", "structured authoring", "opt-in run and stop requests", "explicit post-restart semantic execution reauthorization", "native category and action leaf discovery", "supervised discovered-action dialog authoring", "known output previews"],
+        "compatibility_mode": "adaptive", "tested_pad_version": TESTED_VERSION, "semantic_adapter_version": __version__, "knowledge_base": knowledge.status(), "execution_enabled": settings.semantic_execution_enabled,
+        "supported_action_names": list(ADAPTERS),
+        "not_supported": ["arbitrary flow CRUD", "native backup/restore", "full action schemas", "durable execution identity/logs/debugging", "selector management", "unrestricted autonomous authoring"],
+        "note": "Reopened flows do not automatically inherit execution provenance; explicit protected-checkpoint verification and reauthorization are available. Semantic adapters are adaptive. Five-step authoring and native Run were live-tested only on the stated baseline. Stop, durable run history and reopen persistence are not verified; discovered action leaves are not complete semantic schemas."}
+
+@mcp.tool()
+async def pad_health_check() -> dict:
+    """Read-only availability and worker state."""
+    return {"ok": not worker.quarantined, "quarantined": worker.quarantined,
+            "windows": await worker.call("health", windows.list_windows)}
+
+
+@mcp.tool()
+async def pad_list_authoring_actions() -> dict:
+    """List the five adaptive semantic action adapters, not the full PAD library."""
+    info = await worker.call("installed", installed)
+    versions = sorted({p["file_version"] for p in info.get("data", {}).get("process_candidates", [])
+                       if p.get("file_version") and p["process_name"].casefold()=="pad.designer.exe"})
+    return {"ok": True, "pad_version": versions[0] if len(versions)==1 else None,
+            "designer_versions": versions, "tested_pad_version": TESTED_VERSION,
+            "actions": [{"name": name, "parameters": list(data[2]), "optional_parameters": ["auto_close_seconds"] if name=="Display message" else []} for name,data in ADAPTERS.items()]}
+
+@mcp.tool()
+async def pad_get_recovery_state() -> dict:
+    """Identify PAD console/designers and dialog context after a window or session was lost."""
+    result=await worker.call("recovery_windows",windows.list_windows)
+    if not result["ok"]:
+        return result
+    entries=[]
+    for item in result["data"]:
+        if item["process_name"].casefold()=="pad.designer.exe":
+            context=await worker.call("recovery_dialog",discovered.inspect_dialog,item["hwnd"])
+            entries.append({"hwnd":item["hwnd"],"title":item["title"],
+                            "minimized":item["minimized"],
+                            "dialog":context.get("data") if context["ok"] else None,
+                            "dialog_error":context.get("error")})
+        elif item["process_name"].casefold()=="pad.console.host.exe":
+            entries.append({"hwnd":item["hwnd"],"title":item["title"],
+                            "minimized":item["minimized"],"type":"console"})
+    return {"ok":True,"windows":entries,"note":"Read-only live state. Dialog inspection; closed flows are not in the window list. For visible saved flows use pad_list_console_flows and pad_reopen_flow."}
+
+@mcp.tool()
+async def pad_list_console_flows(query: str = "") -> dict:
+    """List currently visible PAD My flows names without changing the console; incomplete for virtualized grids."""
+    if len(query)>512:
+        return {"ok":False,"error":{"code":"INVALID_QUERY","message":"Query must be 512 characters or fewer."}}
+    return await worker.call("console_flows", author.list_console_flows, query)
+
+@mcp.tool()
+async def pad_reopen_flow(name: Short, dry_run: bool = True, confirm: bool = False) -> dict:
+    """Find and open an existing exact flow in the native console; never creates or edits it."""
+    return await worker.call("reopen_flow", author.reopen, name, dry_run, confirm)
+
+@mcp.tool()
+async def pad_inspect_action_dialog(hwnd: Handle) -> dict:
+    """Inspect an action dialog after interrupted authoring, even if the previous pending record was lost."""
+    return await worker.call("inspect_action_dialog", discovered.inspect_dialog, hwnd)
+
+@mcp.tool()
+async def pad_recover_action_dialog(hwnd: Handle, expected_title: Short,
+                                    dry_run: bool = True, confirm: bool = False) -> dict:
+    """Reattach to one exactly named action dialog; never restores automatic execution eligibility."""
+    return await worker.call("recover_action_dialog", discovered.recover_dialog,
+                             hwnd, expected_title, dry_run, confirm)
+
+@mcp.tool()
+async def pad_create_flow(name: Short, dry_run: bool = True, confirm: bool = False) -> dict:
+    """Create a named disposable desktop flow through the native PAD console."""
+    guard = kb_guard.check("pad_create_flow")
+    if not guard["ok"]: return guard
+    return await guarded_call(guard, "create_flow", author.create, name, dry_run, confirm)
+
+@mcp.tool()
+async def pad_get_flow_actions(hwnd: Handle) -> dict:
+    """Inspect the visible native action sequence and count; single-subflow only."""
+    return await worker.call("flow_actions", author.inventory, hwnd)
+
+@mcp.tool()
+async def pad_add_action(hwnd: Handle, action: ActionSpec, dry_run: bool = True, confirm: bool = False,
+                         expected_count: int | None = None) -> dict:
+    """Append one adaptive native action; verify the sequence after saving its dialog."""
+    guard = kb_guard.check("pad_add_action", actions=[action.action])
+    if not guard["ok"]: return guard
+    return await guarded_call(guard, "add_action", author.add, hwnd, action, dry_run, confirm, expected_count)
+
+@mcp.tool()
+async def pad_validate_flow(hwnd: Handle) -> dict:
+    """Inspect visible errors and semantic evidence. Check passes_semantic_checks before proceeding."""
+    return await worker.call("validate_flow", author.audit, hwnd)
+
+@mcp.tool()
+async def pad_save_flow(hwnd: Handle, dry_run: bool = True, confirm: bool = False) -> dict:
+    """Invoke native Save draft; never publish. Does not claim durable persistence."""
+    guard = kb_guard.check("pad_save_flow")
+    if not guard["ok"]: return guard
+    return await guarded_call(guard, "save_flow", author.save, hwnd, dry_run, confirm)
+
+@mcp.tool()
+async def pad_restore_execution_eligibility(hwnd: Handle, dry_run: bool = True,
+                                            confirm: bool = False) -> dict:
+    """Explicitly reauthorize a saved semantic flow after restart, checking DPAPI-protected evidence, exact live UI fingerprint, PAD version and runtime opt-in. Never runs it."""
+    return await worker.call("restore_execution", author.restore_execution, hwnd, dry_run, confirm)
+
+
+@mcp.tool()
+async def pad_get_execution_status(hwnd: Handle) -> dict:
+    """Observe designer status; no durable execution identity or run history."""
+    return await worker.call("execution_status", author.execution_status, hwnd)
+
+@mcp.tool()
+async def pad_run_flow(hwnd: Handle, dry_run: bool = True, confirm: bool = False) -> dict:
+    """Request native Run for a flow created and authored in this session; local opt-in required."""
+    guard = kb_guard.check("pad_run_flow")
+    if not guard["ok"]: return guard
+    return await guarded_call(guard, "run_flow", author.execution, hwnd, "run", dry_run, confirm)
+
+@mcp.tool()
+async def pad_stop_flow(hwnd: Handle, dry_run: bool = True, confirm: bool = False) -> dict:
+    """Request native Stop when an active designer execution is evidenced; local opt-in required."""
+    return await worker.call("stop_flow", author.execution, hwnd, "stop", dry_run, confirm)
+
+@mcp.tool()
+async def pad_create_flow_from_spec(spec: FlowSpec, dry_run: bool = True, confirm: bool = False,
+                                    existing_hwnd: Handle | None = None) -> dict:
+    """Create or complete an exact named flow with a structured action sequence. Never executes it."""
+    from pad_mcp.semantic import validate, PadError
+    try:
+        guard = validate(knowledge, spec.actions)
+    except PadError as exc:
+        return {"ok": False, "error": {"code": exc.code, "message": exc.message}}
+    if not guard["ok"]: return guard
+    if dry_run:
+        return {**guard, "dry_run": True, "name": spec.name,
+                "actions": [a.action for a in spec.actions], "save_draft": spec.save_draft}
+    if not confirm:
+        return {"ok":False,"error":{"code":"CONFIRM_REQUIRED","message":"Explicit confirmation required."}}
+    if existing_hwnd is None:
+        result=await worker.call("plan_create", author.create, spec.name, False, True)
+    else:
+        result=await worker.call("plan_inventory", author.inventory, existing_hwnd)
+    if not result["ok"]:
+        return result
+    state=result["data"]
+    hwnd=state["hwnd"]
+    observed=[x["action"] for x in state["actions"]]
+    if state["title"] != "Power Automate | "+spec.name or not state["complete_single_subflow"] or observed:
+        return {"ok":False,"hwnd":hwnd,"error":{"code":"PLAN_REQUIRES_EMPTY_FLOW",
+            "message":"Use the exact named empty flow; existing action parameters are not assumed."}}
+    for i,action in enumerate(spec.actions):
+        result=await worker.call("plan_add", author.add, hwnd, action, False, True, i)
+        if not result["ok"]:
+            return {"ok":False,"hwnd":hwnd,"last_verified_action_count":i,"failed_action":action.action,
+                    "error":result["error"],"note":"Inspect the partial flow before resuming; no automatic replay."}
+        state=result["data"]
+    if spec.save_draft:
+        result=await worker.call("plan_save", author.save, hwnd, False, True)
+        if not result["ok"]:
+            return {"ok":False,"hwnd":hwnd,"last_verified_action_count":len(spec.actions),"error":result["error"]}
+        state=result["data"]
+    return {**guard,"authored":True,"executed":False,"data":state}
+
+
+@mcp.tool()
+async def pad_list_native_categories(hwnd: Handle, confirm: bool = False) -> dict:
+    """Clear action search and observe installed native categories in a named designer."""
+    return await worker.call("native_categories", native_library.list_categories, hwnd, confirm)
+
+@mcp.tool()
+async def pad_scan_action_library(hwnd: Handle, category_id: Short, confirm: bool = False) -> dict:
+    """Expand one observed native category and its nested groups; collect exact action leaf IDs. Does not insert actions."""
+    return await worker.call("scan_native_category", native_library.scan_category, hwnd, category_id, confirm)
+
+@mcp.tool()
+async def pad_search_native_actions(query: str = "", offset: int = 0, limit: int = 100) -> dict:
+    """Search and paginate the session's observed native action inventory, not inferred semantic schemas."""
+    if offset<0 or not 1<=limit<=500 or len(query)>512:
+        return {"ok":False,"error":{"code":"INVALID_RANGE","message":"Use nonnegative offset, limit 1-500 and a short query."}}
+    return await worker.call("search_native_library", native_library.search, query, offset, limit)
+
+@mcp.tool()
+async def pad_read_test_outputs(hwnd: Handle, confirm: bool = False) -> dict:
+    """Observe only the four known test variable previews in the native Variables pane."""
+    return await worker.call("read_test_outputs", author.read_test_outputs, hwnd, confirm)
+
+
+@mcp.tool()
+async def pad_scan_native_action_batch(hwnd: Handle, category_ids: list[Short], confirm: bool = False) -> dict:
+    """Scan 1-5 distinct observed native categories; use pad_search_native_actions to page the session cache."""
+    if not 1<=len(category_ids)<=5 or len(set(category_ids))!=len(category_ids):
+        return {"ok":False,"error":{"code":"INVALID_BATCH","message":"Supply 1-5 distinct observed category IDs."}}
+    return await worker.call("scan_native_batch", native_library.scan_batch, hwnd, category_ids, confirm)
+
+
+@mcp.tool()
+async def pad_begin_discovered_action(hwnd: Handle, category_id: Short, action_id: Short,
+                                      dry_run: bool = True, confirm: bool = False) -> dict:
+    """Begin insertion of an exact observed native leaf; a no-dialog action may insert immediately."""
+    guard = kb_guard.check("pad_begin_discovered_action", actions=[action_id])
+    if not guard["ok"]: return guard
+    return await guarded_call(guard, "begin_discovered", discovered.begin, hwnd, category_id, action_id, dry_run, confirm)
+
+@mcp.tool()
+async def pad_commit_discovered_action(hwnd: Handle, bindings: list[FieldBinding],
+                                       dry_run: bool = True, confirm: bool = False) -> dict:
+    """Configure supported observed fields and save the pending native action dialog. Does not grant execution."""
+    if len(bindings)>40:
+        return {"ok":False,"error":{"code":"TOO_MANY_FIELDS","message":"At most 40 explicit field bindings."}}
+    guard = kb_guard.check("pad_commit_discovered_action")
+    if not guard["ok"]: return guard
+    return await guarded_call(guard, "commit_discovered", discovered.commit, hwnd, bindings, dry_run, confirm)
+
+@mcp.tool()
+async def pad_cancel_discovered_action(hwnd: Handle, dry_run: bool = True, confirm: bool = False) -> dict:
+    """Cancel the exact pending action dialog and verify the visible sequence is unchanged."""
+    return await worker.call("cancel_discovered", discovered.cancel, hwnd, dry_run, confirm)
+
+@mcp.tool()
+async def pad_kb_search(query: str, kind: str = "actions", limit: int = 8) -> dict:
+    """Search documented PAD actions, UI selectors, or syntax without changing PAD."""
+    return knowledge.search(query, kind, limit)
+
+
+@mcp.tool()
+async def pad_kb_get_action(action_id: str) -> dict:
+    """Retrieve a PAD action knowledge record, including its verification limitations."""
+    return knowledge.action(action_id)
+
+
+if __name__ == "__main__":
+    import argparse
+    import asyncio
+    import json
+    parser = argparse.ArgumentParser(description="Power Automate MCP")
+    parser.add_argument("--list-tools", action="store_true", help="Export all registered MCP tool schemas as JSON")
+    args = parser.parse_args()
+    if args.list_tools:
+        print(json.dumps({"tools": [tool.model_dump(mode="json", by_alias=True, exclude_none=True)
+                                    for tool in asyncio.run(mcp.list_tools())]}, ensure_ascii=True))
+    else:
+        import sys
+        import anyio
+        from mcp.server.stdio import stdio_server
+
+        async def serve():
+            # Keep the original stream alive for PyInstaller's final stdout flush.
+            sys.stdout.reconfigure(encoding="utf-8")
+            async with stdio_server(stdout=anyio.wrap_file(sys.stdout)) as streams:
+                server = mcp._mcp_server
+                await server.run(*streams, server.create_initialization_options())
+
+        anyio.run(serve)

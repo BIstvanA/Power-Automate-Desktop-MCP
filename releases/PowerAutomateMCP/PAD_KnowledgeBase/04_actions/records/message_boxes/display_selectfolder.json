@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.d62d1f0b7f878d6fc1ac",
+  "pad_automation_id": "Display.SelectFolder",
+  "display_name": "Display select folder dialog",
+  "category_name": "Message boxes",
+  "catalog_description": "Displays the select folder dialog and prompts the user to select a folder",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "Display select folder dialog",
+  "initially_visible_fields": [
+    {
+      "label": "Dialog description",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The description of the select folder dialog For example, \"Please select the folder into which you wish to copy the files\"",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Initial folder",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The initial folder to open. This will be the default folder unless the user picks a new one",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The selected folder",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The text of the button pressed. The user will automatically be given the choice of OK or Cancel",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "initially_visible_boolean_options": [
+    {
+      "label": "Keep folder selection dialog always on top:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Specify whether the folder selection dialog should always remain on top of all other windows",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    }
+  ],
+  "output_variables": [
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The selected folder",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The text of the button pressed. The user will automatically be given the choice of OK or Cancel",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "error_handling": [
+    {
+      "ui_automation_id": "ExceptionHandlingToggleButton",
+      "label": "On error",
+      "details_inspected": false
+    }
+  ],
+  "selectors": {
+    "action_tree_automation_id": "Display.SelectFolder",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch029_evidence.json"
+  ],
+  "observed_at": "2026-12-17T09:25:32.8235939Z",
+  "version_is_execution_requirement": false
+}

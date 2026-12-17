@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "144",
+  "category": "Azure",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.e097ace84290d3537f29",
+      "pad_automation_id": "Azure.StartVirtualMachine",
+      "name": "Start virtual machine",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_startvirtualmachine.json",
+      "fields": 2,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.e46ca18c6264bb8a068d",
+      "pad_automation_id": "Azure.ShutDownVirtualMachine",
+      "name": "Shut down virtual machine",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_shutdownvirtualmachine.json",
+      "fields": 2,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.e64e4bc1897022dcbb7b",
+      "pad_automation_id": "Azure.CreateSnapshot",
+      "name": "Create snapshot",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_createsnapshot.json",
+      "fields": 6,
+      "toggles": 0,
+      "dialog_cancelled": true
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 3,
+  "blocked": 0,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

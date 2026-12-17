@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.effb1b9e19965b04a886",
+  "pad_automation_id": "FTP.SynchronizeDirectory",
+  "display_name": "Synchronize directories",
+  "category_name": "FTP",
+  "catalog_description": "Synchronize the files and subdirectories of a given folder with a given remote FTP directory",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "Synchronize directories",
+  "initially_visible_fields": [
+    {
+      "label": "Local folder",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "Name of the local folder to be synchronized",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Time difference in hours",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "Time difference in hours of the remote server in case it operates on a different Time Zone.",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Time difference in minutes",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "Time difference in minutes of the remote server in case it operates on a different Time Zone.",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "List of files that initially existed in the source and after the synchronization process were added to the target.",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "List of files that initially existed in both the source and the target and after the synchronization process were added to the target.",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "List of files that initially existed in the target directory and after the synchronization process were deleted.",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "initially_visible_boolean_options": [
+    {
+      "label": "Delete if source is absent:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "This option will delete a file or folder which exists in the target directory and not the source.",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    },
+    {
+      "label": "Include subdirectories:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "This option will include subdirectories in the synchronization process.",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    },
+    {
+      "label": "Time difference ahead:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Specify whether the server's time zone is ahead or not.",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    }
+  ],
+  "output_variables": [
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "List of files that initially existed in the source and after the synchronization process were added to the target.",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "List of files that initially existed in both the source and the target and after the synchronization process were added to the target.",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "List of files that initially existed in the target directory and after the synchronization process were deleted.",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "error_handling": [
+    {
+      "ui_automation_id": "ExceptionHandlingToggleButton",
+      "label": "On error",
+      "details_inspected": false
+    }
+  ],
+  "selectors": {
+    "action_tree_automation_id": "FTP.SynchronizeDirectory",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch076_evidence.json"
+  ],
+  "observed_at": "2026-12-17T09:50:25.8482459Z",
+  "version_is_execution_requirement": false
+}

@@ -1,0 +1,169 @@
+{
+  "phase": "05",
+  "batch": "002",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 10,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.d98dba3fcea15c5238d5",
+      "pad_automation_id": "Word.FindAndReplaceWord",
+      "display_name": "Find and replace words in Word document",
+      "category_name": "Word",
+      "source_record": "04_actions/records/word/word_findandreplaceword.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "All Matches:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Whether to find/ and replace text in all the matching occurrences found or in the first matching occurrence only",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Use wildcards:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Whether to use wildcards for the text to find",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Match case:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Whether to search for case-sensitive data",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Match whole words only:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Whether to search for words that are the same as the specified text",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.cf9e381efe64888c1f8c",
+      "pad_automation_id": "Excel.FindAndReplace",
+      "display_name": "Find and replace cells in Excel worksheet",
+      "category_name": "Excel",
+      "source_record": "04_actions/records/excel/excel_findandreplace.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "All matches:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to find/replace text in all the matching cells found or in the first matching cell only",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Match case:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to search for case-sensitive data",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Match entire cell contents:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to search for cells that contain just the specified text",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.effb1b9e19965b04a886",
+      "pad_automation_id": "FTP.SynchronizeDirectory",
+      "display_name": "Synchronize directories",
+      "category_name": "FTP",
+      "source_record": "04_actions/records/ftp/ftp_synchronizedirectory.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Delete if source is absent:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "This option will delete a file or folder which exists in the target directory and not the source.",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Include subdirectories:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "This option will include subdirectories in the synchronization process.",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Time difference ahead:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the server's time zone is ahead or not.",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}

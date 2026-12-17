@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.f0eb5b7e64d29ac5a809",
+  "pad_automation_id": "Variables.IncreaseVariable",
+  "display_name": "Increase variable",
+  "category_name": "Variables",
+  "catalog_description": "Increase the value of a variable by a specific amount",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "Increase variable",
+  "initially_visible_fields": [
+    {
+      "label": "Variable name",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The numeric value to increase",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Increase by",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "A numeric value, or a previously created variable containing one, to increase the variable by",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "initially_visible_boolean_options": [],
+  "output_variables": [],
+  "error_handling": [],
+  "selectors": {
+    "action_tree_automation_id": "Variables.IncreaseVariable",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch003_evidence.json"
+  ],
+  "observed_at": "2026-12-17T08:58:38.8169258Z",
+  "version_is_execution_requirement": false
+}

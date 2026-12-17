@@ -1,0 +1,5 @@
+﻿# Dynamic environment discovery
+Run Discover_Environment.ps1 from the 01_environment directory at the beginning of a new machine/session and after PAD restart, update, display change or user/session change. Use -NoWrite for inspection without updating cache. The script resolves its own directory; no machine-specific path is required.
+Runtime JSON is replaceable and must never be treated as portable knowledge. Do not distribute runtime/ or raw machine evidence. Resolve window handles and process IDs immediately before interaction. Never use cached coordinates as selectors.
+Match active executable version against versions/; exact match is only a candidate, not proof of compatibility. Unknown or ambiguous version requires targeted inspection. Windows culture is not PAD language. Verify locale-sensitive controls before use. Component presence is not operational capability. Monitor DPI may be virtualized; use element bounds and window DPI where appropriate.
+If PAD is closed, installed package candidates are recorded but active version remains unknown. Do not launch automatically. Discovery is read-only except for local cache files.

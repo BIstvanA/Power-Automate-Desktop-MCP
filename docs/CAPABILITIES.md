@@ -1,0 +1,44 @@
+# Capability matrix
+
+| Feature | Implementation status |
+|---|---|
+| PAD installation/process detection, console/designer connection | Implemented |
+| UIA tree, exact selector search, stale references | Implemented |
+| Scoped UI changes and screenshots | Experimental, opt-in |
+| Flow creation and structured five-step authoring | Live-tested on PAD 2.75.152.26342 |
+| Single-subflow action inventory and visible error validation | Live-tested |
+| Console-visible flow reopening | Implemented; live read-only row discovery and dry run verified; actual reopen not yet live-tested |
+| Native action dialog inspection/recovery | Implemented, mock-tested; live modal recovery not yet verified |
+| Native Save draft | PAD Saved draft status live-tested; reopen persistence not checked |
+| Protected semantic execution checkpoint + explicitly confirmed session restoration | Implemented and unit-tested with Windows DPAPI; end-to-end close/reopen/run not yet live verified. Defaults remain disabled. |
+| Native execution | Run invoked and actual output values verified on a five-step flow; opt-in and same-session provenance required |
+| Stop | Integrated; not live-tested |
+| Native action discovery | 46 observed native categories, 448 action leaves across live batches; hidden/virtualized items and cloud connectors not certified |
+| Generic native dialog insertion | Live-tested Create new list with native defaults; text/combo/toggle bindings integrated, broader field and action testing pending |
+| All action parameter schemas and autonomous arbitrary action authoring | Not verified; five semantic adapters only |
+| Complex blocks, selector capture, subflows, native backup/restore, publish/import/export | Unsupported as semantic adapters |
+| Durable execution IDs/logs/debugging | Unsupported |
+
+See LIVE_TEST_20261215.md for actual evidence. Never interpret observed UI leaves as verified action schemas or runtime coverage. Default configuration is read-only and execution disabled. Local write rules stay in force.
+
+Adaptive compatibility uses live UIA checks across builds. pad_check_compatibility reports visible targets, not certification. Other builds have simulated coverage only.
+
+## read-only diagnostics
+
+- Call pad_tool_inventory() to compare tool effects with current flags. Set
+  include_schemas=true for input schemas. Classifications never grant permission.
+- Call pad_inspect_flow(hwnd) with a designer handle from pad_list_windows.
+  Indentation estimates English If/Else if/Else/End nesting from visible labels.
+  Review warnings and visible counts. Localized labels, other blocks and hidden rows
+  can defeat the estimate. Action titles may contain user data. Do not log them.
+- pad_get_accessibility_tree now reports effective limits and reasons for partial
+  results. Hidden or virtualized entries may still be missing.
+- Synthetic coverage only for the outline. No new execution privileges or adapters.
+  Restart the source server or open the Windows package after setup.
+
+
+## Offline action reference
+
+Use pad_kb_search with a query such as "Launch Excel". Pass the returned action_id to pad_kb_get_action for observed fields and limitations. Both tools work without opening PAD. Results describe observations only and confer no execution permissions.
+
+The knowledge_base field in pad_get_capabilities reports availability and counts. Use pad_kb_search with kind set to actions, selectors or syntax. Structured plans check parameter constraints and variable references. Save and Run require matching semantic evidence. A changed build can invalidate previous checkpoint eligibility. Keep writes and execution disabled until specifically authorized.

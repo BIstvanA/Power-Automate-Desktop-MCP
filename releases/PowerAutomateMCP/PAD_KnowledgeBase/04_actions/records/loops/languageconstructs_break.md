@@ -1,0 +1,1 @@
+﻿# Exit loop  **Documentation:** Catalog-only; configuration uninspected.  **Observed catalog description:** Terminates the loop and the flow resumes at the next action or statement following the loop  Structural action intentionally not double-clicked to avoid inserting into the sandbox. No execution testing. 

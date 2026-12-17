@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+config/local.json
+**/.codex/config.toml
+*.pyc
+*.log
+build/
+portable/
+
+# Keep the release package config in Git; exclude machine-local settings elsewhere.
+!/releases/PowerAutomateMCP/config/local.json
+.build-venv/
+
+/PADmcpGithub.zip

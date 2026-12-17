@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.839c9961fb69e28b9374",
+  "pad_automation_id": "Variables.FilterList",
+  "display_name": "Filter list",
+  "category_name": "Variables",
+  "catalog_description": "Filters the items of a list based on the applied rules",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "Filter list",
+  "initially_visible_fields": [
+    {
+      "label": "List to filter",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The variable that contains the list to filter",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The filtered list containing only the items that match the filter conditions",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "initially_visible_boolean_options": [
+    {
+      "label": "Ignore text case while filtering:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Specifies whether to perform case-insensitive comparison of text while filtering list items. Applies to: Equal to, Not equal to, Contains, Does not contain, Starts with, Does not start with, Ends with, Does not end with.",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    }
+  ],
+  "output_variables": [
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The filtered list containing only the items that match the filter conditions",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "error_handling": [
+    {
+      "ui_automation_id": "ExceptionHandlingToggleButton",
+      "label": "On error",
+      "details_inspected": false
+    }
+  ],
+  "selectors": {
+    "action_tree_automation_id": "Variables.FilterList",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch002_evidence.json"
+  ],
+  "observed_at": "2026-12-17T08:58:12.4799298Z",
+  "version_is_execution_requirement": false
+}

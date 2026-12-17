@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.37b7b1d24dc0be70fd60",
+  "pad_automation_id": "LanguageConstructs.While",
+  "display_name": "Loop condition",
+  "category_name": "Loops",
+  "catalog_description": "Iterates a block of actions as long as a specified condition proves to be true",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "Loop condition",
+  "initially_visible_fields": [
+    {
+      "label": "First operand",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "Enter a value name defined by a previous action, text, number or expression to compare with the second operand.",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Second operand",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "Enter a value name produced by a previous action, text, number or expression to compare with the first operand.",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "initially_visible_boolean_options": [],
+  "output_variables": [],
+  "error_handling": [],
+  "selectors": {
+    "action_tree_automation_id": "LanguageConstructs.While",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch008_evidence.json"
+  ],
+  "observed_at": "2026-12-17T09:10:28.2913819Z",
+  "version_is_execution_requirement": false
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "090",
+  "category": "Excel",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.1821a16307722fe0e4a6",
+      "pad_automation_id": "Excel.GetTableRange",
+      "name": "Get table range from Excel worksheet",
+      "status": "blocked",
+      "json_path": "04_actions/records/excel/excel_gettablerange.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    },
+    {
+      "action_id": "pad.action.184d947634842b56fa32",
+      "pad_automation_id": "Excel.Attach",
+      "name": "Attach to running Excel",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/excel/excel_attach.json",
+      "fields": 1,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.1c3a5f5ec30afab4a45a",
+      "pad_automation_id": "Excel.CopyExcelWorksheet",
+      "name": "Copy Excel worksheet",
+      "status": "blocked",
+      "json_path": "04_actions/records/excel/excel_copyexcelworksheet.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 1,
+  "blocked": 2,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

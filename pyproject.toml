@@ -1,0 +1,20 @@
+[project]
+name = "power-automate-mcp"
+dynamic = ["version"]
+requires-python = ">=3.11"
+description = "Windows PAD native UIA inspection and supervised authoring MCP"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["windows: requires Windows and a running PAD UI", "mcp: requires installed MCP SDK"]
+
+[tool.setuptools]
+packages = ["pad_mcp"]
+py-modules = ["server"]
+
+[tool.setuptools.dynamic]
+version = {attr = "pad_mcp.__version__"}
+
+[tool.setuptools.package-data]
+pad_mcp = ["compatibility.json"]

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.b64476c6652cce7b3e8f",
+  "pad_automation_id": "WebAutomation.Focus",
+  "display_name": "Focus text field on web page",
+  "category_name": "Browser automation",
+  "catalog_description": "Set the focus on an input element of a web page and scroll it into view",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "Focus text field on web page",
+  "initially_visible_fields": [],
+  "initially_visible_boolean_options": [],
+  "output_variables": [],
+  "error_handling": [
+    {
+      "ui_automation_id": "ExceptionHandlingToggleButton",
+      "label": "On error",
+      "details_inspected": false
+    }
+  ],
+  "selectors": {
+    "action_tree_automation_id": "WebAutomation.Focus",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch129_evidence.json"
+  ],
+  "observed_at": "2026-12-17T10:28:38.5311063Z",
+  "version_is_execution_requirement": false
+}

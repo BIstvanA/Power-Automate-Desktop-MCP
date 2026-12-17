@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.f7254edf05e84915a86f",
+  "pad_automation_id": "Access.LaunchAccess",
+  "display_name": "Launch Access",
+  "category_name": "Access",
+  "catalog_description": "Launches an Access database",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "Launch Access",
+  "initially_visible_fields": [
+    {
+      "label": "Database path",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The full path of the Access database to open.",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The specific Access instance for use with later Access actions. This allows the user to specify which of the potentially several Access documents to access.",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "initially_visible_boolean_options": [
+    {
+      "label": "User interaction mode:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Specify if the Access instance allows user interaction. This mode keeps the application running after the flow closes and permits user interaction alongside automation but may cause popups and errors requiring user attention.",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    },
+    {
+      "label": "Make instance visible:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Specify whether to make the Access window visible or hide it.",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    }
+  ],
+  "output_variables": [
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The specific Access instance for use with later Access actions. This allows the user to specify which of the potentially several Access documents to access.",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "error_handling": [
+    {
+      "ui_automation_id": "ExceptionHandlingToggleButton",
+      "label": "On error",
+      "details_inspected": false
+    }
+  ],
+  "selectors": {
+    "action_tree_automation_id": "Access.LaunchAccess",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch056_evidence.json"
+  ],
+  "observed_at": "2026-12-17T09:38:43.7441186Z",
+  "version_is_execution_requirement": false
+}

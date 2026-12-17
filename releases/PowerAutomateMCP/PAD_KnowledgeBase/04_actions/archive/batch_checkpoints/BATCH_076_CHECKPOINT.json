@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "076",
+  "category": "FTP",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.c258b757335e07d4c7a8",
+      "pad_automation_id": "FTP.DownloadFolders",
+      "name": "Download folder(s) from FTP",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/ftp/ftp_downloadfolders.json",
+      "fields": 2,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.d9f5d57bfae972adb570",
+      "pad_automation_id": "FTP.CloseConnection",
+      "name": "Close connection",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/ftp/ftp_closeconnection.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.effb1b9e19965b04a886",
+      "pad_automation_id": "FTP.SynchronizeDirectory",
+      "name": "Synchronize directories",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/ftp/ftp_synchronizedirectory.json",
+      "fields": 6,
+      "toggles": 3,
+      "dialog_cancelled": true
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 3,
+  "blocked": 0,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "146",
+  "category": "AWS",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.0e3575257806c459a73a",
+      "pad_automation_id": "AWS.CreateVolume",
+      "name": "Create volume",
+      "status": "blocked",
+      "json_path": "04_actions/records/aws/aws_createvolume.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    },
+    {
+      "action_id": "pad.action.132b3036a539d127cf23",
+      "pad_automation_id": "AWS.GetAvailableEC2Instances",
+      "name": "Get available EC2 instances",
+      "status": "blocked",
+      "json_path": "04_actions/records/aws/aws_getavailableec2instances.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    },
+    {
+      "action_id": "pad.action.2b4dafd4b3a8ef86e2da",
+      "pad_automation_id": "AWS.StartEC2Instance",
+      "name": "Start EC2 instance",
+      "status": "blocked",
+      "json_path": "04_actions/records/aws/aws_startec2instance.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 0,
+  "blocked": 3,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

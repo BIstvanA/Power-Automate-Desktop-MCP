@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 02 validation",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "checked_at",
+    "status",
+    "schema_count",
+    "validated_json_documents",
+    "errors",
+    "local_relocation_simulation",
+    "real_second_pc_validation",
+    "catalog_count",
+    "shortcut_count",
+    "intent_count",
+    "remaining_gaps"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "checked_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_count": {
+      "type": "integer"
+    },
+    "validated_json_documents": {
+      "type": "integer"
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "local_relocation_simulation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "real_second_pc_validation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "catalog_count": {
+      "type": "integer"
+    },
+    "shortcut_count": {
+      "type": "integer"
+    },
+    "intent_count": {
+      "type": "integer"
+    },
+    "remaining_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

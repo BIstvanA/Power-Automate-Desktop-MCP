@@ -1,0 +1,858 @@
+{
+  "schema_version": "1.0",
+  "index_type": "semantic_interface_navigation",
+  "version_policy": "historical_metadata_only_validate_current_installation",
+  "runtime_validation_required": true,
+  "intents": [
+    {
+      "intent_id": "pad.console.open_flows",
+      "title": "Open Flows",
+      "phrases": [
+        "my flows",
+        "show flows",
+        "flow list"
+      ],
+      "surface": "console",
+      "status": "navigation_observed",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "select",
+          "target_automation_id": "FlowsTab",
+          "target_record_ids": [
+            "pad.ui.01dacfddd2084d0b"
+          ],
+          "expected_automation_id": "FlowsView",
+          "expected_record_ids": [
+            "pad.ui.a5c47a8a8a8f87d1"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.console.shared_flows",
+      "title": "Open shared flows",
+      "phrases": [
+        "shared with me",
+        "shared flows"
+      ],
+      "surface": "console",
+      "status": "navigation_observed",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "select",
+          "target_automation_id": "FlowsTab",
+          "target_record_ids": [
+            "pad.ui.01dacfddd2084d0b"
+          ],
+          "expected_automation_id": "FlowsView",
+          "expected_record_ids": [
+            "pad.ui.a5c47a8a8a8f87d1"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        },
+        {
+          "operation": "select",
+          "target_automation_id": "SharedFlowsTab",
+          "target_record_ids": [
+            "pad.ui.3ba5240c1cdc93ab"
+          ],
+          "expected_automation_id": null,
+          "expected_record_ids": [],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.console.search_flows",
+      "title": "Find flow",
+      "phrases": [
+        "search flow",
+        "locate desktop flow"
+      ],
+      "surface": "console",
+      "status": "controls_inspected",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "select",
+          "target_automation_id": "FlowsTab",
+          "target_record_ids": [
+            "pad.ui.01dacfddd2084d0b"
+          ],
+          "expected_automation_id": "FlowsView",
+          "expected_record_ids": [
+            "pad.ui.a5c47a8a8a8f87d1"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        },
+        {
+          "operation": "inspect",
+          "target_automation_id": "SearchFlowTextField",
+          "target_record_ids": [
+            "pad.ui.b50011ed7aac5aaa"
+          ],
+          "expected_automation_id": null,
+          "expected_record_ids": [],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.console.filter_flows",
+      "title": "Filter flows",
+      "phrases": [
+        "filter by status",
+        "filter by modified",
+        "filter by tag"
+      ],
+      "surface": "console",
+      "status": "navigation_observed",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "select",
+          "target_automation_id": "FlowsTab",
+          "target_record_ids": [
+            "pad.ui.01dacfddd2084d0b"
+          ],
+          "expected_automation_id": "FlowsView",
+          "expected_record_ids": [
+            "pad.ui.a5c47a8a8a8f87d1"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        },
+        {
+          "operation": "invoke",
+          "target_automation_id": "MyFlowsExpandCollapseFiltersSectionButton",
+          "target_record_ids": [
+            "pad.ui.5dbaa94e7d383388"
+          ],
+          "expected_automation_id": "FlowsTabStatusFilterDropDownButton",
+          "expected_record_ids": [
+            "pad.ui.1825d3b0df67fb5e"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.console.new_flow_dialog",
+      "title": "Open new flow dialog",
+      "phrases": [
+        "create flow",
+        "new desktop flow",
+        "flow name"
+      ],
+      "surface": "console",
+      "status": "dialog_observed",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "expand",
+          "target_automation_id": "CreateNewDropDownButton",
+          "target_record_ids": [
+            "pad.ui.c3b98ebb8c46f12b"
+          ],
+          "expected_automation_id": "CreateNewFlowDropDownButton",
+          "expected_record_ids": [
+            "pad.ui.32ce5540dce58066"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        },
+        {
+          "operation": "invoke",
+          "target_automation_id": "CreateNewFlowDropDownButton",
+          "target_record_ids": [
+            "pad.ui.32ce5540dce58066"
+          ],
+          "expected_automation_id": "NewFlowNameTextBox",
+          "expected_record_ids": [
+            "pad.ui.67d1b84286791b2b"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.console.help",
+      "title": "Open Help menu",
+      "phrases": [
+        "documentation",
+        "help menu"
+      ],
+      "surface": "console",
+      "status": "navigation_observed",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "expand",
+          "target_automation_id": "HelpButton",
+          "target_record_ids": [
+            "pad.ui.0c22641dbdbf5860"
+          ],
+          "expected_automation_id": "DocumentationMenuItem",
+          "expected_record_ids": [
+            "pad.ui.950f154b93d146f8"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.console.settings",
+      "title": "Inspect Settings",
+      "phrases": [
+        "settings",
+        "preferences"
+      ],
+      "surface": "console",
+      "status": "blocked_settings_content",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "inspect",
+          "target_automation_id": "SettingsToggleButton",
+          "target_record_ids": [
+            "pad.ui.0ba5d1a43093be2d"
+          ],
+          "expected_automation_id": null,
+          "expected_record_ids": [],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.designer.actions",
+      "title": "Open Actions panel",
+      "phrases": [
+        "actions panel",
+        "action categories",
+        "find action"
+      ],
+      "surface": "designer",
+      "status": "controls_inspected",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "select",
+          "target_automation_id": "ActionsSidePanelItem",
+          "target_record_ids": [
+            "pad.ui.adc33638a6508985"
+          ],
+          "expected_automation_id": "ActionsTreeView",
+          "expected_record_ids": [
+            "pad.ui.176b6db2ac49bec2"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.designer.search_actions",
+      "title": "Search Actions",
+      "phrases": [
+        "search actions",
+        "find PAD action"
+      ],
+      "surface": "designer",
+      "status": "controls_inspected",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "select",
+          "target_automation_id": "ActionsSidePanelItem",
+          "target_record_ids": [
+            "pad.ui.adc33638a6508985"
+          ],
+          "expected_automation_id": "SearchActionsSearchBox",
+          "expected_record_ids": [
+            "pad.ui.4465119b2c97de67"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.designer.workspace",
+      "title": "Inspect flow workspace",
+      "phrases": [
+        "main subflow",
+        "workflow canvas",
+        "action list"
+      ],
+      "surface": "designer",
+      "status": "empty_sandbox_only",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "inspect",
+          "target_automation_id": "SubflowTabControl",
+          "target_record_ids": [
+            "pad.ui.9f42640ef7e039c1"
+          ],
+          "expected_automation_id": "ProgramItemsListBoxActions",
+          "expected_record_ids": [
+            "pad.ui.9b5d9e1911a0307a"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.designer.variables",
+      "title": "Open Variables panel",
+      "phrases": [
+        "variables",
+        "input variables",
+        "output variables"
+      ],
+      "surface": "designer",
+      "status": "navigation_observed",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "select",
+          "target_automation_id": "VariablesSidePanelItem",
+          "target_record_ids": [
+            "pad.ui.ff9b4c0412ae70bf"
+          ],
+          "expected_automation_id": "VariablesPanelTabControl",
+          "expected_record_ids": [
+            "pad.ui.fb77e4c2510314a4"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.designer.ui_elements",
+      "title": "Open UI elements panel",
+      "phrases": [
+        "selectors",
+        "UI elements",
+        "UI repository"
+      ],
+      "surface": "designer",
+      "status": "navigation_observed",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "select",
+          "target_automation_id": "ControlsRepoSidePanelItem",
+          "target_record_ids": [
+            "pad.ui.e79ad5fbccc9a9fb"
+          ],
+          "expected_automation_id": "AddControlButton",
+          "expected_record_ids": [
+            "pad.ui.3ad65278aed49f7f"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.designer.images",
+      "title": "Open Images panel",
+      "phrases": [
+        "images",
+        "image repository"
+      ],
+      "surface": "designer",
+      "status": "navigation_observed",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "select",
+          "target_automation_id": "ImagesRepoSidePanelItem",
+          "target_record_ids": [
+            "pad.ui.2f10a13b036e3323"
+          ],
+          "expected_automation_id": "ImagesRepositoryListBox",
+          "expected_record_ids": [
+            "pad.ui.be3a874701c38ffc"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.designer.subflows",
+      "title": "Open Subflows",
+      "phrases": [
+        "subflows",
+        "subflow menu"
+      ],
+      "surface": "designer",
+      "status": "navigation_observed",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "expand",
+          "target_automation_id": "SubFlowDropDownButton",
+          "target_record_ids": [
+            "pad.ui.6c1de7d57a07bd47"
+          ],
+          "expected_automation_id": "SubFlowListView",
+          "expected_record_ids": [
+            "pad.ui.33e4ed0f2e35c079"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.designer.new_subflow_dialog",
+      "title": "Open new subflow dialog",
+      "phrases": [
+        "new subflow",
+        "create subflow"
+      ],
+      "surface": "designer",
+      "status": "dialog_inspected_cancelled",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "expand",
+          "target_automation_id": "SubFlowDropDownButton",
+          "target_record_ids": [
+            "pad.ui.6c1de7d57a07bd47"
+          ],
+          "expected_automation_id": "SubFlowListNewSubFlowButton",
+          "expected_record_ids": [
+            "pad.ui.23715e4297f61951"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        },
+        {
+          "operation": "invoke",
+          "target_automation_id": "SubFlowListNewSubFlowButton",
+          "target_record_ids": [
+            "pad.ui.23715e4297f61951"
+          ],
+          "expected_automation_id": "SubFlowNameTextBox",
+          "expected_record_ids": [
+            "pad.ui.422f95366a20470f"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.designer.view_menu",
+      "title": "Open View menu",
+      "phrases": [
+        "view menu",
+        "show variables",
+        "show errors"
+      ],
+      "surface": "designer",
+      "status": "navigation_observed",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "expand",
+          "target_automation_id": "TopMenu_View",
+          "target_record_ids": [
+            "pad.ui.b642689fa74c4c4c"
+          ],
+          "expected_automation_id": "TopMenu_View_ShowVariables",
+          "expected_record_ids": [
+            "pad.ui.2d6e98238d4e416e",
+            "pad.ui.91f7aeefadb9e5fe"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.designer.variables_menu",
+      "title": "Open Variables context menu",
+      "phrases": [
+        "variable context menu"
+      ],
+      "surface": "designer",
+      "status": "menu_inspected",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "select",
+          "target_automation_id": "VariablesSidePanelItem",
+          "target_record_ids": [
+            "pad.ui.ff9b4c0412ae70bf"
+          ],
+          "expected_automation_id": "VariablesContextButton",
+          "expected_record_ids": [
+            "pad.ui.76b55d9883499787"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        },
+        {
+          "operation": "invoke",
+          "target_automation_id": "VariablesContextButton",
+          "target_record_ids": [
+            "pad.ui.76b55d9883499787"
+          ],
+          "expected_automation_id": "VariablesContextMenuClearValuesMenuItem",
+          "expected_record_ids": [
+            "pad.ui.46774f4736bf9fcc",
+            "pad.ui.menu.634a5514b2bc83dd"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.designer.images_menu",
+      "title": "Open Images context menu",
+      "phrases": [
+        "image menu",
+        "add image folder"
+      ],
+      "surface": "designer",
+      "status": "menu_inspected",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "select",
+          "target_automation_id": "ImagesRepoSidePanelItem",
+          "target_record_ids": [
+            "pad.ui.2f10a13b036e3323"
+          ],
+          "expected_automation_id": "ImagesContextButton",
+          "expected_record_ids": [
+            "pad.ui.2806670c97e8168f"
+          ],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        },
+        {
+          "operation": "invoke",
+          "target_automation_id": "ImagesContextButton",
+          "target_record_ids": [
+            "pad.ui.2806670c97e8168f"
+          ],
+          "expected_automation_id": null,
+          "expected_record_ids": [],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    },
+    {
+      "intent_id": "pad.designer.action_row_menu",
+      "title": "Inspect action-row context menu",
+      "phrases": [
+        "right click action",
+        "action context"
+      ],
+      "surface": "designer",
+      "status": "blocked_empty_sandbox",
+      "historical_version_is_execution_requirement": false,
+      "steps": [
+        {
+          "operation": "inspect",
+          "target_automation_id": "ProgramItemsListBoxActions",
+          "target_record_ids": [
+            "pad.ui.9b5d9e1911a0307a"
+          ],
+          "expected_automation_id": null,
+          "expected_record_ids": [],
+          "runtime_resolution": "resolve_process_window_ancestor_scope_and_uniqueness",
+          "execute_automatically": false
+        }
+      ],
+      "unresolved_controls": [],
+      "side_effect_policy": "navigation_only_no_submit_no_flow_execution"
+    }
+  ],
+  "keyword_to_intent_ids": {
+    "action": [
+      "pad.designer.action_row_menu",
+      "pad.designer.actions",
+      "pad.designer.search_actions",
+      "pad.designer.workspace"
+    ],
+    "actions": [
+      "pad.designer.actions",
+      "pad.designer.search_actions"
+    ],
+    "add": [
+      "pad.designer.images_menu"
+    ],
+    "by": [
+      "pad.console.filter_flows"
+    ],
+    "canvas": [
+      "pad.designer.workspace"
+    ],
+    "categories": [
+      "pad.designer.actions"
+    ],
+    "click": [
+      "pad.designer.action_row_menu"
+    ],
+    "context": [
+      "pad.designer.action_row_menu",
+      "pad.designer.images_menu",
+      "pad.designer.variables_menu"
+    ],
+    "create": [
+      "pad.console.new_flow_dialog",
+      "pad.designer.new_subflow_dialog"
+    ],
+    "desktop": [
+      "pad.console.new_flow_dialog",
+      "pad.console.search_flows"
+    ],
+    "dialog": [
+      "pad.console.new_flow_dialog",
+      "pad.designer.new_subflow_dialog"
+    ],
+    "documentation": [
+      "pad.console.help"
+    ],
+    "elements": [
+      "pad.designer.ui_elements"
+    ],
+    "errors": [
+      "pad.designer.view_menu"
+    ],
+    "filter": [
+      "pad.console.filter_flows"
+    ],
+    "find": [
+      "pad.console.search_flows",
+      "pad.designer.actions",
+      "pad.designer.search_actions"
+    ],
+    "flow": [
+      "pad.console.new_flow_dialog",
+      "pad.console.open_flows",
+      "pad.console.search_flows",
+      "pad.designer.workspace"
+    ],
+    "flows": [
+      "pad.console.filter_flows",
+      "pad.console.open_flows",
+      "pad.console.shared_flows"
+    ],
+    "folder": [
+      "pad.designer.images_menu"
+    ],
+    "help": [
+      "pad.console.help"
+    ],
+    "image": [
+      "pad.designer.images",
+      "pad.designer.images_menu"
+    ],
+    "images": [
+      "pad.designer.images",
+      "pad.designer.images_menu"
+    ],
+    "input": [
+      "pad.designer.variables"
+    ],
+    "inspect": [
+      "pad.console.settings",
+      "pad.designer.action_row_menu",
+      "pad.designer.workspace"
+    ],
+    "list": [
+      "pad.console.open_flows",
+      "pad.designer.workspace"
+    ],
+    "locate": [
+      "pad.console.search_flows"
+    ],
+    "main": [
+      "pad.designer.workspace"
+    ],
+    "me": [
+      "pad.console.shared_flows"
+    ],
+    "menu": [
+      "pad.console.help",
+      "pad.designer.action_row_menu",
+      "pad.designer.images_menu",
+      "pad.designer.subflows",
+      "pad.designer.variables_menu",
+      "pad.designer.view_menu"
+    ],
+    "modified": [
+      "pad.console.filter_flows"
+    ],
+    "my": [
+      "pad.console.open_flows"
+    ],
+    "name": [
+      "pad.console.new_flow_dialog"
+    ],
+    "new": [
+      "pad.console.new_flow_dialog",
+      "pad.designer.new_subflow_dialog"
+    ],
+    "open": [
+      "pad.console.help",
+      "pad.console.new_flow_dialog",
+      "pad.console.open_flows",
+      "pad.console.shared_flows",
+      "pad.designer.actions",
+      "pad.designer.images",
+      "pad.designer.images_menu",
+      "pad.designer.new_subflow_dialog",
+      "pad.designer.subflows",
+      "pad.designer.ui_elements",
+      "pad.designer.variables",
+      "pad.designer.variables_menu",
+      "pad.designer.view_menu"
+    ],
+    "output": [
+      "pad.designer.variables"
+    ],
+    "pad": [
+      "pad.designer.search_actions"
+    ],
+    "panel": [
+      "pad.designer.actions",
+      "pad.designer.images",
+      "pad.designer.ui_elements",
+      "pad.designer.variables"
+    ],
+    "preferences": [
+      "pad.console.settings"
+    ],
+    "repository": [
+      "pad.designer.images",
+      "pad.designer.ui_elements"
+    ],
+    "right": [
+      "pad.designer.action_row_menu"
+    ],
+    "row": [
+      "pad.designer.action_row_menu"
+    ],
+    "search": [
+      "pad.console.search_flows",
+      "pad.designer.search_actions"
+    ],
+    "selectors": [
+      "pad.designer.ui_elements"
+    ],
+    "settings": [
+      "pad.console.settings"
+    ],
+    "shared": [
+      "pad.console.shared_flows"
+    ],
+    "show": [
+      "pad.console.open_flows",
+      "pad.designer.view_menu"
+    ],
+    "status": [
+      "pad.console.filter_flows"
+    ],
+    "subflow": [
+      "pad.designer.new_subflow_dialog",
+      "pad.designer.subflows",
+      "pad.designer.workspace"
+    ],
+    "subflows": [
+      "pad.designer.subflows"
+    ],
+    "tag": [
+      "pad.console.filter_flows"
+    ],
+    "ui": [
+      "pad.designer.ui_elements"
+    ],
+    "variable": [
+      "pad.designer.variables_menu"
+    ],
+    "variables": [
+      "pad.designer.variables",
+      "pad.designer.variables_menu",
+      "pad.designer.view_menu"
+    ],
+    "view": [
+      "pad.designer.view_menu"
+    ],
+    "with": [
+      "pad.console.shared_flows"
+    ],
+    "workflow": [
+      "pad.designer.workspace"
+    ],
+    "workspace": [
+      "pad.designer.workspace"
+    ]
+  },
+  "notes": [
+    "Non-executing routing index",
+    "Do not invoke commands or submit dialogs without separate authorization",
+    "Revalidate UI selectors for current PAD installation and state",
+    "Settings content and populated-action context menu are unresolved"
+  ]
+}

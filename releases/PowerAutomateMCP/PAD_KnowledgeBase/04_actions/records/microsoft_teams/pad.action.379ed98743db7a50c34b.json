@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.379ed98743db7a50c34b",
+  "pad_automation_id": "/providers/Microsoft.PowerApps/apis/shared_teams_ArchiveChannel",
+  "display_name": "Archive a channel",
+  "category_name": "Microsoft Teams",
+  "catalog_description": "Archive a channel in a team. When a channel is archived, users can't send new messages or react to existing messages in the channel, edit the channel settings, or make other changes to the channel. Archiving is an asynchronous operation.",
+  "verification_status": "catalog_documented_configuration_uninspected",
+  "dialog_opened": false,
+  "dialog_cancelled": false,
+  "dialog_title": null,
+  "initially_visible_fields": [],
+  "initially_visible_boolean_options": [],
+  "output_variables": [],
+  "error_handling": [],
+  "selectors": {
+    "action_tree_automation_id": "/providers/Microsoft.PowerApps/apis/shared_teams_ArchiveChannel",
+    "dialog_automation_id": null,
+    "cancel_button_automation_id": null,
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Microsoft Teams connector may require sign-in; automatic dialog inspection excluded by user instruction",
+    "Configuration controls, types, defaults and execution behavior unverified",
+    "No action inserted, saved or executed for this record"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_manifests/BATCHES_124_153_MANIFEST.json"
+  ],
+  "observed_at": "2026-12-17T10:43:35.382339+00:00",
+  "version_is_execution_requirement": false,
+  "inspection_exclusion": "Teams sign-in safety exclusion"
+}

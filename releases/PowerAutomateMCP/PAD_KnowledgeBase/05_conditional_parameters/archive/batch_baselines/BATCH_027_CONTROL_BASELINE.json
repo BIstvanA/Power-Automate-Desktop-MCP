@@ -1,0 +1,92 @@
+{
+  "phase": "05",
+  "batch": "027",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 3,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.797f407cec01671a0272",
+      "pad_automation_id": "If.UIAutomation.IfWindowContains",
+      "display_name": "If window contains",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/if_uiautomation_ifwindowcontains.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Check UI element state:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Check whether a specific UI element is enabled or disabled",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.86df1f4d5892a56dee86",
+      "pad_automation_id": "UIAutomation.PopulateTextField",
+      "display_name": "Populate text field in window",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/uiautomation_populatetextfield.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Simulate action:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Simulate the keystrokes programmatically when populating text to UI text field elements. This option does not require the UI element's screen to be focused, it will not automatically bring it to the foreground. Note this option may not be applicable to every UI element.​",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.f04396a977aefa993248",
+      "pad_automation_id": "UIAutomation.PressButton",
+      "display_name": "Press button in window",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/uiautomation_pressbutton.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Simulate action:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to simulate the move of the mouse cursor over the element prior to clicking. This option does not require the UI element's screen to be focused, it will not automatically bring it to the foreground. Note this option can be applied only to left click action and it may not be applicable to every UI element.​",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+﻿{
+    "properties":  {
+                       "id":  {
+                                  "minLength":  1,
+                                  "type":  "string"
+                              },
+                       "source":  {
+                                      "type":  "string"
+                                  },
+                       "evidence":  {
+                                        "type":  "array"
+                                    },
+                       "observed_at":  {
+                                           "type":  [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                           "format":  "date-time"
+                                       },
+                       "pad_version":  {
+                                           "type":  [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                       },
+                       "status":  {
+                                      "type":  "string"
+                                  }
+                   },
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "type":  "object",
+    "required":  [
+                     "id",
+                     "status",
+                     "source",
+                     "observed_at"
+                 ]
+}

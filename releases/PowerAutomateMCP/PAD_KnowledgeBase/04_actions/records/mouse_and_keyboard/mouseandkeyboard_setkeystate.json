@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.6f5f16e7bb72afd32900",
+  "pad_automation_id": "MouseAndKeyboard.SetKeyState",
+  "display_name": "Set key state",
+  "category_name": "Mouse and keyboard",
+  "catalog_description": "Sets the state (on or off) for the keys Caps Lock, Num Lock or Scroll Lock",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "Block Input",
+  "initially_visible_fields": [],
+  "initially_visible_boolean_options": [
+    {
+      "label": "Block it:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Specify whether to block or unblock mouse and keyboard input",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    }
+  ],
+  "output_variables": [],
+  "error_handling": [
+    {
+      "ui_automation_id": "ExceptionHandlingToggleButton",
+      "label": "On error",
+      "details_inspected": false
+    }
+  ],
+  "selectors": {
+    "action_tree_automation_id": "MouseAndKeyboard.SetKeyState",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch069_evidence.json"
+  ],
+  "observed_at": "2026-12-17T09:48:56.1326152Z",
+  "version_is_execution_requirement": false
+}

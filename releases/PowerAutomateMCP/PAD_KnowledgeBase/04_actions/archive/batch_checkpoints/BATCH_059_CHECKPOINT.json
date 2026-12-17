@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "059",
+  "category": "OCR",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.450b49187a54286c12d5",
+      "pad_automation_id": "OCR.ExtractTextWithOCR",
+      "name": "Extract text with OCR",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/ocr/ocr_extracttextwithocr.json",
+      "fields": 1,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.69f1ed1ea355c5b83a6b",
+      "pad_automation_id": "If.OCR.IfTextOnScreen",
+      "name": "If text on screen (OCR)",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/ocr/if_ocr_iftextonscreen.json",
+      "fields": 3,
+      "toggles": 1,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.714c6e24d614eaadf8b0",
+      "pad_automation_id": "Wait.OCR.WaitForTextOnScreen",
+      "name": "Wait for text on screen (OCR)",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/ocr/wait_ocr_waitfortextonscreen.json",
+      "fields": 3,
+      "toggles": 1,
+      "dialog_cancelled": true
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 3,
+  "blocked": 0,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

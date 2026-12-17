@@ -1,0 +1,92 @@
+{
+  "phase": "05",
+  "batch": "007",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 3,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.482eb37fe22595c60e9d",
+      "pad_automation_id": "Access.RunAccessMacro",
+      "display_name": "Run Access macro",
+      "category_name": "Access",
+      "source_record": "04_actions/records/access/access_runaccessmacro.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Is VBA Macro:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the macro is a VBA macro",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.f5e13b4e004386a75426",
+      "pad_automation_id": "Access.RunAccessQuery",
+      "display_name": "Run Access query",
+      "category_name": "Access",
+      "source_record": "04_actions/records/access/access_runaccessquery.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Contains parameters:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify the parameters required to run the query. Ensure the parameter names and data types match those specified in the query. ",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.6df9e47ab1cb5ed5e942",
+      "pad_automation_id": "ActiveDirectory.ConnectToServer",
+      "display_name": "Connect to server",
+      "category_name": "Active Directory",
+      "source_record": "04_actions/records/active_directory/activedirectory_connecttoserver.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Use authentication:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether authentication is needed to connect to the server",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}

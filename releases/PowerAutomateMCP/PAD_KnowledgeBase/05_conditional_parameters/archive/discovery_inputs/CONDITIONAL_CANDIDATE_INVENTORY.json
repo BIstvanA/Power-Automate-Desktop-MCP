@@ -1,0 +1,2483 @@
+{
+  "phase": "05",
+  "generated_at": "2026-12-17T11:01:26.772396+00:00",
+  "source": "04_actions/records",
+  "total_actions": 619,
+  "candidate_count": 93,
+  "candidate_selection": "partially_documented with observed boolean or choice controls",
+  "discovery_not_yet_performed": true,
+  "candidates": [
+    {
+      "pad_automation_id": "MouseAndKeyboard.PressReleaseKey",
+      "action_id": "pad.action.2dc15eb99236d004f406",
+      "display_name": "Press/release key",
+      "category_name": "Mouse and keyboard",
+      "source_record": "04_actions/records/mouse_and_keyboard/mouseandkeyboard_pressreleasekey.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Control:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the Ctrl key will be pressed/released or not",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Alt:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the Alt key will be pressed/released or not",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Shift:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the Shift key will be pressed/released or not",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Win:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the Windows key will be pressed/released or not",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Text.Random",
+      "action_id": "pad.action.afa19538557218bc2f64",
+      "display_name": "Create random text",
+      "category_name": "Text",
+      "source_record": "04_actions/records/text/text_random.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Use uppercase letters (A-Z):",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether uppercase characters will be included in the generated text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Use lowercase letters (a-z):",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether lowercase characters will be included in the generated text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Use digits (0-9):",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether digits will be included in the generated text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Use symbols ( , . < > ? ! + - _ # $ ^ ):",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether symbols will be included in the generated text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Variables.FindOrReplaceInDataTable",
+      "action_id": "pad.action.2230dec849945a109ce7",
+      "display_name": "Find or replace in data table",
+      "category_name": "Variables",
+      "source_record": "04_actions/records/variables/variables_findorreplaceindatatable.json",
+      "observed_boolean_controls": [
+        {
+          "label": "All matches:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to find or replace text in all the matching cells found or the first matching cell only.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Find using a regular expression:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to use a regular expression to match the cell contents with the text to find",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Match case:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to search for case-sensitive data",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Match entire cell contents:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to search for cells that contain just the specified text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Word.FindAndReplaceWord",
+      "action_id": "pad.action.d98dba3fcea15c5238d5",
+      "display_name": "Find and replace words in Word document",
+      "category_name": "Word",
+      "source_record": "04_actions/records/word/word_findandreplaceword.json",
+      "observed_boolean_controls": [
+        {
+          "label": "All Matches:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Whether to find/ and replace text in all the matching occurrences found or in the first matching occurrence only",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Use wildcards:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Whether to use wildcards for the text to find",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Match case:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Whether to search for case-sensitive data",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Match whole words only:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Whether to search for words that are the same as the specified text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Excel.FindAndReplace",
+      "action_id": "pad.action.cf9e381efe64888c1f8c",
+      "display_name": "Find and replace cells in Excel worksheet",
+      "category_name": "Excel",
+      "source_record": "04_actions/records/excel/excel_findandreplace.json",
+      "observed_boolean_controls": [
+        {
+          "label": "All matches:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to find/replace text in all the matching cells found or in the first matching cell only",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Match case:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to search for case-sensitive data",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Match entire cell contents:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to search for cells that contain just the specified text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "FTP.SynchronizeDirectory",
+      "action_id": "pad.action.effb1b9e19965b04a886",
+      "display_name": "Synchronize directories",
+      "category_name": "FTP",
+      "source_record": "04_actions/records/ftp/ftp_synchronizedirectory.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Delete if source is absent:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "This option will delete a file or folder which exists in the target directory and not the source.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Include subdirectories:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "This option will include subdirectories in the synchronization process.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Time difference ahead:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the server's time zone is ahead or not.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Display.SelectFileDialog",
+      "action_id": "pad.action.f28a00e2092c14031292",
+      "display_name": "Display select file dialog",
+      "category_name": "Message boxes",
+      "source_record": "04_actions/records/message_boxes/display_selectfiledialog.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Keep file selection dialog always on top:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the file selection dialog should always remain on top of all other windows",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Allow multiple selection:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the user will be able to select more than one file or not",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Check if file exists:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether only files that already exist will be accepted",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Text.ParseText",
+      "action_id": "pad.action.55ec3c2c8a367b4d5d6d",
+      "display_name": "Parse text",
+      "category_name": "Text",
+      "source_record": "04_actions/records/text/text_parsetext.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Is regular expression:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the subtext is a regular expression. For example \\d means that the subtext could be any digit",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "First occurrence only:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to find the first occurrence only, or each occurrence of the 'Text to find'",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Ignore case:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to find the specified text using case-sensitive or case-insensitive matching",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Text.Replace",
+      "action_id": "pad.action.66c32445638fdea2c4bf",
+      "display_name": "Replace text",
+      "category_name": "Text",
+      "source_record": "04_actions/records/text/text_replace.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Use regular expressions for find and replace:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the subtexts are regular expressions. A regular expression creates a range of possibilities for the subtext. For example, '\\d' means that the subtext could be any digit",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Ignore case:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to find the subtext to replace using case-sensitive or case-insensitive matching",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Activate escape sequences:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to use special sequences. For example, '\\t' in the replacement text will be interpreted as a tab",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Access.LaunchAccess",
+      "action_id": "pad.action.f7254edf05e84915a86f",
+      "display_name": "Launch Access",
+      "category_name": "Access",
+      "source_record": "04_actions/records/access/access_launchaccess.json",
+      "observed_boolean_controls": [
+        {
+          "label": "User interaction mode:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify if the Access instance allows user interaction. This mode keeps the application running after the flow closes and permits user interaction alongside automation but may cause popups and errors requiring user attention.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Make instance visible:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to make the Access window visible or hide it.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Cmd.WaitForText",
+      "action_id": "pad.action.412b7d3f9c074e76daa6",
+      "display_name": "Wait for text on CMD session",
+      "category_name": "CMD session",
+      "source_record": "04_actions/records/cmd_session/cmd_waitfortext.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Is regular expression:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to wait for a regular expression instead of plain text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Ignore case:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether the text to wait should match with standard output or standard error without taking into account the case of the text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Email.RetrieveEmails",
+      "action_id": "pad.action.0e63ce8b4eb4ad4918e5",
+      "display_name": "Retrieve email messages",
+      "category_name": "Email",
+      "source_record": "04_actions/records/email/email_retrieveemails.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Enable SSL:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to use a secure connection to communicate with the IMAP Server",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Accept untrusted certificates:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether untrusted certificates will be accepted",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Exchange.RetrieveExchangeMessages",
+      "action_id": "pad.action.8210a3ff101b5bbb0876",
+      "display_name": "Retrieve Exchange email messages",
+      "category_name": "Exchange Server",
+      "source_record": "04_actions/records/exchange_server/exchange_retrieveexchangemessages.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Retrieve email messages from custom folder:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to retrieve email messages from a custom folder or a predefined Exchange folder",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Mark as read:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to mark as read the retrieved email messages or leave them as is",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Display.ShowMessageDialog",
+      "action_id": "pad.action.4004cd0409db6f0367b0",
+      "display_name": "Display message",
+      "category_name": "Message boxes",
+      "source_record": "04_actions/records/message_boxes/display_showmessagedialog.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Keep message box always on top:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the message box should always remain on top of all other windows",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Close message box automatically:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the message box closes automatically after a preset time, as if the default button was pressed. Otherwise, the flow will wait until a button is pressed by the user",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Display.SelectFromListDialog",
+      "action_id": "pad.action.4e7449e00ef98b7b5eff",
+      "display_name": "Display select from list dialog",
+      "category_name": "Message boxes",
+      "source_record": "04_actions/records/message_boxes/display_selectfromlistdialog.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Enable SSL:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to use a secure connection to communicate with the IMAP Server",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Accept untrusted certificates:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether untrusted certificates will be accepted",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Outlook.RetrieveEmailMessages",
+      "action_id": "pad.action.ffd83b5f6a983788a513",
+      "display_name": "Retrieve email messages from Outlook",
+      "category_name": "Outlook",
+      "source_record": "04_actions/records/outlook/outlook_retrieveemailmessages.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Mark as read:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to mark as read all the unread messages retrieved",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Read body as HTML:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to read the message body as HTML",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Outlook.SendEmailThroughOutlook",
+      "action_id": "pad.action.d4982ab884a425710558",
+      "display_name": "Send email message through Outlook",
+      "category_name": "Outlook",
+      "source_record": "04_actions/records/outlook/outlook_sendemailthroughoutlook.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Body is HTML:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to interpret the body of the email as HTML coding",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Save as draft:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Saves the email in the drafts folder instead of sending it",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "AWS.CreateEc2Session",
+      "action_id": "pad.action.c9b5a98e15516a831cca",
+      "display_name": "Create EC2 session",
+      "category_name": "AWS",
+      "source_record": "04_actions/records/aws/aws_createec2session.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Access keys:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to use access key ID and secret access key in order to create the EC2 session",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Access.RunAccessMacro",
+      "action_id": "pad.action.482eb37fe22595c60e9d",
+      "display_name": "Run Access macro",
+      "category_name": "Access",
+      "source_record": "04_actions/records/access/access_runaccessmacro.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Is VBA Macro:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the macro is a VBA macro",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Access.RunAccessQuery",
+      "action_id": "pad.action.f5e13b4e004386a75426",
+      "display_name": "Run Access query",
+      "category_name": "Access",
+      "source_record": "04_actions/records/access/access_runaccessquery.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Contains parameters:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify the parameters required to run the query. Ensure the parameter names and data types match those specified in the query. ",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "ActiveDirectory.ConnectToServer",
+      "action_id": "pad.action.6df9e47ab1cb5ed5e942",
+      "display_name": "Connect to server",
+      "category_name": "Active Directory",
+      "source_record": "04_actions/records/active_directory/activedirectory_connecttoserver.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Use authentication:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether authentication is needed to connect to the server",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Azure.AttachDisk",
+      "action_id": "pad.action.2f5f122656ff1af534a2",
+      "display_name": "Attach disk",
+      "category_name": "Azure",
+      "source_record": "04_actions/records/azure/azure_attachdisk.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Disk is managed:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the disk to attach is managed",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "WebAutomation.HoverOverElement",
+      "action_id": "pad.action.e98327682850751c7a70",
+      "display_name": "Hover mouse over element on web page",
+      "category_name": "Browser automation",
+      "source_record": "04_actions/records/browser_automation/webautomation_hoveroverelement.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Move mouse to hover:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to physically move the mouse cursor over the element in order to hover the UI element. A physical hover is required for cases where emulated hover doesn't perform the intentional action on the element. As this option requires the browser window to be focused, it will automatically bring it to the foreground.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "If.WebAutomation.IfWebPageContains",
+      "action_id": "pad.action.8e4553d06af9011624f5",
+      "display_name": "If web page contains",
+      "category_name": "Browser automation",
+      "source_record": "04_actions/records/browser_automation/if_webautomation_ifwebpagecontains.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Check UI element state:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Check whether a specific UI element is enabled or disabled",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Wait.WebAutomation.WaitForWebPageContent",
+      "action_id": "pad.action.0220dc07048bb7b91c6a",
+      "display_name": "Wait for web page content",
+      "category_name": "Browser automation",
+      "source_record": "04_actions/records/browser_automation/wait_webautomation_waitforwebpagecontent.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Check UI element state:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Check whether a specific UI element is enabled or disabled",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Cmd.ReadFromCmdSession",
+      "action_id": "pad.action.6117971fe10b43e5d0d2",
+      "display_name": "Read from CMD session",
+      "category_name": "CMD session",
+      "source_record": "04_actions/records/cmd_session/cmd_readfromcmdsession.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Separate output from error:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to store the standard output and the standard error into different variables or combined into one",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Cmd.Write",
+      "action_id": "pad.action.a4c71beeb29de5f4fe83",
+      "display_name": "Write to CMD session",
+      "category_name": "CMD session",
+      "source_record": "04_actions/records/cmd_session/cmd_write.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Send <Enter> after command:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to send an <Enter> the command",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Email.SendEmail",
+      "action_id": "pad.action.db46b4fa5cbb6fb1b4a9",
+      "display_name": "Send email",
+      "category_name": "Email",
+      "source_record": "04_actions/records/email/email_sendemail.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Body Is HTML:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the body of the email message will be interpreted as HTML coding",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Excel.AppendCells",
+      "action_id": "pad.action.56368b2f684010cfa204",
+      "display_name": "Append cells in Excel worksheet",
+      "category_name": "Excel",
+      "source_record": "04_actions/records/excel/excel_appendcells.json",
+      "observed_boolean_controls": [
+        {
+          "label": "First row has headers:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Indicates that the first row of the destination contains column headers",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Excel.ClearFilterFromExcel",
+      "action_id": "pad.action.8be9be683baf2aec6b77",
+      "display_name": "Clear filters in Excel worksheet",
+      "category_name": "Excel",
+      "source_record": "04_actions/records/excel/excel_clearfilterfromexcel.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Clear filters from specific column:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Clear filters from specific column",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Excel.GetTableRange",
+      "action_id": "pad.action.1821a16307722fe0e4a6",
+      "display_name": "Get table range from Excel worksheet",
+      "category_name": "Excel",
+      "source_record": "04_actions/records/excel/excel_gettablerange.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Is pivot:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Determine whether the specified table is a pivot one",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Excel.LaunchExcel",
+      "action_id": "pad.action.66a4a5d01b8500555135",
+      "display_name": "Launch Excel",
+      "category_name": "Excel",
+      "source_record": "04_actions/records/excel/excel_launchexcel.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Make instance visible:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to make the Excel window visible or hide it",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Excel.LookupRange",
+      "action_id": "pad.action.e10bd307af9430ada3e4",
+      "display_name": "Lookup range in Excel worksheet",
+      "category_name": "Excel",
+      "source_record": "04_actions/records/excel/excel_lookuprange.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Array form:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "The array form of LOOKUP looks in the first row or column of an array for the specified value and returns a value from the same position in the last row or column of the array. Use this form of LOOKUP when the values that you want to match are in the first row or column of the array. If this option remains disabled, The vector form of LOOKUP will be used instead, which looks in a one-row or one-column range (known as a vector) for a value and returns a value from the same position in a second one-row or one-column range.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Excel.SortCellsFromExcel",
+      "action_id": "pad.action.ab1396fb90bcd9299d76",
+      "display_name": "Sort cells in Excel worksheet",
+      "category_name": "Excel",
+      "source_record": "04_actions/records/excel/excel_sortcellsfromexcel.json",
+      "observed_boolean_controls": [
+        {
+          "label": "First row is header:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Indicates that the first row of the worksheet is header",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Exchange.ProcessExchangeMessages",
+      "action_id": "pad.action.80b497f66ed21aadfaad",
+      "display_name": "Process Exchange email messages",
+      "category_name": "Exchange Server",
+      "source_record": "04_actions/records/exchange_server/exchange_processexchangemessages.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Move to custom folder:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to move email messages to a custom folder or a predefined Exchange folder",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Exchange.SendMessage",
+      "action_id": "pad.action.17974fe74d937a2e9563",
+      "display_name": "Send Exchange email message",
+      "category_name": "Exchange Server",
+      "source_record": "04_actions/records/exchange_server/exchange_sendmessage.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Body is HTML:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to interpret the body of the email as HTML coding",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "FTP.OpenConnection",
+      "action_id": "pad.action.62c9503bc1a9c20921cc",
+      "display_name": "Open FTP connection",
+      "category_name": "FTP",
+      "source_record": "04_actions/records/ftp/ftp_openconnection.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Active mode:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify the mode of the connection",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "File.RenameFiles",
+      "action_id": "pad.action.f10153233540b61dd95a",
+      "display_name": "Rename file(s)",
+      "category_name": "File",
+      "source_record": "04_actions/records/file/file_renamefiles.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Keep extension:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to include the previous extension with the file name(s). Disable this option to add the extension to the file(s) manually",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "File.WriteText",
+      "action_id": "pad.action.f64398b0a7c37a5f407f",
+      "display_name": "Write text to file",
+      "category_name": "File",
+      "source_record": "04_actions/records/file/file_writetext.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Append new line:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to append a new line at the end of the overall text to write to the file",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Folder.GetFiles",
+      "action_id": "pad.action.dd90cf251976a5ad025b",
+      "display_name": "Get files in folder",
+      "category_name": "Folder",
+      "source_record": "04_actions/records/folder/folder_getfiles.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Include subfolders:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to look into subfolders as well",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Folder.GetSubfolders",
+      "action_id": "pad.action.63dcef5956794a195999",
+      "display_name": "Get subfolders in folder",
+      "category_name": "Folder",
+      "source_record": "04_actions/records/folder/folder_getsubfolders.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Include subfolders:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to look into the subfolders and retrieve their subfolders (and so on) as well",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Display.InputDialog",
+      "action_id": "pad.action.ff66bea5feff7a1b121e",
+      "display_name": "Display input dialog",
+      "category_name": "Message boxes",
+      "source_record": "04_actions/records/message_boxes/display_inputdialog.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Keep input dialog always on top:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the input dialog should always remain on top of all other windows",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Display.SelectDateDialog",
+      "action_id": "pad.action.6989266d549dfe44c40c",
+      "display_name": "Display select date dialog",
+      "category_name": "Message boxes",
+      "source_record": "04_actions/records/message_boxes/display_selectdatedialog.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Keep date selection dialog always on top:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the date selection dialog should always remain on top of all other windows",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Display.SelectFolder",
+      "action_id": "pad.action.d62d1f0b7f878d6fc1ac",
+      "display_name": "Display select folder dialog",
+      "category_name": "Message boxes",
+      "source_record": "04_actions/records/message_boxes/display_selectfolder.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Keep folder selection dialog always on top:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the folder selection dialog should always remain on top of all other windows",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "MouseAndKeyboard.BlockInput",
+      "action_id": "pad.action.e7857409243b27e57210",
+      "display_name": "Block Input",
+      "category_name": "Mouse and keyboard",
+      "source_record": "04_actions/records/mouse_and_keyboard/mouseandkeyboard_blockinput.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Block it:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to block or unblock mouse and keyboard input",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "MouseAndKeyboard.MoveMouseToImage",
+      "action_id": "pad.action.0c2a22ba8ae3dc472701",
+      "display_name": "Move mouse to image",
+      "category_name": "Mouse and keyboard",
+      "source_record": "04_actions/records/mouse_and_keyboard/mouseandkeyboard_movemousetoimage.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Send a click after moving mouse:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to send a click after the mouse is positioned over the image",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "MouseAndKeyboard.MoveMouseToTextOnScreenWithOCR",
+      "action_id": "pad.action.264e95b1fac2b43223c9",
+      "display_name": "Move mouse to text on screen (OCR)",
+      "category_name": "Mouse and keyboard",
+      "source_record": "04_actions/records/mouse_and_keyboard/mouseandkeyboard_movemousetotextonscreenwithocr.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Is regular expression:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to use a regular expression to look for the text on screen",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "MouseAndKeyboard.SendKeys",
+      "action_id": "pad.action.f8e6375711ca9e4719ca",
+      "display_name": "Send keys",
+      "category_name": "Mouse and keyboard",
+      "source_record": "04_actions/records/mouse_and_keyboard/mouseandkeyboard_sendkeys.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Send Text as hardware keys:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Emulate the actual keystrokes on keyboard when sending whole Text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "MouseAndKeyboard.SendMouseClick",
+      "action_id": "pad.action.a4d8e8b327f4330c9b1b",
+      "display_name": "Send mouse click",
+      "category_name": "Mouse and keyboard",
+      "source_record": "04_actions/records/mouse_and_keyboard/mouseandkeyboard_sendmouseclick.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Move mouse:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Move mouse",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "MouseAndKeyboard.SetKeyState",
+      "action_id": "pad.action.6f5f16e7bb72afd32900",
+      "display_name": "Set key state",
+      "category_name": "Mouse and keyboard",
+      "source_record": "04_actions/records/mouse_and_keyboard/mouseandkeyboard_setkeystate.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Block it:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to block or unblock mouse and keyboard input",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "MouseAndKeyboard.WaitForShortcutKey",
+      "action_id": "pad.action.835595ab910f13f46fd8",
+      "display_name": "Wait for shortcut key",
+      "category_name": "Mouse and keyboard",
+      "source_record": "04_actions/records/mouse_and_keyboard/mouseandkeyboard_waitforshortcutkey.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Continue flow run on timeout:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the flow run will continue anyway when the set period of time waiting for the shortcut key expires",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "If.OCR.IfTextOnScreen",
+      "action_id": "pad.action.69f1ed1ea355c5b83a6b",
+      "display_name": "If text on screen (OCR)",
+      "category_name": "OCR",
+      "source_record": "04_actions/records/ocr/if_ocr_iftextonscreen.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Is regular expression:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to use a regular expression to find the text specified",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Wait.OCR.WaitForTextOnScreen",
+      "action_id": "pad.action.714c6e24d614eaadf8b0",
+      "display_name": "Wait for text on screen (OCR)",
+      "category_name": "OCR",
+      "source_record": "04_actions/records/ocr/wait_ocr_waitfortextonscreen.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Is regular expression:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to use a regular expression to find the text specified",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "PGP.PgpEncryptFile",
+      "action_id": "pad.action.be4b25a6c264bfac2f36",
+      "display_name": "Encrypt file with PGP",
+      "category_name": "PGP Cryptography",
+      "source_record": "04_actions/records/pgp_cryptography/pgp_pgpencryptfile.json",
+      "observed_boolean_controls": [
+        {
+          "label": "ASCII armor:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Wraps the encrypted output in ASCII armor (text format starting with -----BEGIN PGP MESSAGE-----). When disabled, the output is raw binary (default: false)",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "PowerPoint.WriteToPowerPoint",
+      "action_id": "pad.action.65615e5086364ee00f28",
+      "display_name": "Write to PowerPoint",
+      "category_name": "PowerPoint",
+      "source_record": "04_actions/records/powerpoint/powerpoint_writetopowerpoint.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Append new line:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to append a new line before writing the text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Scripting.RunDOSCommand",
+      "action_id": "pad.action.5c6fc38edbce1f79b4ff",
+      "display_name": "Run DOS command",
+      "category_name": "Scripting",
+      "source_record": "04_actions/records/scripting/scripting_rundoscommand.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Fail after timeout:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the DOS command or application will run indefinitely or fail after a set period of time",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Scripting.RunJavascript",
+      "action_id": "pad.action.988be2e077f26c59d7d8",
+      "display_name": "Run JavaScript",
+      "category_name": "Scripting",
+      "source_record": "04_actions/records/scripting/scripting_runjavascript.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Fail after timeout:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the JavaScript script will run indefinitely or fail after a set period of time",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Scripting.RunPowershellScript",
+      "action_id": "pad.action.de82f0a9a28f93f5f5f1",
+      "display_name": "Run PowerShell script",
+      "category_name": "Scripting",
+      "source_record": "04_actions/records/scripting/scripting_runpowershellscript.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Fail after timeout:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the Powershell script will run indefinitely or fail after a set period of time",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Scripting.RunVBScript",
+      "action_id": "pad.action.91e05f9fea740cca7093",
+      "display_name": "Run VBScript",
+      "category_name": "Scripting",
+      "source_record": "04_actions/records/scripting/scripting_runvbscript.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Fail after timeout:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the VBScript script will run indefinitely or fail after a set period of time",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "If.System.IfProcess",
+      "action_id": "pad.action.1d6f1dbb18bd6bd996f5",
+      "display_name": "If process",
+      "category_name": "System",
+      "source_record": "04_actions/records/system/if_system_ifprocess.json",
+      "observed_boolean_controls": [
+        {
+          "label": "From User:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Determine whether the process runs under a specific user or not",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "System.TerminateProcess",
+      "action_id": "pad.action.4dffc27f02a8a109f32a",
+      "display_name": "Terminate process",
+      "category_name": "System",
+      "source_record": "04_actions/records/system/system_terminateprocess.json",
+      "observed_boolean_controls": [
+        {
+          "label": "From User:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the process to terminate, runs under a specific user or not",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Wait.System.WaitForProcess",
+      "action_id": "pad.action.908cd1bae1bbb793bc7c",
+      "display_name": "Wait for process",
+      "category_name": "System",
+      "source_record": "04_actions/records/system/wait_system_waitforprocess.json",
+      "observed_boolean_controls": [
+        {
+          "label": "From User:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Determine whether the process runs under a specific user or not",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "TerminalEmulation.OpenTerminalSession",
+      "action_id": "pad.action.a012b5e3a85d3240df72",
+      "display_name": "Open terminal session",
+      "category_name": "Terminal emulation",
+      "source_record": "04_actions/records/terminal_emulation/terminalemulation_openterminalsession.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Attach to running session:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to attach to a currently open/running terminal session",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "TerminalEmulation.FindTextFromTerminalSession",
+      "action_id": "pad.action.a332e126aea6261657c6",
+      "display_name": "Search for text on terminal session",
+      "category_name": "Terminal emulation",
+      "source_record": "04_actions/records/terminal_emulation/terminalemulation_findtextfromterminalsession.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Regular expression:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to search for a regular expression instead of plain text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "TerminalEmulation.WaitForTextOnTerminalSession",
+      "action_id": "pad.action.fbe432250cd3109f91f0",
+      "display_name": "Wait for text on terminal session",
+      "category_name": "Terminal emulation",
+      "source_record": "04_actions/records/terminal_emulation/terminalemulation_waitfortextonterminalsession.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Regular expression:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to wait for a regular expression instead of plain text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Text.FromNumber",
+      "action_id": "pad.action.56c7951a9873cb99143d",
+      "display_name": "Convert number to text",
+      "category_name": "Text",
+      "source_record": "04_actions/records/text/text_fromnumber.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Use thousands separator:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether or not to use punctuation as a 1000 separator",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Text.ConvertTextToDateTime",
+      "action_id": "pad.action.fab76c1d4365702bcfe1",
+      "display_name": "Convert text to datetime",
+      "category_name": "Text",
+      "source_record": "04_actions/records/text/text_converttexttodatetime.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Date is represented in custom format:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the text to convert contains a representation of the date and time in a non-standard, non-recognizable format",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Text.CropText",
+      "action_id": "pad.action.e9fead36cd3ae817cbb9",
+      "display_name": "Crop text",
+      "category_name": "Text",
+      "source_record": "04_actions/records/text/text_croptext.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Ignore case:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to find the flags using case-sensitive or case-insensitive matching",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "UIAutomation.Click",
+      "action_id": "pad.action.bb7e9251b268f8aae56d",
+      "display_name": "Click UI element in window",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/uiautomation_click.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Simulate action:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to simulate the move of the mouse cursor over the element prior to clicking. This option does not require the UI element's screen to be focused, it will not automatically bring it to the foreground. Note this option can be applied only to left click action and it may not be applicable to every UI element.​",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "UIAutomation.ExpandCollapseTreeNode",
+      "action_id": "pad.action.b1f122930048f913a35f",
+      "display_name": "Expand/collapse tree node in window",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/uiautomation_expandcollapsetreenode.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Use regular expressions:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether each folder name in the path to interpret as a regular expression",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "UIAutomation.ExtractDataFromTable",
+      "action_id": "pad.action.55f6898489f24c16160b",
+      "display_name": "Extract data from table",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/uiautomation_extractdatafromtable.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Bring to front:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the window containing the UI element should be brought to the front during execution. If this option is disabled, the action will be executed in the background. Note that not all UI elements may be compatible with having the option disabled. Additionally, if execution of the action requires scrolling, disabling this option may not extract all elements.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "UIAutomation.ExtractDataFromWindow",
+      "action_id": "pad.action.af753931c0bf3add3f79",
+      "display_name": "Extract data from window",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/uiautomation_extractdatafromwindow.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Bring to front:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the window containing the UI element should be brought to the front during execution. If this option is disabled, the action will be executed in the background. Note that not all UI elements may be compatible with having the option disabled. Additionally, if execution of the action requires scrolling, disabling this option may not extract all elements.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "UIAutomation.GetElementDetails",
+      "action_id": "pad.action.f6e94e901832ac415232",
+      "display_name": "Get details of the UI element in window",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/uiautomation_getelementdetails.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Bring to front:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the window containing the UI element should be brought to the front during execution. If this option is disabled, the action will be executed in the background. Note that not all UI elements may be compatible with having the option disabled. Additionally, if execution of the action requires scrolling, disabling this option may not extract all elements.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "UIAutomation.GetWindowDetails",
+      "action_id": "pad.action.d7887b7bdf9afd2bbc90",
+      "display_name": "Get details of window",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/uiautomation_getwindowdetails.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Bring to front:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the window containing the UI element should be brought to the front during execution. If this option is disabled, the action will be executed in the background. Note that not all UI elements may be compatible with having the option disabled. Additionally, if execution of the action requires scrolling, disabling this option may not extract all elements.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "UIAutomation.GetSelectedCheckboxesInWindow",
+      "action_id": "pad.action.c7c0d1acf27024f384bf",
+      "display_name": "Get selected checkboxes in window",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/uiautomation_getselectedcheckboxesinwindow.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Bring to front:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the window containing the UI element should be brought to the front during execution. If this option is disabled, the action will be executed in the background. Note that not all UI elements may be compatible with having the option disabled. Additionally, if execution of the action requires scrolling, disabling this option may not extract all elements.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "UIAutomation.GetSelectedRadiobuttonInWindow",
+      "action_id": "pad.action.72b90326753a1b6a2576",
+      "display_name": "Get selected radio button in window",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/uiautomation_getselectedradiobuttoninwindow.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Bring to front:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the window containing the UI element should be brought to the front during execution. If this option is disabled, the action will be executed in the background. Note that not all UI elements may be compatible with having the option disabled. Additionally, if execution of the action requires scrolling, disabling this option may not extract all elements.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "UIAutomation.GetWindow",
+      "action_id": "pad.action.29481e4bb09a79d84309",
+      "display_name": "Get window",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/uiautomation_getwindow.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Bring window to front:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to bring the window to the foreground automatically upon acquiring it",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "If.UIAutomation.IfImage",
+      "action_id": "pad.action.5053ac43d4986658c3df",
+      "display_name": "If image",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/if_uiautomation_ifimage.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Find all images in the list:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Check whether all images on the list exist or don't exist",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "If.UIAutomation.IfWindowContains",
+      "action_id": "pad.action.797f407cec01671a0272",
+      "display_name": "If window contains",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/if_uiautomation_ifwindowcontains.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Check UI element state:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Check whether a specific UI element is enabled or disabled",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "UIAutomation.PopulateTextField",
+      "action_id": "pad.action.86df1f4d5892a56dee86",
+      "display_name": "Populate text field in window",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/uiautomation_populatetextfield.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Simulate action:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Simulate the keystrokes programmatically when populating text to UI text field elements. This option does not require the UI element's screen to be focused, it will not automatically bring it to the foreground. Note this option may not be applicable to every UI element.​",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "UIAutomation.PressButton",
+      "action_id": "pad.action.f04396a977aefa993248",
+      "display_name": "Press button in window",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/uiautomation_pressbutton.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Simulate action:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to simulate the move of the mouse cursor over the element prior to clicking. This option does not require the UI element's screen to be focused, it will not automatically bring it to the foreground. Note this option can be applied only to left click action and it may not be applicable to every UI element.​",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Wait.UIAutomation.WaitForImage",
+      "action_id": "pad.action.2e2a8cf3e1046a95e831",
+      "display_name": "Wait for image",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/wait_uiautomation_waitforimage.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Wait for all images:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to wait for all the images on the list to appear(disappear), or just one of them",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Wait.UIAutomation.WaitForWindow",
+      "action_id": "pad.action.a92368092522cded1d7e",
+      "display_name": "Wait for window",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/wait_uiautomation_waitforwindow.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Focus window after it opens:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Bring the window to the front after it opens, so later actions are directed at this window",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Wait.UIAutomation.WaitForWindowContent",
+      "action_id": "pad.action.6bedfcd884e8af3f20cf",
+      "display_name": "Wait for window content",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/wait_uiautomation_waitforwindowcontent.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Check UI element state:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Check whether a specific UI element is enabled or disabled",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Variables.FilterDataTable",
+      "action_id": "pad.action.61cddee60a2598557514",
+      "display_name": "Filter data table",
+      "category_name": "Variables",
+      "source_record": "04_actions/records/variables/variables_filterdatatable.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Match case:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to search for case-sensitive data. Applies only in filters: Equal to, Not equal to, Contains, Does not contain, Starts with, Does not start with, Ends with, Does not end with.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Variables.FilterList",
+      "action_id": "pad.action.839c9961fb69e28b9374",
+      "display_name": "Filter list",
+      "category_name": "Variables",
+      "source_record": "04_actions/records/variables/variables_filterlist.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Ignore text case while filtering:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to perform case-insensitive comparison of text while filtering list items. Applies to: Equal to, Not equal to, Contains, Does not contain, Starts with, Does not start with, Ends with, Does not end with.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Variables.GenerateRandomNumber",
+      "action_id": "pad.action.3f2a2b8489211fcf708e",
+      "display_name": "Generate random number",
+      "category_name": "Variables",
+      "source_record": "04_actions/records/variables/variables_generaterandomnumber.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Generate multiple numbers:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to generate a single random number or a list of random numbers",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Variables.RemoveDuplicateItemsFromList",
+      "action_id": "pad.action.db156118212ab92c4597",
+      "display_name": "Remove duplicate items from list",
+      "category_name": "Variables",
+      "source_record": "04_actions/records/variables/variables_removeduplicateitemsfromlist.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Ignore text case while searching for duplicate items:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to perform case insensitive comparison of text while searching for duplicate items (only applies to lists made of text items)",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Variables.SortList",
+      "action_id": "pad.action.0acca1672fd0f771374a",
+      "display_name": "Sort list",
+      "category_name": "Variables",
+      "source_record": "04_actions/records/variables/variables_sortlist.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Sort by list item's properties:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "If the list items are objects (such are files, folders, etc), enable this option to sort the item by a specific property. Leave this option disabled to sort the elements by their default property (e.g., file objects will be sorted by their full path)",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Word.LaunchWord",
+      "action_id": "pad.action.4d7e9f0e286101164939",
+      "display_name": "Launch Word",
+      "category_name": "Word",
+      "source_record": "04_actions/records/word/word_launchword.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Make instance visible:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to make the Word window visible or hide it",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Word.WriteToWord",
+      "action_id": "pad.action.793c99221fa0549b1748",
+      "display_name": "Write to Word document",
+      "category_name": "Word",
+      "source_record": "04_actions/records/word/word_writetoword.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Append new line:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to append a new line at the start of the overall text to write to the document",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "XML.ExecuteXPathQuery",
+      "action_id": "pad.action.c1c1e060ee8c0f1a5bd9",
+      "display_name": "Execute XPath expression",
+      "category_name": "XML",
+      "source_record": "04_actions/records/xml/xml_executexpathquery.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Get first value only:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to retrieve a single value (the first value only) or all the values that match the provided XPath expression",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "XML.WriteXmlToFile",
+      "action_id": "pad.action.867d8d14a3b5ab4d6c91",
+      "display_name": "Write XML to file",
+      "category_name": "XML",
+      "source_record": "04_actions/records/xml/xml_writexmltofile.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Format XML:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to format the XML",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    }
+  ]
+}

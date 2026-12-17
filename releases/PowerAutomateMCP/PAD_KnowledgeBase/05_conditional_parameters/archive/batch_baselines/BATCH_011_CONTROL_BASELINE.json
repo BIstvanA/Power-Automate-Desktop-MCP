@@ -1,0 +1,92 @@
+{
+  "phase": "05",
+  "batch": "011",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 3,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.1821a16307722fe0e4a6",
+      "pad_automation_id": "Excel.GetTableRange",
+      "display_name": "Get table range from Excel worksheet",
+      "category_name": "Excel",
+      "source_record": "04_actions/records/excel/excel_gettablerange.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Is pivot:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Determine whether the specified table is a pivot one",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.66a4a5d01b8500555135",
+      "pad_automation_id": "Excel.LaunchExcel",
+      "display_name": "Launch Excel",
+      "category_name": "Excel",
+      "source_record": "04_actions/records/excel/excel_launchexcel.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Make instance visible:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to make the Excel window visible or hide it",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.e10bd307af9430ada3e4",
+      "pad_automation_id": "Excel.LookupRange",
+      "display_name": "Lookup range in Excel worksheet",
+      "category_name": "Excel",
+      "source_record": "04_actions/records/excel/excel_lookuprange.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Array form:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "The array form of LOOKUP looks in the first row or column of an array for the specified value and returns a value from the same position in the last row or column of the array. Use this form of LOOKUP when the values that you want to match are in the first row or column of the array. If this option remains disabled, The vector form of LOOKUP will be used instead, which looks in a one-row or one-column range (known as a vector) for a value and returns a value from the same position in a second one-row or one-column range.",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}

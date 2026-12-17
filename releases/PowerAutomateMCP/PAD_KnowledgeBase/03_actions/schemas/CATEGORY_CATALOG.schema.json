@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PAD categories",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "version_policy",
+    "runtime_policy",
+    "observed_pad_versions",
+    "coverage",
+    "coverage_limitations",
+    "catalog_type",
+    "main_category_count",
+    "subcategory_count",
+    "total_category_count",
+    "total_action_count",
+    "categories"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version_policy": {
+      "const": "historical_observation_only_never_a_fixed_execution_requirement"
+    },
+    "runtime_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_pad_versions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "coverage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coverage_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "catalog_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "main_category_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "subcategory_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total_category_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total_action_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category_id",
+          "ui_automation_id",
+          "display_name",
+          "parent_category_id",
+          "path_automation_ids",
+          "level",
+          "description_observed",
+          "action_count_direct",
+          "action_count_recursive",
+          "subcategory_count_direct",
+          "observed_pad_versions",
+          "availability_observed",
+          "verification_status",
+          "evidence",
+          "runtime_validation_required"
+        ],
+        "properties": {
+          "category_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ui_automation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parent_category_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path_automation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description_observed": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "action_count_direct": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "action_count_recursive": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "subcategory_count_direct": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "observed_pad_versions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "availability_observed": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "runtime_validation_required": {
+            "const": true
+          }
+        }
+      }
+    }
+  }
+}

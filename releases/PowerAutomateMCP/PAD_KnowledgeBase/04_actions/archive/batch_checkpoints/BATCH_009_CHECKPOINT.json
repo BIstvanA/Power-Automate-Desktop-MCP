@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "009",
+  "category": "Flow control",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.0b88a1228ee6bd21af30",
+      "pad_automation_id": "FlowControl.ThrowCustomError",
+      "name": "Throw custom error",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/flow_control/flowcontrol_throwcustomerror.json",
+      "fields": 1,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.d92bdc890816337fe6e9",
+      "pad_automation_id": "LanguageConstructs.Wait",
+      "name": "Wait",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/flow_control/languageconstructs_wait.json",
+      "fields": 1,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.7dfff499f97b86df595c",
+      "pad_automation_id": "LanguageConstructs.GetLastError",
+      "name": "Get last error",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/flow_control/languageconstructs_getlasterror.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": true
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 3,
+  "blocked": 0,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

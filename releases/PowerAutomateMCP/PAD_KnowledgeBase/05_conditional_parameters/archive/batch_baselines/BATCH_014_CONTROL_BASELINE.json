@@ -1,0 +1,92 @@
+{
+  "phase": "05",
+  "batch": "014",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 3,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.dd90cf251976a5ad025b",
+      "pad_automation_id": "Folder.GetFiles",
+      "display_name": "Get files in folder",
+      "category_name": "Folder",
+      "source_record": "04_actions/records/folder/folder_getfiles.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Include subfolders:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to look into subfolders as well",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.63dcef5956794a195999",
+      "pad_automation_id": "Folder.GetSubfolders",
+      "display_name": "Get subfolders in folder",
+      "category_name": "Folder",
+      "source_record": "04_actions/records/folder/folder_getsubfolders.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Include subfolders:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to look into the subfolders and retrieve their subfolders (and so on) as well",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.ff66bea5feff7a1b121e",
+      "pad_automation_id": "Display.InputDialog",
+      "display_name": "Display input dialog",
+      "category_name": "Message boxes",
+      "source_record": "04_actions/records/message_boxes/display_inputdialog.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Keep input dialog always on top:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the input dialog should always remain on top of all other windows",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}

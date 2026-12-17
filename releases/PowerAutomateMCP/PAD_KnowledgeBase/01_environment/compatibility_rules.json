@@ -1,0 +1,21 @@
+﻿{
+  "schema_version": "1.0",
+  "exact_version": "candidate_only",
+  "unknown_version": "targeted_revalidation",
+  "unknown_active_version": "resolve_before_execution",
+  "locale": "verify_task_relevant_labels",
+  "runtime_refresh": [
+    "new_session",
+    "new_machine",
+    "PAD_restart",
+    "PAD_update",
+    "display_change",
+    "user_or_session_change"
+  ],
+  "distribution_exclusions": [
+    "01_environment/runtime/",
+    "10_evidence/inspection_logs/phase_01_legacy/",
+    "10_evidence/inspection_logs/phase_01_environment.json"
+  ],
+  "capabilities": "component presence is not operational verification"
+}

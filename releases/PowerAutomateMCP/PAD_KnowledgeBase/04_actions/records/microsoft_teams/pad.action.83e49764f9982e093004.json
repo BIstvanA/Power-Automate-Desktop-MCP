@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.83e49764f9982e093004",
+  "pad_automation_id": "/providers/Microsoft.PowerApps/apis/shared_teams_GetSection",
+  "display_name": "Get a section",
+  "category_name": "Microsoft Teams",
+  "catalog_description": "Gets a specific teamwork section by ID",
+  "verification_status": "catalog_documented_configuration_uninspected",
+  "dialog_opened": false,
+  "dialog_cancelled": false,
+  "dialog_title": null,
+  "initially_visible_fields": [],
+  "initially_visible_boolean_options": [],
+  "output_variables": [],
+  "error_handling": [],
+  "selectors": {
+    "action_tree_automation_id": "/providers/Microsoft.PowerApps/apis/shared_teams_GetSection",
+    "dialog_automation_id": null,
+    "cancel_button_automation_id": null,
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Cloud connector configuration/sign-in inspection deferred; user requested safe completion and prior connection dialogs were not safely cancellable.",
+    "Configuration fields, data types, requiredness, defaults, outputs and error handling are not verified.",
+    "No action dialog was opened or executed for this record; action availability derives from Phase 03 catalog."
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/REMAINING_114_CATALOG_COMPLETION.json"
+  ],
+  "observed_at": "2026-12-17T10:52:02.054624+00:00",
+  "version_is_execution_requirement": false,
+  "inspection_exclusion": "safe_catalog_only_completion"
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.d509f13a6ff0e778e3bd",
+  "pad_automation_id": "SAP.SelectNavigationBarItem",
+  "display_name": "Select SAP navigation item",
+  "category_name": "SAP automation",
+  "catalog_description": "Select a SAP menu item in the application toolbar of the SAP window.",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "Select SAP navigation item",
+  "initially_visible_fields": [],
+  "initially_visible_boolean_options": [],
+  "output_variables": [],
+  "error_handling": [
+    {
+      "ui_automation_id": "ExceptionHandlingToggleButton",
+      "label": "On error",
+      "details_inspected": false
+    }
+  ],
+  "selectors": {
+    "action_tree_automation_id": "SAP.SelectNavigationBarItem",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch155_evidence.json"
+  ],
+  "observed_at": "2026-12-17T10:45:48.5908766Z",
+  "version_is_execution_requirement": false
+}

@@ -1,0 +1,51 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "observed_at",
+    "pad_version",
+    "processes",
+    "windows",
+    "displays",
+    "compatibility",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "pad_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "processes": {
+      "type": "array"
+    },
+    "windows": {
+      "type": "array"
+    },
+    "displays": {
+      "type": "array"
+    },
+    "compatibility": {
+      "enum": [
+        "exact_version_candidate_requires_locale_and_task_checks",
+        "unknown_version",
+        "unknown_active_version"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

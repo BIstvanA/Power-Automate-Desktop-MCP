@@ -1,0 +1,191 @@
+{
+  "phase": "05",
+  "batch": "001",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 12,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.2dc15eb99236d004f406",
+      "pad_automation_id": "MouseAndKeyboard.PressReleaseKey",
+      "display_name": "Press/release key",
+      "category_name": "Mouse and keyboard",
+      "source_record": "04_actions/records/mouse_and_keyboard/mouseandkeyboard_pressreleasekey.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Control:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the Ctrl key will be pressed/released or not",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Alt:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the Alt key will be pressed/released or not",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Shift:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the Shift key will be pressed/released or not",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Win:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the Windows key will be pressed/released or not",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.afa19538557218bc2f64",
+      "pad_automation_id": "Text.Random",
+      "display_name": "Create random text",
+      "category_name": "Text",
+      "source_record": "04_actions/records/text/text_random.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Use uppercase letters (A-Z):",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether uppercase characters will be included in the generated text",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Use lowercase letters (a-z):",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether lowercase characters will be included in the generated text",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Use digits (0-9):",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether digits will be included in the generated text",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Use symbols ( , . < > ? ! + - _ # $ ^ ):",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether symbols will be included in the generated text",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.2230dec849945a109ce7",
+      "pad_automation_id": "Variables.FindOrReplaceInDataTable",
+      "display_name": "Find or replace in data table",
+      "category_name": "Variables",
+      "source_record": "04_actions/records/variables/variables_findorreplaceindatatable.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "All matches:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to find or replace text in all the matching cells found or the first matching cell only.",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Find using a regular expression:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to use a regular expression to match the cell contents with the text to find",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Match case:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to search for case-sensitive data",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Match entire cell contents:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to search for cells that contain just the specified text",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}

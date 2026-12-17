@@ -1,0 +1,1 @@
+﻿# Next loop  **Documentation:** Catalog-only; configuration uninspected.  **Observed catalog description:** Forces the next iteration of the block to take place, skipping any actions in between  Structural action intentionally not double-clicked to avoid inserting into the sandbox. No execution testing. 
