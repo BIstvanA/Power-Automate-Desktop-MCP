@@ -1,5 +1,6 @@
 from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from .native_text import validate_native_text
 
 Short = Annotated[str, StringConstraints(min_length=1, max_length=512)]
 class StrictModel(BaseModel):
@@ -71,6 +72,8 @@ class UIChange(StrictModel):
     def check_change(self):
         if (self.operation == "set_text") != (self.text is not None):
             raise ValueError("text is required only for set_text.")
+        if self.text is not None:
+            validate_native_text(self.text)
         if self.operation in {"invoke", "double_click", "click", "right_click"} and self.expected is None:
             raise ValueError("Activation requires an observable UI postcondition.")
         if not self.dry_run and not self.confirm:

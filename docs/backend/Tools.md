@@ -98,7 +98,7 @@ Append one adaptive native action; verify the sequence after saving its dialog.
 
 ### pad_apply_ui_change
 
-Dry-run or explicitly confirmed supervised designer UIA edit. Never use for production flows.
+Dry-run or explicitly confirmed supervised UIA edit. Native Edit text uses ValuePattern with password/read-only checks and verified readback; dry runs do not require Knowledge Base selector matching. Actual changes still require documented selector validation and invalidate evidence only immediately before mutation.
 
 | Argument | Type or choices | Presence |
 |---|---|---|
@@ -325,7 +325,7 @@ Dry-run or explicitly confirmed supervised designer UIA edit. Never use for prod
 
 ### pad_begin_discovered_action
 
-Begin insertion of an exact observed native leaf; a no-dialog action may insert immediately.
+Resolve an exact KB action ID, PAD automation ID or display name. Cache-miss dry runs return scan_required without PAD interaction; confirmed insertion scans the requested category and verifies a unique matching native leaf. A no-dialog action may insert immediately.
 
 | Argument | Type or choices | Presence |
 |---|---|---|
@@ -425,7 +425,7 @@ Cancel the exact pending action dialog and verify the visible sequence is unchan
 
 ### pad_commit_discovered_action
 
-Configure supported observed fields and save the pending native action dialog. Does not grant execution.
+Configure up to 200 documented native draft fields (16,384 Unicode characters each) and save the pending dialog. Supports literal text, choices, toggles and documented output-variable edits; it never grants execution.
 
 | Argument | Type or choices | Presence |
 |---|---|---|
@@ -464,7 +464,7 @@ Configure supported observed fields and save the pending native action dialog. D
           "type": "string"
         },
         "value": {
-          "maxLength": 250,
+          "maxLength": 16384,
           "title": "Value",
           "type": "string"
         }
@@ -489,6 +489,7 @@ Configure supported observed fields and save the pending native action dialog. D
       "items": {
         "$ref": "#/$defs/FieldBinding"
       },
+      "maxItems": 200,
       "title": "Bindings",
       "type": "array"
     },
@@ -559,7 +560,7 @@ Create a named disposable desktop flow through the native PAD console.
 
 ### pad_create_flow_from_spec
 
-Create or complete an exact named flow with a structured action sequence. Never executes it.
+Create or resume an exact named structured plan from verified same-session parameter evidence. Dry runs return verified_prefix_count and remaining steps; each prefix is rechecked before append and Save. Never executes the flow.
 
 | Argument | Type or choices | Presence |
 |---|---|---|
@@ -590,6 +591,7 @@ Create or complete an exact named flow with a structured action sequence. Never 
         },
         "parameters": {
           "additionalProperties": {
+            "maxLength": 16384,
             "type": "string"
           },
           "title": "Parameters",
@@ -615,7 +617,7 @@ Create or complete an exact named flow with a structured action sequence. Never 
           "items": {
             "$ref": "#/$defs/ActionSpec"
           },
-          "maxItems": 20,
+          "maxItems": 200,
           "minItems": 1,
           "title": "Actions",
           "type": "array"
@@ -717,7 +719,7 @@ Find and open an existing exact flow in the native console; never creates or edi
 
 ### pad_save_flow
 
-Invoke native Save draft; never publish. Does not claim durable persistence.
+Save a verified semantic flow or an unchanged same-session native draft. Native draft saving is draft-only and does not create execution evidence or claim durable persistence.
 
 | Argument | Type or choices | Presence |
 |---|---|---|
@@ -2010,7 +2012,7 @@ List registered tools, potential effects, settings and optional input schemas.
 
 ### pad_validate_flow
 
-Check PAD's visible Errors list and single-subflow action inventory, not runtime validity.
+Check PAD's visible Errors list and single-subflow inventory, plus separate `passes_semantic_checks` and `native_draft_save_available` fields. Neither is runtime validation.
 
 | Argument | Type or choices | Presence |
 |---|---|---|
@@ -2282,7 +2284,7 @@ Capture a foreground PAD window image only when locally enabled; may show sensit
 
 ### pad_list_native_categories
 
-Clear action search and observe installed native categories in a named designer.
+Passively list rendered categories without focus/search changes; confirm=true permits library-only focus and search navigation even when flow editing is disabled.
 
 | Argument | Type or choices | Presence |
 |---|---|---|
@@ -2318,7 +2320,7 @@ Clear action search and observe installed native categories in a named designer.
 
 ### pad_scan_action_library
 
-Expand one observed native category and its nested groups; collect exact action leaf IDs. Does not insert actions.
+With explicit confirmation, expand one observed native category and nested groups and collect exact action leaf IDs. Does not require flow-write authorization or insert actions.
 
 | Argument | Type or choices | Presence |
 |---|---|---|

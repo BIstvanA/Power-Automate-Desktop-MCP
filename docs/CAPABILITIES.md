@@ -9,18 +9,32 @@
 | Single-subflow action inventory and visible error validation | Live-tested |
 | Console-visible flow reopening | Implemented; live read-only row discovery and dry run verified; actual reopen not yet live-tested |
 | Native console My flows navigation | Implemented; select the verified PAD console Flows tab and verify MyFlowsListGrid; unit-tested; live Windows verification not yet claimed |
-| Native action dialog inspection/recovery | Implemented, mock-tested; live modal recovery not yet verified |
-| Native Save draft | PAD Saved draft status live-tested; reopen persistence not checked |
+| Native action dialog inspection/recovery | Read-only inspection does not require write authorization; output edit support uses documented live controls; mocked only, live output assignment and modal recovery not verified |
+| Native draft authoring and Save draft | Same-session identity and action fingerprint required; zero-error inventory, no open dialog, enabled Save draft, observed Saved draft status and unchanged sequence required; draft-only and no execution authority |
+| Native Save draft persistence | PAD Saved draft status can be observed; durable persistence must be checked by reopening; new paths remain live-Windows-unverified |
 | Protected semantic execution checkpoint + explicitly confirmed session restoration | Implemented and unit-tested with Windows DPAPI; end-to-end close/reopen/run not yet live verified. Defaults remain disabled. |
 | Native execution | Run invoked and actual output values verified on a five-step flow; opt-in and same-session provenance required |
 | Stop | Integrated; not live-tested |
 | Native action discovery | 46 observed native categories, 448 action leaves across live batches; hidden/virtualized items and cloud connectors not certified |
-| Generic native dialog insertion | Live-tested Create new list with native defaults; text/combo/toggle bindings integrated, broader field and action testing pending |
+| Generic native dialog insertion | On-demand KB-resolved leaf discovery; documented text/combo/toggle/output bindings and 16,384-character Unicode ValuePattern input; mocks only for new paths, PAD decides accepted field values |
+| Native library navigation | Passive listing does not focus or alter controls; confirmed category scanning is separate from flow writes and never inserts actions |
+| Resumable structured plans | Same-session exact parameter prefix only; current process and complete visible inventory required; appends only remaining steps and never runs |
 | All action parameter schemas and autonomous arbitrary action authoring | Not verified; five semantic adapters only |
 | Complex blocks, selector capture, subflows, native backup/restore, publish/import/export | Unsupported as semantic adapters |
 | Durable execution IDs/logs/debugging | Unsupported |
 
-See LIVE_TEST_20261215.md for actual evidence. Never interpret observed UI leaves as verified action schemas or runtime coverage. Default configuration is read-only and execution disabled. Local write rules stay in force.
+See LIVE_TEST_20261215.md for actual evidence. Never interpret observed UI leaves as verified action schemas or runtime coverage. Default configuration is read-only and execution disabled. Local write rules stay in force. New authoring features have mocked regression coverage only; live Windows verification remains pending.
+
+### Authoring evidence levels
+
+Read-only inspection cannot mutate PAD. Confirmed library navigation can focus,
+clear search and expand categories but cannot insert actions. Native draft
+authoring is supervised and process-local; its verified Save draft operation
+does not create an execution checkpoint. Structured semantic authoring remains
+eligible only when the supported adapters and current-session parameter
+evidence pass semantic checks. `passes_semantic_checks` remains separate from
+`native_draft_save_available`; neither a native draft nor a visible Saved draft
+status certifies persistence or execution.
 
 Adaptive compatibility uses live UIA checks across builds. pad_check_compatibility reports visible targets, not certification. Other builds have simulated coverage only.
 

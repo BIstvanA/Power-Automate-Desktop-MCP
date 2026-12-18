@@ -3,27 +3,28 @@
 The real PAD dialog is the authority for fields. No inferred parameter schemas,
 selector capture, credential entry, or execution of dynamically authored flows.
 """
-import re
 import time
 from typing import Literal
 from pydantic import Field, model_validator
 from .models import StrictModel, PadError
 from .authoring import candidates, one, wait_for, fail
+from .native_text import validate_native_text
 
 class FieldBinding(StrictModel):
     automation_id: str = Field(min_length=1,max_length=512)
     name: str = Field(max_length=512)
     operation: Literal["text","choice","toggle"]
-    value: str = Field(max_length=250)
+    value: str = Field(max_length=16384)
 
     @model_validator(mode="after")
     def validate_value(self):
-        if self.operation=="text" and not re.fullmatch(r"[A-Za-z0-9 .,_:;!?/=@-]{0,250}",self.value):
-            raise ValueError("Text bindings support simple printable ASCII without keyboard syntax.")
+        if self.operation=="text":
+            validate_native_text(self.value)
         if self.operation=="toggle" and self.value not in {"on","off"}:
             raise ValueError("Toggle value must be on or off.")
         if self.operation=="choice" and not self.value:
             raise ValueError("Choose an exact nonempty native option label.")
+        import re
         if re.search(r"password|credential|secret|token|api.?key",self.name+" "+self.automation_id,re.I):
             raise ValueError("Credential and secret fields are not supported.")
         return self
@@ -40,6 +41,68 @@ class DiscoveredAuthoring:
             fail("ACTION_NOT_OBSERVED","Scan the exact category in this MCP session first; action ID must be unique.")
         return matches[0]
 
+    def _resolve_kb_entry(self, target):
+        from .semantic import catalog, resolve
+        item = resolve(catalog(self.author.guard.kb), target)
+        return {
+            "name": item["display_name"],
+            "action_id": item["pad_automation_id"],
+            "kb_action_id": item["action_id"],
+            "category_id": item["category_name"],
+        }
+
+    def _draft_bindings_check(self, entry, bindings):
+        from .semantic import AUTO, catalog, resolve
+        item = resolve(catalog(self.author.guard.kb), entry.get("kb_action_id") or entry["action_id"])
+        if item["display_name"] != entry["name"]:
+            fail("ACTION_IDENTITY_MISMATCH", "Native dialog differs from its Knowledge Base record.")
+        known = {(field["ui_automation_id"], field["label"]): field for group in
+                 ("initially_visible_fields", "initially_visible_boolean_options")
+                 for field in item.get(group, [])}
+        seen, enabled = set(), set()
+        for binding in bindings:
+            key = (binding.automation_id, binding.name)
+            if key in seen:
+                fail("DUPLICATE_FIELD", "Bind each exact field once.")
+            seen.add(key)
+            timeout_key = ("EditableTextBox", "Timeout")
+            if item["display_name"] == "Display message" and key == timeout_key:
+                if AUTO not in enabled or binding.operation != "text" or not binding.value.strip():
+                    fail("INVALID_TIMEOUT", "A nonempty timeout requires auto-close to be enabled first.")
+                continue
+            field = known.get(key)
+            if field is None and key == ("ActionDialogVariableEditableTextBox", ""):
+                field = known.get(("ActionDialogVariableEditableTextBox",
+                                   "Produced variable (label not exposed)"))
+            if field is None:
+                fail("UNDOCUMENTED_FIELD", "Binding does not match a documented Knowledge Base field.")
+            if field.get("direction") == "output":
+                import re
+                if (key[0] != "ActionDialogVariableEditableTextBox"
+                        or field.get("control_type") != "ControlType.Edit"
+                        or binding.operation != "text"
+                        or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", binding.value)):
+                    fail("INVALID_OUTPUT_NAME", "Documented output fields require a simple PAD variable identifier.")
+                continue
+            expected = {"ControlType.Edit": "text", "ControlType.ComboBox": "choice"}.get(
+                field.get("control_type"))
+            if field in item.get("initially_visible_boolean_options", []):
+                expected = "toggle"
+            if binding.operation != expected:
+                fail("UNSUPPORTED_FIELD", "Binding operation differs from the documented field control type.")
+            if binding.operation == "toggle" and binding.value == "on":
+                enabled.add(key)
+
+        timeout_key = ("EditableTextBox", "Timeout")
+        if item["display_name"] == "Display message" and timeout_key in seen:
+            timeout = next(b for b in bindings if (b.automation_id, b.name) == timeout_key)
+            if AUTO not in enabled or not timeout.value.strip():
+                fail("INVALID_TIMEOUT", "A nonempty automatic timeout requires auto-close to be enabled.")
+        if item["display_name"] == "Display message" and AUTO in enabled and timeout_key not in seen:
+            fail("INVALID_TIMEOUT", "Specify a nonempty timeout after enabling auto-close.")
+        return {"action_id": item["action_id"], "documented_binding_count": len(bindings),
+                "draft_only": True, "execution_eligible": False}
+
     def _fields(self,dialog):
         entries=[]
         for x in dialog.descendants():
@@ -53,6 +116,7 @@ class DiscoveredAuthoring:
                     continue
             except Exception:
                 continue
+            import re
             if re.search(r"password|credential|secret|token|api.?key",i.name+" "+i.automation_id,re.I):
                 continue
             if i.control_type=="Button" and "Toggle" not in i.automation_id:
@@ -62,7 +126,6 @@ class DiscoveredAuthoring:
 
     def inspect_dialog(self,hwnd):
         root,meta,name=self.author._designer(hwnd)
-        self.author._policy(name)
         dialogs=candidates(root,"Window","DialogWindow")
         if len(dialogs)>1:
             fail("UI_AMBIGUOUS","Multiple PAD action dialogs detected; inspect the UI manually.")
@@ -114,15 +177,54 @@ class DiscoveredAuthoring:
                 "note":"Can commit/cancel observed controls, but cannot infer full action semantics or restore execution eligibility."}
 
     def begin(self,hwnd,category_id,action_id,dry_run,confirm):
-        root,meta,name=self.author._designer(hwnd)
-        self.library.bind(hwnd,meta)
-        entry=self._entry(category_id,action_id)
-        self.author._policy(name)
+        expected = self._resolve_kb_entry(action_id)
+        normalize_category=lambda value:"".join(str(value).casefold().split())
+        if normalize_category(expected["category_id"]) != normalize_category(category_id):
+            fail("ACTION_CATEGORY_MISMATCH", "Requested category does not match the Knowledge Base action record.")
+        if expected["category_id"] != category_id:
+            fail("ACTION_CATEGORY_MISMATCH", "Requested category does not match the Knowledge Base action record.")
+        cached = [x for x in self.library.entries.values()
+                  if x["category_id"] == category_id and x["action_id"] == expected["action_id"]]
+        cache_source = self.library.source
+        cache_matches_window = bool(cache_source and cache_source[0] == hwnd)
+        if len(cached) > 1:
+            fail("ACTION_NOT_UNIQUE", "The action is ambiguous in the session library cache.")
+        if not cached or not cache_matches_window:
+            if dry_run:
+                return {"dry_run":True,"scan_required":True,
+                        "resolved_action_id":expected["action_id"],
+                        "requested_category_id":category_id,
+                        "note":"The exact Knowledge Base action is not observed in this designer's session cache. No PAD interaction occurred."}
+            root,meta,name=self.author._designer(hwnd,True,confirm)
+            before_scan=self.author._snapshot(root,meta)
+            if not before_scan["complete_single_subflow"] or before_scan["error_count"] != 0:
+                fail("FLOW_STATE_UNVERIFIED","Require a completely observed Main subflow with no visible errors.")
+            scanned=self.library.scan_category(hwnd,category_id,confirm)
+            if not scanned["complete_observed_tree"]:
+                fail("CATEGORY_SCAN_INCOMPLETE","The exact category scan was incomplete; no action was inserted.")
+            root,after_meta,name=self.author._designer(hwnd,True,confirm)
+            after_scan=self.author._snapshot(root,after_meta)
+            if ((meta["hwnd"],meta["pid"],meta["process_created"],meta["title"]) !=
+                    (after_meta["hwnd"],after_meta["pid"],after_meta["process_created"],after_meta["title"])
+                    or after_scan["actions"] != before_scan["actions"]
+                    or after_scan["error_count"] != before_scan["error_count"]
+                    or not after_scan["complete_single_subflow"]):
+                fail("DESIGNER_CHANGED","Designer identity or flow inventory changed during native category scanning.")
+            cached=[x for x in self.library.entries.values()
+                    if x["category_id"]==category_id and x["action_id"]==expected["action_id"]]
+            if len(cached)!=1 or cached[0]["name"]!=expected["name"]:
+                fail("ACTION_NOT_OBSERVED","The requested KB action was not a unique observed native leaf.")
+        else:
+            root,meta,name=self.author._designer(hwnd)
+            self.library.bind(hwnd,meta)
+        entry=cached[0]
+        if entry["name"]!=expected["name"]:
+            fail("ACTION_IDENTITY_MISMATCH","Observed native leaf name does not match its Knowledge Base record.")
         state=self.author._snapshot(root,meta)
         if not state["complete_single_subflow"] or state["error_count"]!=0:
             fail("FLOW_STATE_UNVERIFIED","Require a completely observed Main subflow with no visible errors.")
         if dry_run:
-            return {"dry_run":True,"entry":entry,"before_count":state["action_count"],
+            return {"dry_run":True,"scan_required":False,"entry":entry,"before_count":state["action_count"],
                     "note":"Some native actions insert immediately; a confirmed begin may change the flow."}
         self.author._designer(hwnd,True,confirm)
         if self.author._dialog(root) or hwnd in self.pending:
@@ -149,11 +251,6 @@ class DiscoveredAuthoring:
         item=one(root,"TreeItem",action_id,entry["name"])
         if int(item.iface_expand_collapse.CurrentExpandCollapseState)!=3:
             fail("NOT_ACTION_LEAF","Observed item is no longer an action leaf.")
-        # Generic additions are not eligible for automatic execution.
-        self.author.created.pop(hwnd,None)
-        self.author.drafts.pop(hwnd,None)
-        self.author.restored.pop(hwnd,None)
-        self.author.checkpoints.revoke(name)
         self.author._click(root,item,double=True)
         end=time.monotonic()+5
         while time.monotonic()<end:
@@ -161,25 +258,41 @@ class DiscoveredAuthoring:
             if dialog:
                 if dialog.element_info.name!=entry["name"]:
                     fail("UNEXPECTED_DIALOG","Native dialog title does not match the observed action. Inspect manually.")
+                current_root,current_meta,_=self.author._designer(hwnd,True,confirm)
+                if (current_meta["pid"],current_meta["process_created"],current_meta["title"]) != (
+                        meta["pid"],meta["process_created"],meta["title"]):
+                    fail("DESIGNER_CHANGED","Designer identity changed while opening the action dialog.")
                 self.pending[hwnd]={"entry":entry,"before":state,"dialog_hwnd":dialog.handle,
-                                    "process_created":meta["process_created"]}
+                                    "process_created":meta["process_created"],"meta":meta}
                 return {"dialog_open":True,"entry":entry,"fields":self._fields(dialog),
                         "note":"Observed controls only; requiredness, types and defaults are not inferred. Commit or cancel in this session."}
             try:
                 after=self.author._snapshot(root,meta)
                 if after["action_count"]!=state["action_count"]:
-                    return self._result(entry,state,after)
+                    return self._result(entry,state,after,meta)
             except PadError:
                 pass
             time.sleep(.15)
         fail("INSERT_STATE_UNKNOWN","No action dialog or verified insertion was observed. Inspect PAD before retrying.")
 
-    def _result(self,entry,before,after):
+    def _result(self,entry,before,after,meta=None):
         old=before["actions"]
         new=after["actions"]
         appended=new[len(old):] if new[:len(old)]==old else []
-        verified=(after["complete_single_subflow"] and after["error_count"]==0 and
-                  any(x["action"]==entry["name"] or x["native_label"]==entry["name"] for x in appended))
+        verified=(len(appended)==1 and len(new)==len(old)+1
+                  and appended[0]["action"]==entry["name"]
+                  and after["complete_single_subflow"] and after["error_count"]==0)
+        if verified and meta is not None:
+            live_root,live_meta,_=self.author._designer(meta["hwnd"])
+            verified=((live_meta["pid"],live_meta["process_created"],live_meta["title"]) ==
+                      (meta["pid"],meta["process_created"],meta["title"])
+                      and self.author._snapshot(live_root,live_meta)["actions"]==new)
+            if verified:
+                self.author.checkpoints.revoke(live_meta["title"][len("Power Automate | "):])
+                self.author.created.pop(meta["hwnd"],None)
+                self.author.drafts.pop(meta["hwnd"],None)
+                self.author.restored.pop(meta["hwnd"],None)
+                self.author.remember_native_draft(live_meta,after)
         return {"inserted":bool(appended),"verified_ui_sequence":bool(verified),
                 "entry":entry,"after":after,
                 "note":"Observed native canvas effect only; generic action behavior and runtime semantics are unverified."}
@@ -189,19 +302,25 @@ class DiscoveredAuthoring:
         if not record:
             fail("NO_PENDING_DIALOG","Begin the observed action in this MCP session first.")
         root,meta,name=self.author._designer(hwnd,True,confirm)
-        if meta["process_created"]!=record["process_created"]:
+        expected_meta=record.get("meta",{})
+        if (meta["hwnd"],meta["pid"],meta["process_created"],meta["title"]) != (
+                expected_meta.get("hwnd",hwnd),expected_meta.get("pid",meta["pid"]),
+                record["process_created"],expected_meta.get("title",meta["title"])):
             fail("STALE_DIALOG","Designer process changed.")
         dialog=self.author._dialog(root,record["entry"]["name"])
         if not dialog or dialog.handle!=record["dialog_hwnd"]:
             fail("STALE_DIALOG","The original action dialog is no longer present.")
+        state=self.author._snapshot(root,meta)
+        if (state["actions"]!=record["before"]["actions"] or
+                not state["complete_single_subflow"] or state["error_count"]!=0):
+            fail("FLOW_CHANGED","Flow inventory changed while the native action dialog was open.")
         self.author._foreground(dialog)
         return root,meta,dialog,record
 
     def commit(self,hwnd,bindings,dry_run,confirm):
         if hwnd not in self.pending:
             fail("NO_PENDING_DIALOG","Begin the observed action first.")
-        from .semantic import bindings_check
-        evidence = bindings_check(self.author.guard.kb, self.pending[hwnd]["entry"], bindings)
+        evidence = self._draft_bindings_check(self.pending[hwnd]["entry"], bindings)
         if dry_run:
             return {"kb_evidence":evidence,"dry_run":True,"binding_count":len(bindings),"entry":self.pending[hwnd]["entry"]}
         root,meta,dialog,record=self._pending(hwnd,confirm)
@@ -238,11 +357,16 @@ class DiscoveredAuthoring:
             else:
                 fail("UNSUPPORTED_FIELD","Only observed text, combo and native toggle bindings are supported.")
         self.author._foreground(dialog)
+        flow_name=meta["title"][len("Power Automate | "):]
+        self.author.checkpoints.revoke(flow_name)
+        self.author.created.pop(hwnd,None)
+        self.author.drafts.pop(hwnd,None)
+        self.author.restored.pop(hwnd,None)
         one(dialog,"Button","ActionDialogButtonSaveButton").invoke()
         wait_for(lambda:not self.author._dialog(root),5)
         self.pending.pop(hwnd,None)
         after=self.author._snapshot(root,meta)
-        return {"kb_evidence": evidence, **self._result(record["entry"],record["before"],after)}
+        return {"draft_validation": evidence, **self._result(record["entry"],record["before"],after,meta)}
 
     def cancel(self,hwnd,dry_run,confirm):
         if hwnd not in self.pending:

@@ -2,11 +2,13 @@
 import time
 from .detection import require_windows, process_identity, is_pad, file_version
 from .models import ControlRef, Selector, UIChange, PadError
+from .native_text import assign_value, normalize_line_endings
 
 # Defense in depth, NOT a sandbox. Only use writable designer windows.
+SENSITIVE = ("password", "credential", "secret", "token", "api key", "api-key",
+             "account", "connection")
 BLOCKED = ("delete", "remove", "run", "execute", "stop", "publish", "share", "overwrite",
-           "sign out", "sign in", "password", "credential", "export", "import", "save",
-           "close", "account", "environment", "connection", "secret", "token", "purchase")
+           "sign out", "sign in", "export", "import", "save", "close", "environment", "purchase")
 
 def matches(node, selector: Selector):
     return all(node.get(k) == v for k, v in selector.model_dump(exclude_none=True).items())
@@ -183,7 +185,13 @@ class Windows:
             raise PadError("CONFIRM_REQUIRED", "Review the dry run and explicitly confirm before changing PAD.")
         if not (node["name"] or node["automation_id"]):
             raise PadError("UNKNOWN_CONTROL", "Cannot activate an unidentified control.")
-        if any(s in (node["name"] + " " + node["automation_id"]).casefold() for s in BLOCKED):
+        labels=(node["name"] + " " + node["automation_id"]).casefold()
+        if change.operation == "set_text":
+            if node["control_type"] != "Edit":
+                raise PadError("NOT_EDIT", "Only native Edit controls are supported for set_text.")
+            if any(s in labels for s in SENSITIVE):
+                raise PadError("MANUAL_ONLY", "Credential, secret, token, account, and connection fields are manual only.")
+        elif any(s in labels for s in (*BLOCKED,*SENSITIVE)):
             raise PadError("MANUAL_ONLY", "Potentially destructive, save, execution, or account operation is manual only.")
         if not node["enabled"] or not node["visible"] or node["protected"]:
             raise PadError("UNSAFE_CONTROL", "Control is unavailable or protected.")
@@ -195,14 +203,23 @@ class Windows:
         if win32gui.GetForegroundWindow() != hwnd or win32gui.IsIconic(hwnd):
             raise PadError("NOT_FOREGROUND", "Manually bring the exact connected PAD window to the foreground.")
 
-    def apply(self, change: UIChange):
+    @staticmethod
+    def _not_obscured(control, hwnd):
+        import win32gui, win32con
+        rect=control.rectangle()
+        center=((rect.left+rect.right)//2,(rect.top+rect.bottom)//2)
+        hit=win32gui.WindowFromPoint(center)
+        if not hit or win32gui.GetAncestor(hit,win32con.GA_ROOT)!=hwnd:
+            raise PadError("OBSCURED","Target is not inside the foreground PAD window.")
+
+    def apply(self, change: UIChange, before_write=None):
         w, meta, node = self.resolve(change.target)
         if change.dry_run:
             return {"dry_run": True, "performed": False, "operation": change.operation, "target": node,
                     "local_write_policy_allows_window": self.settings.can_write(meta["title"], meta["process_name"])}
         self.authorize(meta, node, change)
         self.foreground(meta["hwnd"])
-        if change.expected:
+        if change.expected and change.operation != "set_text":
             before = self.effect_state(meta["hwnd"], change.expected)
             wanted = change.expected.state == "present"
             if before is None or before == wanted:
@@ -213,30 +230,67 @@ class Windows:
         self.foreground(meta["hwnd"])
         op = change.operation
         if op == "set_text":
-            if node["control_type"] != "Edit":
-                raise PadError("NOT_EDIT", "Only native non-password Edit controls are supported for set_text.")
-            w.set_edit_text(change.text)
-            verified = safe(w.get_value) == change.text
+            if not w.is_visible() or not w.is_enabled():
+                raise PadError("UNSAFE_CONTROL", "Control is unavailable or protected.")
+            try:
+                pattern=w.iface_value
+                current=pattern.CurrentValue
+                if bool(pattern.CurrentIsReadOnly):
+                    raise PadError("FIELD_READ_ONLY","Native ValuePattern is read-only.")
+            except PadError:
+                raise
+            except Exception as exc:
+                raise PadError("VALUE_PATTERN_UNAVAILABLE","Native ValuePattern is unavailable.") from exc
+            if isinstance(current,str) and normalize_line_endings(current)==normalize_line_endings(change.text):
+                return {"performed":False,"verified_ui_effect":True,"operation":op,
+                        "note":"Requested text was already present; no mutation or evidence invalidation occurred."}
+            if change.expected:
+                before=self.effect_state(meta["hwnd"],change.expected)
+                wanted=change.expected.state=="present"
+                if before is None or before==wanted:
+                    raise PadError("UNPROVABLE_EFFECT","Postcondition already holds or bounded tree cannot establish its starting state. No write performed.")
+            self._not_obscured(w,meta["hwnd"])
+            if before_write:
+                before_write()
+            assign_value(w,change.text)
+            verified = True
         elif op == "invoke":
+            if before_write:
+                before_write()
             w.invoke()
             verified = False
         elif op == "expand":
+            try:
+                _=w.iface_expand_collapse.CurrentExpandCollapseState
+            except Exception as exc:
+                raise PadError("PATTERN_UNAVAILABLE","ExpandCollapse pattern is unavailable.") from exc
+            if before_write:
+                before_write()
             w.expand()
             verified = safe(lambda: int(w.iface_expand_collapse.CurrentExpandCollapseState)) == 1
         elif op == "collapse":
+            try:
+                _=w.iface_expand_collapse.CurrentExpandCollapseState
+            except Exception as exc:
+                raise PadError("PATTERN_UNAVAILABLE","ExpandCollapse pattern is unavailable.") from exc
+            if before_write:
+                before_write()
             w.collapse()
             verified = safe(lambda: int(w.iface_expand_collapse.CurrentExpandCollapseState)) == 0
         elif op == "select":
+            try:
+                _=w.iface_selection_item.CurrentIsSelected
+            except Exception as exc:
+                raise PadError("PATTERN_UNAVAILABLE","SelectionItem pattern is unavailable.") from exc
+            if before_write:
+                before_write()
             w.select()
             verified = safe(lambda: bool(w.iface_selection_item.CurrentIsSelected)) is True
         else:
             # Fallback only to the live UIA control, never arbitrary coordinates.
-            import win32gui, win32con
-            rect = w.rectangle()
-            center = ((rect.left + rect.right)//2, (rect.top + rect.bottom)//2)
-            hit = win32gui.WindowFromPoint(center)
-            if not hit or win32gui.GetAncestor(hit, win32con.GA_ROOT) != meta["hwnd"]:
-                raise PadError("OBSCURED", "Control is not in the foreground PAD window.")
+            self._not_obscured(w,meta["hwnd"])
+            if before_write:
+                before_write()
             {"double_click": w.double_click_input, "right_click": w.right_click_input,
              "click": w.click_input}[op]()
             verified = False

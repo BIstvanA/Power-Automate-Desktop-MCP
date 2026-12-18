@@ -43,7 +43,7 @@ class Checkpoints:
         return self.directory / (key + ".checkpoint")
 
     def record(self, name, version, actions, specs, semantic_proof=None):
-        if not actions or len(actions) != len(specs) or len(actions)>20:
+        if not actions or len(actions) != len(specs) or len(actions)>200:
             raise PadError("CHECKPOINT_UNVERIFIED", "Action count and authored spec count must match.")
         labels = [a["action"] for a in actions]
         if labels != [s["action"] for s in specs]:

@@ -59,7 +59,7 @@ Send the following arguments to `pad_create_flow_from_spec`. This example leaves
 }
 ```
 
-All parameters are strings. A plan accepts 1 to 20 actions. The default save_draft is true when omitted. Use the exact flow name, up to 80 printable characters without surrounding whitespace. No prefix is required.
+All parameters are strings. A plan accepts 1 to 200 actions. The default save_draft is true when omitted. Use the exact flow name, up to 80 printable characters without surrounding whitespace. No prefix is required. An existing designer can resume a plan only when its visible sequence and every parameter match the current-session structured authoring prefix exactly.
 
 | Adapter | Validation beyond the JSON schema |
 |---|---|
@@ -69,24 +69,36 @@ All parameters are strings. A plan accepts 1 to 20 actions. The default save_dra
 | Generate random number | Integer strings with 0 <= minimum < maximum <= 1000000. |
 | Display message | title and message required. Optional auto_close_seconds accepts 1 to 60. Avoid blocking dialogs in execution tests. |
 
-Text inputs use a restricted printable ASCII set and a 250-character limit. Multiline text, credentials and arbitrary keyboard expressions are outside scope.
+Native text values accept up to 16,384 Unicode characters, including paths, wildcards, PAD variables/expressions, quotes, multiline text and literal strings such as `{ENTER}`. NUL, unsupported control characters and unpaired surrogates are rejected. Values are literal ValuePattern assignments, not keyboard instructions. Passing validation does not mean PAD accepts a particular field value. Execution-eligible structured actions retain their stricter adapter and expression checks.
 
 ## Supervised changes
 
 Only work in an explicitly approved disposable designer. Verify its full title and the narrow local write prefix. Hold the intended window in the foreground. A preview is separate from permission to perform an operation. Consult the tool signature for confirmation flags. Never apply confirmation settings indiscriminately across calls.
 
-- **Structured authoring.** The server creates a new flow or checks an existing_hwnd for the exact named, empty, single-subflow designer. It checks the count before each append. If a step fails, inspect last_verified_action_count, failed_action when present and the live designer. A partial plan is not rolled back. Do not resubmit it against a populated flow.
+- **Structured authoring.** The server creates a new flow or verifies an exact same-session authored plan prefix on existing_hwnd. Dry runs return `verified_prefix_count` and only the remaining actions. Each prefix is rechecked before append and Save. If a step fails, inspect `last_verified_action_count`, `failed_action` when present and the live designer. A partial plan is not rolled back. Changed parameters, restored markers and generic native draft markers cannot prove a prefix.
 - **Single action.** Inspect the current count, preview `pad_add_action` with expected_count and verify the resulting action list and error count after any approved edit.
 - **Generic UI changes.** `pad_apply_ui_change` requires a current connected target for actual changes. Activation requires an observable postcondition. A click alone proves nothing. Leave sensitive, blocked and ambiguous controls for manual handling.
-- **Drafts.** A verified Save draft status is evidence of the visible status only. Check persistence after reopening separately. Never assume that checkpoint data can restore a lost flow.
+- **Native drafts.** Generic action evidence is process-local and draft-only. Save requires unchanged designer identity and action fingerprint, complete single-subflow inventory, zero visible PAD errors, no active dialog and an enabled Save draft control. PAD must report `Status: Saved draft`, with the action sequence unchanged afterward. No execution checkpoint is created, and persistence remains unverified until reopening.
 
 ## Discover native actions
 
 The candidate catalog records visible pane observations. Select the actual pane, refresh it with `pad_refresh_action_catalog`, then search or list its categories. A dialog observation from `pad_get_action_schema` is limited to exposed controls.
 
-The native library has a separate session cache. Category discovery and scanning can move the UI. Use approved windows and the required confirmations. List native categories, scan one to five observed category IDs per batch and search with pagination. Rescan after changing designers. Native action IDs and cloud connectors are distinct.
+The native library has a separate session cache. `pad_list_native_categories(confirm=false)` passively lists rendered categories without focus or search changes. Confirmed library navigation can focus and clear search, expand categories, and restore expansion states; it does not require flow-write authorization. Scans still require explicit confirmation, are bounded, and never insert actions. Rescan after changing designers.
 
-For an approved generic insertion, preview `pad_begin_discovered_action` with observed category and action IDs. Some actions insert immediately. Inspect the result before attempting a commit. For an open dialog, use exact observed automation IDs and names. Supported bindings are simple text, an exact choice or a toggle with on/off. An empty bindings list may accept native defaults. Cancel the pending dialog if uncertain. Cancellation cannot undo an action already inserted. Generic insertion does not qualify for automatic execution.
+For an approved generic insertion, `pad_begin_discovered_action` accepts an exact KB action ID, PAD automation ID or display name. A dry-run cache miss returns `scan_required` without UI interaction. Confirmed insertion scans the requested category, then requires a unique observed leaf matching the KB name and rechecks designer identity, flow sequence and errors. For an open dialog, bind only exact documented selectors and live controls. Text, choice, toggle and documented produced-variable controls are supported; output names must be simple variable identifiers. Cancellation cannot undo an action already inserted. Generic insertion never qualifies for automatic execution.
+
+Example bindings for the observed **Get files in folder** dialog:
+
+```json
+[
+  {"automation_id":"EditableTextBox","name":"Folder","operation":"text","value":"C:\\Temp"},
+  {"automation_id":"EditableTextBox","name":"File filter","operation":"text","value":"*.xlsx"},
+  {"automation_id":"BooleanArgumentTemplateToggleButton","name":"Include subfolders:","operation":"toggle","value":"on"}
+]
+```
+
+An output variable can additionally be set with `automation_id:"ActionDialogVariableEditableTextBox"`, an empty live `name` for the KB placeholder `Produced variable (label not exposed)`, `operation:"text"` and a simple identifier value. Native field validation does not certify PAD acceptance; PAD remains authoritative.
 
 ## Recovery and execution boundaries
 
@@ -106,5 +118,5 @@ Use `pad_get_execution_status` for current designer state. `pad_read_test_output
 | NOT_FOREGROUND or DIALOG_OPEN | Inspect the desktop manually. Resolve the visible modal before continuing. |
 | BUSY or ABANDONED_LOCK | Check for another controlling process and inspect for partial changes. |
 | TIMEOUT, QUARANTINED or POSTCONDITION_TIMEOUT | Inspect the actual UI before any further changes. Restart a quarantined server. Never replay a mutation on timeout. |
-| PLAN_REQUIRES_EMPTY_FLOW | Confirm title, visible action count and subflow count. Preserve existing work. |
+| PLAN_EVIDENCE_UNAVAILABLE / PLAN_PARAMETERS_CHANGED | Require the complete original structured specification and the exact same-session parameter prefix; inspect and preserve any unrelated work. |
 | Unclear run outcome | Verify actual outputs independently. Ready status alone cannot identify a run. |

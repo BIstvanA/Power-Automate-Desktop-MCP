@@ -1,12 +1,13 @@
 """Adaptive semantic PAD UIA adapters. No private storage or cloud API."""
 import re
 import time
-from typing import Literal
+from typing import Annotated, Literal
 from pydantic import Field, model_validator
 from .models import StrictModel, PadError
 from .detection import file_version
 from .windows import safe
 from .checkpoints import Checkpoints, snapshot_digest
+from .native_text import assign_value, validate_native_text
 
 from . import TESTED_VERSION
 
@@ -28,7 +29,7 @@ def valid_flow_name(name):
 
 class ActionSpec(StrictModel):
     action: Literal["Set variable", "Wait", "Get current date and time", "Generate random number", "Display message"]
-    parameters: dict[str, str] = Field(default_factory=dict)
+    parameters: dict[str, Annotated[str, Field(max_length=16384)]] = Field(default_factory=dict)
     @model_validator(mode="after")
     def check_fields(self):
         expected = set(ADAPTERS[self.action][2])
@@ -37,9 +38,7 @@ class ActionSpec(StrictModel):
         if not expected <= keys <= expected | optional:
             raise ValueError(f"Required keys: {sorted(expected)}; optional keys: {sorted(optional)}")
         for value in self.parameters.values():
-            # UI typing is restricted to printable text without pywinauto key syntax.
-            if not re.fullmatch(r"[A-Za-z0-9 .,_:;!?/=@%&-]{1,250}", value):
-                raise ValueError("Use simple printable ASCII text (no key syntax or multiline input).")
+            validate_native_text(value, allow_empty=False)
         if self.action == "Set variable" and not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", self.parameters["variable"]):
             raise ValueError("Variable must be a simple PAD identifier.")
         if self.action == "Wait" and (not self.parameters["seconds"].isdigit() or not 1 <= int(self.parameters["seconds"]) <= 60):
@@ -56,7 +55,7 @@ class ActionSpec(StrictModel):
 
 class FlowSpec(StrictModel):
     name: str = Field(min_length=1,max_length=80)
-    actions: list[ActionSpec] = Field(min_length=1,max_length=20)
+    actions: list[ActionSpec] = Field(min_length=1,max_length=200)
     save_draft: bool = True
     @model_validator(mode="after")
     def check_name(self):
@@ -96,6 +95,7 @@ class Authoring:
         self.drafts = {}
         self.created = {}  # process lifetime only; no guessed native flow IDs
         self.restored = {}  # explicitly reauthorized after restart; still exact-window scoped
+        self.native_drafts = {}
         self.checkpoints = Checkpoints()
 
     def compatibility(self, hwnd):
@@ -158,13 +158,11 @@ class Authoring:
 
     def _edit(self, dialog, control, value):
         self._foreground(dialog)
-        if bool(control.element_info.element.CurrentIsPassword):
-            fail("PROTECTED","Password controls are not supported.")
+        if not control.is_visible() or not control.is_enabled():
+            fail("CONTROL_UNAVAILABLE", "Native field is not visible and enabled.")
         self._click(dialog,control)
         self._foreground(dialog)
-        control.type_keys("^a"+value, with_spaces=True, pause=.005)
-        if control.get_value()!=value:
-            fail("FIELD_NOT_VERIFIED","Native field value did not match requested input.")
+        assign_value(control, value)
 
     def _dialog(self, root, name=None):
         items=candidates(root,"Window","DialogWindow")
@@ -209,6 +207,54 @@ class Authoring:
         from .semantic import existing
         return existing(self, hwnd, meta, name, state, extra)
 
+    def _check_native_draft_action(self, spec):
+        from .semantic import catalog, resolve, fields as documented_fields
+        records = catalog(self.guard.kb)
+        item = resolve(records, ADAPTERS[spec.action][1])
+        known = documented_fields(item)
+        for key, selector in ADAPTERS[spec.action][2].items():
+            if key == "variable":
+                continue
+            field = known.get(selector)
+            if (not field or field.get("direction") != "input"
+                    or field.get("control_type") != "ControlType.Edit"):
+                fail("KB_VERIFICATION_REQUIRED", "Structured draft field does not match the documented input control.")
+        if "auto_close_seconds" in spec.parameters:
+            if ("BooleanArgumentTemplateToggleButton", "Close message box automatically:") not in known:
+                fail("KB_VERIFICATION_REQUIRED", "Automatic close is not documented for this action.")
+        return {"draft_only": True, "execution_eligible": False,
+                "action_id": item["action_id"]}
+
+    def remember_native_draft(self, meta, state):
+        if self.windows is not None and hasattr(self.windows,"window"):
+            live_root,live_meta=self.windows.window(meta["hwnd"])
+            identity=("hwnd","pid","process_created","title")
+            if any(live_meta.get(key)!=meta.get(key) for key in identity):
+                fail("NATIVE_DRAFT_UNVERIFIED","Designer identity changed before recording native draft evidence.")
+            state=self._snapshot(live_root,live_meta)
+        if (state.get("hwnd") != meta.get("hwnd") or state.get("title") != meta.get("title")
+                or not state.get("complete_single_subflow") or state.get("error_count") != 0
+                or state.get("action_count") != len(state.get("actions", []))):
+            fail("NATIVE_DRAFT_UNVERIFIED", "Native draft evidence requires a complete, error-free live inventory.")
+        self.native_drafts[meta["hwnd"]] = {
+            "hwnd": meta["hwnd"], "pid": meta["pid"],
+            "process_created": meta["process_created"], "title": meta["title"],
+            "digest": snapshot_digest(state["actions"]),
+        }
+        return True
+
+    def is_native_draft(self, hwnd, meta, state):
+        marker = self.native_drafts.get(hwnd)
+        return bool(marker
+                    and marker["hwnd"] == hwnd == meta.get("hwnd") == state.get("hwnd")
+                    and marker["pid"] == meta.get("pid")
+                    and marker["process_created"] == meta.get("process_created")
+                    and marker["title"] == meta.get("title") == state.get("title")
+                    and state.get("complete_single_subflow")
+                    and state.get("error_count") == 0
+                    and state.get("action_count") == len(state.get("actions", []))
+                    and marker["digest"] == snapshot_digest(state.get("actions", [])))
+
     def audit(self, hwnd):
         root, meta, name = self._designer(hwnd)
         state = self.validate(hwnd)
@@ -217,13 +263,55 @@ class Authoring:
         except PadError as exc:
             state["semantic"] = {"ok": False, "error": {"code": exc.code, "message": exc.message}}
         state["passes_semantic_checks"] = state["passes_visible_checks"] and state["semantic"]["ok"]
+        root,meta,_ = self._designer(hwnd)
+        state["native_draft_save_available"] = self.is_native_draft(hwnd,meta,state)
         return state
 
     def validate(self,hwnd):
         state=self.inventory(hwnd)
         state["passes_visible_checks"]=state["complete_single_subflow"] and state["error_count"]==0
+        root,meta,_=self._designer(hwnd)
+        state["native_draft_save_available"]=self.is_native_draft(hwnd,meta,state)
         state["note"]="Visible single-subflow inventory and PAD Errors list only; not runtime validation."
         return state
+
+    def check_plan_prefix(self, hwnd, spec, meta, state):
+        if meta["title"] != TITLE + spec.name:
+            fail("PLAN_NAME_MISMATCH","The live designer title must exactly match the requested flow name.")
+        if (not state["complete_single_subflow"] or state["action_count"] != len(state["actions"])
+                or state["error_count"] != 0):
+            fail("FLOW_STATE_UNVERIFIED","A complete single-subflow inventory with zero visible errors is required.")
+        count=state["action_count"]
+        if count > len(spec.actions):
+            fail("PLAN_PREFIX_TOO_LONG","Existing action count exceeds the requested structured plan.")
+        if hwnd in self.restored:
+            fail("PLAN_EVIDENCE_UNAVAILABLE","Restored execution markers cannot prove structured plan parameters.")
+        if hwnd in self.native_drafts:
+            fail("PLAN_EVIDENCE_UNAVAILABLE","Generic native draft markers cannot prove structured plan parameters.")
+        provenance=self.created.get(hwnd)
+        if not provenance or provenance[:2] != (meta["process_created"],state["actions"]):
+            provenance=self.drafts.get(hwnd)
+        if not provenance or provenance[:2] != (meta["process_created"],state["actions"]):
+            fail("PLAN_EVIDENCE_UNAVAILABLE","Resume requires current-session structured authoring evidence.")
+        authored=provenance[2]
+        if len(authored) != count:
+            fail("PLAN_EVIDENCE_UNAVAILABLE","Session parameter evidence does not cover the full visible action prefix.")
+        expected=[action.model_dump() for action in spec.actions[:count]]
+        if authored != expected:
+            fail("PLAN_PARAMETERS_CHANGED","Existing authored parameters do not exactly match the requested plan prefix.")
+        from .semantic import validate
+        proof=validate(self.guard.kb,authored,state["actions"])
+        return {"verified_prefix_count":count,"remaining_actions":[
+                    action.model_dump() for action in spec.actions[count:]],
+                "semantic":proof}
+
+    def plan_inventory(self, hwnd, spec):
+        root,meta,name=self._designer(hwnd)
+        if self._dialog(root):
+            fail("DIALOG_OPEN","Close the active action dialog before resuming a structured plan.")
+        state=self._snapshot(root,meta)
+        prefix=self.check_plan_prefix(hwnd,spec,meta,state)
+        return {**state,**prefix}
 
     def _console(self):
         consoles=[x for x in self.windows.list_windows()
@@ -364,6 +452,7 @@ class Authoring:
         # A reopened flow is not session-created. Never inherit execution provenance.
         self.created.pop(designer["hwnd"],None)
         self.drafts.pop(designer["hwnd"],None)
+        self.native_drafts.pop(designer["hwnd"],None)
         self.restored.pop(designer["hwnd"],None)
         return {"already_open":False,"reopened":True,"verified":True,
                 "execution_provenance_restored":False,
@@ -420,6 +509,7 @@ class Authoring:
         if not state["complete_single_subflow"] or state["action_count"]!=0:
             fail("CREATE_UNVERIFIED","New designer opened but empty Main flow not verified.")
         self.checkpoints.revoke(name)
+        self.native_drafts.pop(meta["hwnd"],None)
         self.created[meta["hwnd"]] = (meta["process_created"], [], [])
         return {"created":True,**state}
 
@@ -429,12 +519,20 @@ class Authoring:
         before=self._snapshot(root,meta)
         if not before["complete_single_subflow"] or before["error_count"]!=0:
             fail("FLOW_STATE_UNVERIFIED","Require a fully observed single-subflow with zero visible errors.")
-        before["semantic"] = self.semantic_check(hwnd, meta, name, before, spec)
+        native_draft = self.is_native_draft(hwnd,meta,before)
+        if native_draft:
+            before["draft_validation"] = self._check_native_draft_action(spec)
+        else:
+            before["semantic"] = self.semantic_check(hwnd, meta, name, before, spec)
         if expected_count is not None and before["action_count"]!=expected_count:
             fail("FLOW_CHANGED","Action count changed from the expected checkpoint.")
         if dry_run:
             return {"dry_run":True,"action":spec.action,"before":before}
-        self._designer(hwnd,True,confirm)
+        write_root,write_meta,_=self._designer(hwnd,True,confirm)
+        if (write_meta["hwnd"],write_meta["pid"],write_meta["process_created"],write_meta["title"]) != (
+                meta["hwnd"],meta["pid"],meta["process_created"],meta["title"]):
+            fail("DESIGNER_CHANGED","Designer identity changed before appending the action.")
+        root=write_root
         if self._dialog(root):
             fail("DIALOG_OPEN","Close existing action dialog before inserting.")
         self._focus(root)
@@ -479,6 +577,13 @@ class Authoring:
             fail("INSERT_UNVERIFIED","Native action dialog closed but expected appended action sequence was not verified.")
         if after["error_count"]!=0:
             fail("PAD_VALIDATION_ERRORS","PAD reports errors after insertion; inspect before continuing.")
+        if native_draft:
+            self.created.pop(hwnd,None)
+            self.drafts.pop(hwnd,None)
+            self.restored.pop(hwnd,None)
+            self.remember_native_draft(meta,after)
+            return {"draft_only":True,"execution_eligible":False,"inserted":True,
+                    "verified_ui_sequence":True,**after}
         # A previously empty designer may be authored without granting run eligibility.
         previous=self.created.get(hwnd)
         if previous and previous[:2] == (meta["process_created"],before["actions"]):
@@ -495,37 +600,69 @@ class Authoring:
         state=self.validate(hwnd)
         if not state["passes_visible_checks"]:
             fail("PAD_VALIDATION_ERRORS","Save requires zero visible errors and a complete single-subflow inventory.")
-        state["semantic"] = self.semantic_check(hwnd, meta, name, state)
+        native_draft = self.is_native_draft(hwnd,meta,state)
+        semantic = None
+        try:
+            semantic = self.semantic_check(hwnd, meta, name, state)
+        except PadError:
+            if not native_draft:
+                raise
+        state["passes_semantic_checks"] = bool(semantic and semantic.get("ok"))
+        state["semantic"] = semantic if semantic else {
+            "ok": False, "draft_only": True, "execution_eligible": False,
+            "note": "Generic native draft evidence is not semantic execution evidence."}
+        state["native_draft_save_available"] = native_draft
         if dry_run:
             return {"dry_run":True,**state}
-        self._designer(hwnd,True,confirm)
+        write_root,write_meta,_=self._designer(hwnd,True,confirm)
+        if (write_meta["hwnd"],write_meta["pid"],write_meta["process_created"],write_meta["title"]) != (
+                meta["hwnd"],meta["pid"],meta["process_created"],meta["title"]):
+            fail("DESIGNER_CHANGED","Designer identity changed before Save draft.")
+        root=write_root
+        if native_draft and not self.is_native_draft(hwnd,meta,state):
+            fail("NATIVE_DRAFT_MISMATCH","Native draft identity or visible action sequence changed.")
         if self._dialog(root):
             fail("DIALOG_OPEN","Close the current action dialog first.")
         self._focus(root)
+        if self._dialog(root):
+            fail("DIALOG_OPEN","An action dialog opened before Save draft.")
         button=one(one(root,"Custom","SaveDraftFlowButton"),"Button",name="Save draft")
         if not button.is_enabled():
             fail("SAVE_UNAVAILABLE","Native Save draft is disabled.")
         latest = self._snapshot(root, meta)
         if latest["actions"] != state["actions"] or not latest["complete_single_subflow"] or latest["error_count"] != 0:
             fail("FLOW_CHANGED", "Live inventory changed before Save.")
+        if native_draft and not self.is_native_draft(hwnd,meta,latest):
+            fail("NATIVE_DRAFT_MISMATCH","Native draft fingerprint no longer matches the live flow.")
+        if native_draft:
+            self.checkpoints.revoke(name)
+            self.created.pop(hwnd,None)
+            self.drafts.pop(hwnd,None)
+            self.restored.pop(hwnd,None)
         button.invoke()
         def saved():
-            try:
-                current=self.inventory(hwnd)
-            except PadError:
-                return None
-            return current if current["designer_status"]=="Status: Saved draft" else None
-        after=wait_for(saved,15)
-        if after["actions"]!=state["actions"] or after["error_count"]!=0:
+            current_root,current_meta,_=self._designer(hwnd)
+            if (current_meta["hwnd"],current_meta["pid"],current_meta["process_created"],current_meta["title"]) != (
+                    meta["hwnd"],meta["pid"],meta["process_created"],meta["title"]):
+                fail("DESIGNER_CHANGED","Designer identity changed while verifying Save draft.")
+            current=self._snapshot(current_root,current_meta)
+            return (current_meta,current) if current["designer_status"]=="Status: Saved draft" else None
+        _,after=wait_for(saved,15)
+        if (after["actions"]!=state["actions"] or after["error_count"]!=0
+                or not after["complete_single_subflow"]):
             fail("SAVE_STATE_CHANGED","Draft saved but the visible sequence changed.")
+        if native_draft and not self.is_native_draft(hwnd,meta,after):
+            fail("NATIVE_DRAFT_MISMATCH","Native draft fingerprint changed after Save draft.")
         checkpoint={"stored":False,"reason":"No intact session-created semantic authoring provenance."}
         provenance=self.created.get(hwnd)
-        if hwnd not in self.restored and provenance and provenance[:2]==(meta["process_created"],after["actions"]) and provenance[2]:
+        if not native_draft and hwnd not in self.restored and provenance and provenance[:2]==(meta["process_created"],after["actions"]) and provenance[2]:
             try:
-                checkpoint=self.checkpoints.record(name,meta["pad_version"],after["actions"],provenance[2],state["semantic"])
+                checkpoint=self.checkpoints.record(name,meta["pad_version"],after["actions"],provenance[2],semantic)
             except Exception:
                 checkpoint={"stored":False,"reason":"Local protected checkpoint unavailable; save draft still verified."}
-        return {"semantic":state["semantic"],"save_requested":True,"draft_status_verified":True,"persistence_verified":False,
+        return {"semantic":state["semantic"],"draft_only":native_draft,
+                "execution_eligible":bool(semantic and not native_draft),
+                "save_requested":True,"draft_status_verified":True,"persistence_verified":False,
                 "execution_checkpoint":checkpoint,
                 "note":"PAD reported Saved draft; a local protected semantic checkpoint is not proof of durable PAD persistence or authorization to execute. Never publishes.",**after}
 
@@ -536,6 +673,7 @@ class Authoring:
         self.restored.pop(hwnd,None)
         self.created.pop(hwnd,None)
         self.drafts.pop(hwnd,None)
+        self.native_drafts.pop(hwnd,None)
         return {"invalidated":True,"hwnd":hwnd,
                 "note":"Previous execution evidence revoked before generic UI modification."}
 
@@ -633,6 +771,8 @@ class Authoring:
         root,meta,name=self._designer(hwnd)
         self._policy(name)
         state=self.validate(hwnd)
+        if operation=="run" and self.is_native_draft(hwnd,meta,state):
+            fail("NATIVE_DRAFT_ONLY","Generic native drafts are never eligible for execution.")
         if operation == "run":
             state["semantic"] = self.semantic_check(hwnd, meta, name, state)
         if dry_run:

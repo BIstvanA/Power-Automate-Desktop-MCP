@@ -22,12 +22,16 @@ class NativeLibrary:
             self.source=source
             self.version=meta["pad_version"]
 
-    def _tree(self, hwnd, confirm):
-        root,meta,name=self.author._designer(hwnd,True,confirm)
+    def _tree(self, hwnd, confirm, *, navigate=False):
+        root,meta,name=self.author._designer(hwnd)
         if self.author._dialog(root):
             fail("DIALOG_OPEN","Close the active action dialog before inspecting the library.")
         self.bind(hwnd,meta)
         one(root,"Tree","ActionsTreeView")
+        if not navigate:
+            return root,one(root,"Tree","ActionsTreeView")
+        if not confirm:
+            fail("CONFIRM_REQUIRED","Explicit confirmation is required to navigate native library controls.")
         self.author._focus(root)
         search=one(root,"Edit","SearchActionsSearchBox")
         if search.get_value():
@@ -46,15 +50,15 @@ class NativeLibrary:
         return cats
 
     def list_categories(self,hwnd,confirm):
-        root,tree=self._tree(hwnd,confirm)
+        root,tree=self._tree(hwnd,confirm,navigate=confirm)
         return [{"category_id":x.element_info.automation_id,"name":x.element_info.name} for x in self._categories(tree)]
 
     def scan_category(self,hwnd,category_id,confirm):
-        root,tree=self._tree(hwnd,confirm)
+        root,tree=self._tree(hwnd,confirm,navigate=True)
         return self._scan_category(tree,category_id)
 
     def scan_batch(self,hwnd,category_ids,confirm):
-        root,tree=self._tree(hwnd,confirm)
+        root,tree=self._tree(hwnd,confirm,navigate=True)
         result=[]
         for category_id in category_ids:
             item=self._scan_category(tree,category_id)
