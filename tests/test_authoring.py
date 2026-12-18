@@ -38,7 +38,9 @@ def test_plan_requires_valid_name():
 def test_discovered_bindings():
     b=FieldBinding(automation_id="EditableTextBox",name="Text",operation="text",value="Test value")
     assert b.value=="Test value"
-    for name,value in [("Password","secret"),("Text","{ENTER}")]:
+    literal=FieldBinding(automation_id="EditableTextBox",name="Text",operation="text",value="{ENTER}")
+    assert literal.value=="{ENTER}"
+    for name,value in [("Password","secret"),("Text","bad\x01text")]:
         with pytest.raises(ValidationError):
             FieldBinding(automation_id="EditableTextBox",name=name,operation="text",value=value)
     with pytest.raises(ValidationError):

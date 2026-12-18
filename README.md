@@ -69,3 +69,40 @@ The MCP handshake and pad_get_version report the same source hash. The build emb
 Use pad_kb_search with a query such as "Launch Excel". Pass the returned action_id to pad_kb_get_action for observed fields and limitations. Both tools work without opening PAD. Results describe observations only and confer no execution permissions.
 
 The knowledge_base field in pad_get_capabilities reports availability and counts. Use pad_kb_search with kind set to actions, selectors or syntax. Structured plans check parameter constraints and variable references. Save and Run require matching semantic evidence. A changed build can invalidate previous checkpoint eligibility. Keep writes and execution disabled until specifically authorized.
+
+## Supervised authoring boundaries
+
+The backend separates read-only inspection, native library navigation, native
+draft authoring, verified Save draft, structured semantic authoring and
+execution eligibility. Library browsing can be passive, or explicitly
+confirmed to navigate the action tree; neither mode edits a flow. Confirmed
+native actions and documented dialog fields can be authored into a same-session
+draft, including literal Windows/UNC paths, wildcards, Unicode, multiline
+text, PAD variables and expressions. Native text is assigned through UI
+Automation ValuePattern and verified by readback; it is never interpreted as
+keyboard input.
+
+Native drafts can be saved only after their same-session designer identity,
+complete visible action sequence, single-subflow inventory and zero-error state
+are rechecked. This draft-only evidence never grants execution eligibility and
+does not prove durable persistence; verify persistence by reopening a disposable
+flow separately. Structured authoring remains stricter and execution-eligible
+only for its verified semantic adapters. Structured plans can resume only when
+current-session parameter evidence exactly matches the complete requested plan
+prefix. Default UI write and semantic execution settings remain disabled.
+
+Example `pad_commit_discovered_action` bindings for the observed **Get files in
+folder** dialog:
+
+```json
+[
+  {"automation_id":"EditableTextBox","name":"Folder","operation":"text","value":"C:\\Temp"},
+  {"automation_id":"EditableTextBox","name":"File filter","operation":"text","value":"*.xlsx"},
+  {"automation_id":"BooleanArgumentTemplateToggleButton","name":"Include subfolders:","operation":"toggle","value":"on"}
+]
+```
+
+Only mocked offline tests cover the added authoring paths in non-Windows
+environments. Live Windows verification of ValuePattern assignment, generic
+action insertion, output-variable editing, draft saving and resume behavior
+remains pending; use an explicitly approved disposable flow.

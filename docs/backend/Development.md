@@ -9,12 +9,12 @@ The MCP client starts server.py or the bundled executable over stdio. FastMCP ex
 | Source path | Responsibility |
 |---|---|
 | server.py | FastMCP registration, argument limits, structured plan orchestration and schema export |
-| pad_mcp/models.py and config.py | Strict settings, selectors, references, UI changes, logging and data paths |
+| pad_mcp/models.py, native_text.py and config.py | Strict settings, selectors, references, shared Unicode literal-text validation and ValuePattern assignment, logging and data paths |
 | pad_mcp/detection.py | Installed versions, file versions and PAD process candidates |
 | pad_mcp/worker.py | Single-thread executor, COM initialization, Windows session mutex, timeout quarantine |
 | pad_mcp/windows.py | Window identity, bounded UI Automation traversal, references, postconditions and screenshots |
 | pad_mcp/inspection.py | Tool effect grouping and conditional outline from visible rows |
-| pad_mcp/authoring.py | naming, five action adapters, snapshot checks, save, reopen and execution eligibility |
+| pad_mcp/authoring.py | naming, five semantic adapters, structured plan resumption, separate native-draft fingerprints, save, reopen and execution eligibility |
 | pad_mcp/catalog.py | Observed pane entries and optional JSON persistence |
 | pad_mcp/library.py and discovered.py | Native category scanning, session cache, generic action dialogs and field bindings |
 | pad_mcp/checkpoints.py | Windows DPAPI protection and comparison of saved semantic evidence |
