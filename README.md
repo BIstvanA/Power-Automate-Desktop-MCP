@@ -1,19 +1,105 @@
 # Power Automate Desktop MCP
 
-Inspect, plan and build desktop flows through the Windows Power Automate Desktop
-(PAD) designer. The Python server uses the official MCP SDK over stdio and
-Windows UI Automation. Its Codex registration key is `power_automate_mcp`.
+Connect an MCP client to the native Power Automate Desktop (PAD) console and
+designer on Windows. Search the action library, turn requirements into a plan,
+inspect an existing flow, and build and verify drafts through Windows UI Automation.
 
-**Current source:** 58 MCP tools · 8 Intelligence handlers · 619 catalog records · 174 tests passed locally on Windows.
+**[58 MCP tools](#mcp-tool-directory) · [619 catalog actions](#action-catalog) · [8 PAD Intelligence handlers](#pad-intelligence)**
 
-## What works today
+[Quick start](#quick-start-from-source) · [Authoring guide](#supervised-authoring) · [Windows test evidence](#live-windows-tests) · [Roadmap](docs/NEXT.md)
 
-| Capability | Evidence and limits |
+## What you can do
+
+| Task | Capabilities |
 |---|---|
-| Planning | Eight deterministic handlers analyze requests, discover actions, validate dependencies and propose authoring steps. Natural-language rules focus on files and folders. |
-| Native authoring | A [12-row disposable draft](docs/LIVE_NESTED_DRAFT.md) on PAD 2.75.152.26342 included an If inside a Loop, text transformations and hashing. PAD reported zero errors. The full visible row fingerprint matched after closing and reopening. This flow was never run. |
-| Semantic execution | A [separate five-action Windows test](docs/LIVE_TEST_20261215.md) verified Set variable, Get current date and time, Wait, Generate random number and Display message together with four observed outputs. Execution requires separate authorization. |
-| Still in development | General block compilation, subflow authoring, automatic repairs, restorable backups and durable run tracking. See the [capability matrix](docs/CAPABILITIES.md) and [roadmap](docs/NEXT.md). |
+| Explore PAD | Detect installed versions, identify console and designer windows, connect to a specific window and check control compatibility. |
+| Find an action | Search offline by intent, name or ID. Compare candidates with the installed library, scan native categories and inspect parameter mappings. |
+| Plan an automation | Break a request into operations, rank actions for each step, track dependencies and variables, and flag missing information before editing. |
+| Understand an existing flow | Find a visible console entry, inspect action order and tentative nesting, compare the visible and reported counts, and check designer errors. |
+| Inspect the interface | Browse the accessibility tree, locate controls, examine dialogs and panes, or capture the foreground PAD window when screenshots are enabled. |
+| Build a draft | Create a disposable flow, add structured actions, configure observed dialog fields and place actions inside supported Loop and If blocks. |
+| Review and verify | Compare the plan with a designer, detect changes between snapshots, save a draft and compare its visible contents after reopening. |
+| Diagnose interruptions | Check worker health, identify open dialogs, recover a matching dialog for review, and get repair suggestions for incomplete or failed checks. |
+| Test eligible flows | With separate authorization, request Run or Stop, inspect designer status and compare supported variable previews against expected values. |
+
+The Python source server uses the official MCP SDK over stdio. Its Codex
+registration key is `power_automate_mcp`. Catalog search and planning work
+offline with the bundled knowledge base. Designer operations require Windows
+and a running PAD session.
+
+## PAD Intelligence
+
+Start with `pad_intelligence_plan` to see how a request maps to PAD operations
+before changing a flow. For example, send these tool arguments:
+
+```json
+{
+  "request": "Create a folder named Reports, then list Excel files and move them into Reports.",
+  "flow_name": "MCP_Test_Reports"
+}
+```
+
+The planner identifies folder creation, file listing and moving as separate
+operations. Review the proposed paths and filters before authoring. Natural-language
+rules concentrate on file and folder tasks. For other workflows, supply typed
+`RequestedOperation` records with inputs, outputs, constraints and dependencies.
+
+### How the eight handlers work together
+
+| Stage | Handlers | What they produce |
+|---|---|---|
+| Understand and discover | `task-analyzer`, `action-discovery` | Requested operations and ranked catalog candidates, including unresolved requests. |
+| Plan and validate | `flow-planner`, `flow-validator` | Ordered steps, dependency checks and findings about missing information. |
+| Choose an authoring path | `authoring-strategy`, `native-inspection-coordinator` | A route for each step and the next native inspection or binding operation. |
+| Diagnose and report | `recovery-advisor`, `evidence-reporter` | Recovery guidance, evidence and remaining limitations. |
+
+These deterministic handlers coordinate planning. Check `skill_lifecycle` to see
+which ran. The MCP client can submit a fully configured semantic plan through
+`pad_intelligence_author_flow` or follow the native dialog workflow for other actions.
+
+### Review a plan
+
+Pass the returned `plan.flow` to `pad_review_plan`. Supply the matching designer
+handle to compare visible actions. The review reports **planning, schema,
+dataflow, structure, designer, persistence, runtime and acceptance** separately.
+An unobserved result means the corresponding evidence is still needed.
+
+The model represents branches, loops, switches, error handlers and subflows.
+For explicitly mapped Loop and If nodes, `draft_sequence` proposes insertion
+positions from an empty Main. Other structures can require manual authoring.
+Use `compare_to` with a prior snapshot token to detect visible changes within
+the session. Snapshots contain digests and cannot restore a flow.
+
+## Action catalog
+
+Search **619 indexed actions** across areas including Excel, files and folders,
+PDF, Word, Outlook, browser and UI automation, text, variables and flow control.
+The catalog includes native actions and connector records. Each record has an
+authoring route based on the evidence available for that action.
+
+Call `pad_list_authoring_actions(include_catalog=true, offset=0, limit=20)` to
+page through the registry. The default call lists the five semantic adapters.
+
+| Route | Records | How to use it |
+|---|---:|---|
+| Semantic | 5 | Use the structured adapter and its parameter checks. |
+| Native draft | 396 | Inspect the live dialog. 295 candidates have at least one uniquely labeled, supported input. |
+| Inspection required | 55 | Resolve missing dialog evidence before configuration. |
+| Manual | 163 | Blocked records or connectors requiring manual handling. |
+
+These routes describe available authoring paths. Required fields, defaults and
+conditional behavior remain unknown wherever the observations lack evidence.
+
+The five structured adapters are **Set variable**, **Wait**, **Get current date
+and time**, **Generate random number** and **Display message**. For other
+actions, use the catalog and live dialog tools to determine which fields can
+be configured in a supervised draft.
+
+### Find and inspect an action
+
+1. Search with `pad_kb_search(query="Launch Excel")` or rank candidates with `pad_resolve_actions(user_request="Open an Excel workbook")`.
+2. Pass the returned KB ID to `pad_kb_get_action`. Its `registry` field includes observed inputs, outputs, selectors, conditional evidence and gaps. The optional `pad_version` compares the requested version with the recorded environment.
+3. Preview a candidate with `pad_author_catalog_action(action_id="Folder.GetFiles")`. Check the live dialog before assigning values. A lexical match or a matching version alone cannot establish compatibility.
 
 ## Quick start from source
 
@@ -62,60 +148,7 @@ Then open that folder in Codex and trust it if prompted. Setup creates a locatio
 
 The checked-in package configuration is read-only. UI writes and semantic execution are disabled, writable title prefixes are empty, and screenshots and catalog persistence are disabled. Keep these defaults unless you are working in an explicitly disposable PAD flow and have reviewed the safeguards.
 
-## PAD knowledge base
-
-The release includes `PAD_KnowledgeBase/` with interface observations, native action records, selectors, syntax references, schemas, indexes and validation evidence. Its observed environment is PAD **2.75.152.26342**.
-
-The Phase 13 structural audit reports 619 unique native action IDs and 619 action records, 93 conditional parameter candidates, 398 selector candidates and 10 syntax concepts marked unverified. Structural checks passed. Conditional transitions, live selector uniqueness, syntax execution and portability on a second PC remain unverified. These counts describe the collected reference data; they are not a claim that every action or selector has been functionally tested.
-
-Start with [`PAD_KnowledgeBase/00_project/AI_INSTRUCTIONS.md`](releases/PowerAutomateMCP/PAD_KnowledgeBase/00_project/AI_INSTRUCTIONS.md), [`PROJECT_STATE.json`](releases/PowerAutomateMCP/PAD_KnowledgeBase/00_project/PROJECT_STATE.json), [`PHASE_13_QUALITY_REPORT.md`](releases/PowerAutomateMCP/PAD_KnowledgeBase/09_validation/PHASE_13_QUALITY_REPORT.md) and [`PORTABILITY_STANDARD.md`](releases/PowerAutomateMCP/PAD_KnowledgeBase/01_environment/PORTABILITY_STANDARD.md).
-
-## Repository layout
-
-```text
-config/default.json                           Safe backend defaults
-pad_mcp/                                       Python MCP backend modules
-server.py                                      MCP backend entry point
-docs/backend/                                  Backend reference
-pad_intelligence/                              Planning, scoped validation and skill handlers
-tests/                                         Backend tests
-releases/PowerAutomateMCP/                     Windows package and PAD knowledge base
-```
-
-## Build identity
-
-The MCP handshake and pad_get_version report the same source hash. The build embeds this ID automatically. pad_mcp/compatibility.json records the separately tested PAD environment. Update it only with new live evidence.
-
-## Offline action reference
-
-See the [engineering baseline and roadmap](docs/architecture/ENGINEERING_BASELINE.md).
-The source registry reads historical action records without changing the release.
-Use `pad_kb_get_action(action_id=..., pad_version="2.75.152.26342")` with a KB ID
-from search. Its `registry` field includes observed parameters, outputs, mappings,
-conditional evidence and missing verification. A matching version only identifies
-the recorded environment. Use `pad_author_catalog_action(action_id="Folder.GetFiles")`
-for a read-only preview. Restart the source MCP after upgrading.
-
-Use pad_kb_search with a query such as "Launch Excel". Pass the returned action_id to pad_kb_get_action for observed fields and limitations. Both tools work without opening PAD. Results describe observations only and confer no execution permissions.
-
-The knowledge_base field in pad_get_capabilities reports availability and counts. Use pad_kb_search with kind set to actions, selectors or syntax. Structured plans check parameter constraints and variable references. Semantic execution requires matching evidence. Native drafts use a separate save check. A changed build can invalidate previous checkpoint eligibility. Keep writes and execution disabled until specifically authorized.
-
-### Catalog coverage
-
-Call `pad_list_authoring_actions(include_catalog=true, offset=0, limit=20)` to
-page through the registry. The default call lists the five semantic adapters.
-
-| Route | Records | How to use it |
-|---|---:|---|
-| Semantic | 5 | Use the structured adapter and its parameter checks. |
-| Native draft | 396 | Inspect the live dialog. 295 candidates have at least one uniquely labeled, supported input. |
-| Inspection required | 55 | Resolve missing dialog evidence before configuration. |
-| Manual | 163 | Blocked records or connectors requiring manual handling. |
-
-These routes describe available authoring paths. Required fields, defaults and
-conditional behavior remain unknown wherever the observations lack evidence.
-
-## Supervised authoring boundaries
+## Supervised authoring
 
 The source [defaults](config/default.json) disable UI writes, screenshots,
 catalog persistence and semantic execution. Setup preserves an existing
@@ -163,34 +196,6 @@ folder** dialog:
 ]
 ```
 
-The [Windows draft verification](docs/LIVE_NESTED_DRAFT.md) covers nested Loop
-and If placement, native text bindings, saving and comparison after reopening.
-Output editing and general block compilation require further verification.
-
-
-## PAD Intelligence integration status
-
-Source plans now include an eight-gate engineering review. Pass the returned
-`plan.flow` to `pad_review_plan` for another review, optionally with the matching
-designer handle. See [review examples and limits](docs/CAPABILITIES.md#engineering-review).
-
-The source branch includes a read-only, per-operation planner. It accepts either natural-language file-operation intent supported by deterministic rules or typed RequestedOperation records supplied by an MCP client. Each operation is discovered independently against the offline Knowledge Base; unresolved operations remain in the graph instead of being silently dropped. The planner reports validation findings, authoring strategies and which runtime skill handlers actually ran.
-
-The packaged core skill registry contains task analysis, action discovery, flow planning, flow validation, authoring strategy, native-inspection coordination, recovery advice and evidence reporting. These handlers coordinate planning only. They do not operate PAD UI directly.
-
-The current deterministic natural-language decomposition is intentionally limited, with file and folder operations as the first supported domain. Structural loop steps are represented but are not claimed authorable by the current flat-action interface. The legacy semantic authoring bridge remains restricted to fully configured semantic-only plans and the existing PAD validator.
-
-
-### Review a plan
-
-Try `pad_intelligence_plan(request="Create a folder named Reports, then list Excel files and move them into Reports.")`.
-Inspect `engineering_review` for separate planning, schema, dataflow, structure,
-designer, persistence, runtime and acceptance results. An unobserved gate still
-needs evidence. For explicitly mapped Loop and If nodes, `draft_sequence`
-describes proposed insertion positions from an empty Main. The planner does
-not apply the sequence. Review snapshots compare visible state within a session
-and cannot restore a flow.
-
 ## MCP tool directory
 
 These 58 names were checked against the running source server. Use
@@ -206,6 +211,48 @@ These 58 names were checked against the running source server. Use
 | Flow authoring and validation | `pad_create_flow`, `pad_create_flow_from_spec`, `pad_add_action`, `pad_get_flow_metadata`, `pad_get_flow_actions`, `pad_inspect_flow`, `pad_validate_flow`, `pad_save_flow`, `pad_verify_saved_draft` |
 | Native dialogs | `pad_author_catalog_action`, `pad_begin_discovered_action`, `pad_inspect_action_dialog`, `pad_recover_action_dialog`, `pad_commit_discovered_action`, `pad_cancel_discovered_action` |
 | Execution and outputs | `pad_restore_execution_eligibility`, `pad_run_flow`, `pad_stop_flow`, `pad_get_execution_status`, `pad_read_test_outputs` |
+
+## Live Windows tests
+
+These reports document individual checks on PAD **2.75.152.26342**. They
+illustrate different parts of the workflow. For feature-by-feature evidence
+and open questions, see the [capability matrix](docs/CAPABILITIES.md).
+
+| Test | Result |
+|---|---|
+| [Native library discovery](docs/LIVE_TEST_20261215.md) | Scans across three sessions observed 448 native leaves in 46 categories. Installed and visible items can vary. |
+| [Generic native insertion](docs/LIVE_TEST_20261215.md) | Create new list was inserted outside the five semantic adapters. The visible sequence and zero-error state were verified. |
+| [Nested draft and persistence](docs/LIVE_NESTED_DRAFT.md) | A 12-row draft included an If inside a Loop, text transformations and hashing. PAD reported zero errors. The complete visible fingerprint matched after closing and reopening. The draft was never run. |
+| [Authorized execution](docs/LIVE_TEST_20261215.md) | A separate five-action flow ran and produced four observed variable outputs. This test did not cover Stop or durable run history. |
+
+General block compilation, native subflow authoring, automatic repairs,
+restorable backups and durable run tracking remain in development.
+See the [engineering baseline](docs/architecture/ENGINEERING_BASELINE.md)
+and [next milestones](docs/NEXT.md).
+
+## PAD knowledge base
+
+The release includes `PAD_KnowledgeBase/` with interface observations, native action records, selectors, syntax references, schemas, indexes and validation evidence. Its observed environment is PAD **2.75.152.26342**.
+
+The Phase 13 structural audit reports 619 unique native action IDs and 619 action records, 93 conditional parameter candidates, 398 selector candidates and 10 syntax concepts marked unverified. Structural checks passed. Conditional transitions, live selector uniqueness, syntax execution and portability on a second PC remain unverified. These counts describe the collected reference data; they are not a claim that every action or selector has been functionally tested.
+
+Start with [`PAD_KnowledgeBase/00_project/AI_INSTRUCTIONS.md`](releases/PowerAutomateMCP/PAD_KnowledgeBase/00_project/AI_INSTRUCTIONS.md), [`PROJECT_STATE.json`](releases/PowerAutomateMCP/PAD_KnowledgeBase/00_project/PROJECT_STATE.json), [`PHASE_13_QUALITY_REPORT.md`](releases/PowerAutomateMCP/PAD_KnowledgeBase/09_validation/PHASE_13_QUALITY_REPORT.md) and [`PORTABILITY_STANDARD.md`](releases/PowerAutomateMCP/PAD_KnowledgeBase/01_environment/PORTABILITY_STANDARD.md).
+
+## Repository layout
+
+```text
+config/default.json                           Safe backend defaults
+pad_mcp/                                       Python MCP backend modules
+server.py                                      MCP backend entry point
+docs/backend/                                  Backend reference
+pad_intelligence/                              Planning, scoped validation and skill handlers
+tests/                                         Backend tests
+releases/PowerAutomateMCP/                     Windows package and PAD knowledge base
+```
+
+## Build identity
+
+The MCP handshake and pad_get_version report the same source hash. The build embeds this ID automatically. pad_mcp/compatibility.json records the separately tested PAD environment. Update it only with new live evidence.
 
 ## Development and verification
 
