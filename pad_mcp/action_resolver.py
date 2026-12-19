@@ -10,14 +10,9 @@ from collections.abc import Mapping
 from typing import Any
 
 from .knowledge import KnowledgeBase
+from .authoring import ADAPTERS
 
 _TOKEN = re.compile(r"[a-z0-9]+", re.I)
-_ADAPTERS = {
-    "Set variable", "Wait", "Get current date and time",
-    "Generate random number", "Display message",
-}
-_VERIFIED_ADAPTER_IDS: set[str] | None = None
-
 
 def _tokens(value: Any) -> set[str]:
     return set(_TOKEN.findall(str(value or "").casefold()))
@@ -65,7 +60,8 @@ def _schema_status(action: Mapping[str, Any]) -> str:
 
 
 def _execution_status(action: Mapping[str, Any]) -> str:
-    if action.get("display_name") in _ADAPTERS and action.get("verification_status") == "verified":
+    adapter = ADAPTERS.get(action.get("display_name"))
+    if adapter and action.get("pad_automation_id") == adapter[1]:
         return "verified_semantic_adapter"
     return "not_verified_for_execution"
 
@@ -193,14 +189,22 @@ def catalogue_coverage(knowledge_base: KnowledgeBase) -> dict[str, Any]:
     details = details_data.get("actions", [])
     ids = [row.get("action_id") for row in index if isinstance(row, Mapping)]
     detail_ids = [row.get("action_id") for row in details if isinstance(row, Mapping)]
+    details_by_id = {row.get("action_id"): row for row in details if isinstance(row, Mapping)}
+    identity_matches = sum(
+        1 for row in index if isinstance(row, Mapping)
+        and row.get("action_id") in details_by_id
+        and row.get("name") == details_by_id[row.get("action_id")].get("display_name")
+        and row.get("automation_id") == details_by_id[row.get("action_id")].get("pad_automation_id")
+    )
     return {
         "indexed_actions": len(index),
         "detail_records": len(details),
         "unique_index_ids": len(set(ids)),
         "unique_detail_ids": len(set(detail_ids)),
         "matched_records": len(set(ids) & set(detail_ids)),
+        "identity_matched_records": identity_matches,
         "complete": len(index) == len(details) == len(set(ids)) == len(set(detail_ids))
-                    and set(ids) == set(detail_ids),
+                    and set(ids) == set(detail_ids) and identity_matches == len(index),
         "scope": details_data.get("scope"),
         "verification_status_counts": details_data.get("verification_status_counts", {}),
         "note": "Catalog coverage does not imply complete parameter schemas or execution verification.",
