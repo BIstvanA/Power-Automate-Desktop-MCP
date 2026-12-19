@@ -14,6 +14,7 @@ from pad_mcp.library import NativeLibrary
 from pad_mcp.discovered import DiscoveredAuthoring, FieldBinding
 from pad_mcp.knowledge import KnowledgeBase
 from pad_mcp.kb_guard import KBGuard
+from pad_mcp.action_resolver import resolve_actions, catalogue_coverage
 
 settings = load_settings()
 worker = Worker(settings, configure_logging())
@@ -418,6 +419,21 @@ async def pad_commit_discovered_action(hwnd: Handle,
 async def pad_cancel_discovered_action(hwnd: Handle, dry_run: bool = True, confirm: bool = False) -> dict:
     """Cancel the exact pending action dialog and verify the visible sequence is unchanged."""
     return await worker.call("cancel_discovered", discovered.cancel, hwnd, dry_run, confirm)
+
+
+@mcp.tool()
+async def pad_resolve_actions(user_request: Annotated[str, Field(min_length=1, max_length=512)],
+                              pad_version: Short | None = None,
+                              limit: Annotated[int, Field(ge=1, le=50)] = 10) -> dict:
+    """Rank intent matches across the complete 619-action KB catalogue. Discovery only; no action is inserted or executed."""
+    try:
+        coverage = catalogue_coverage(knowledge)
+        candidates = resolve_actions(knowledge, user_request, pad_version, limit)
+        return {"ok": True, "catalogue": coverage, "query": user_request,
+                "candidate_count": len(candidates), "candidates": candidates,
+                "execution_authority": "unchanged; existing verified adapter and safety gates still apply"}
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return {"ok": False, "error": {"code": "ACTION_RESOLUTION_FAILED", "message": str(exc)}}
 
 @mcp.tool()
 async def pad_kb_search(query: str, kind: str = "actions", limit: int = 8) -> dict:
