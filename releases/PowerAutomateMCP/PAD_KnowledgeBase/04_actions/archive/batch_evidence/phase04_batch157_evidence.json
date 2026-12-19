@@ -1,0 +1,290 @@
+﻿{
+    "schema_version":  "1.0",
+    "sandbox_window":  "PAD_KB_TEST_SANDBOX",
+    "category":  "SAP automation",
+    "observed_at":  "2026-12-17T10:46:05.9316807Z",
+    "version_is_execution_requirement":  false,
+    "action_execution":  "none",
+    "sandbox_rows_after":  0,
+    "results":  [
+                    {
+                        "automation_id":  "SAP.SapSelectMenuItem",
+                        "status":  "dialog_inspected",
+                        "reason":  null,
+                        "observed_at":  "2026-12-17T10:46:03.4628613Z",
+                        "dialog":  {
+                                       "name":  "Select SAP menu item",
+                                       "id":  "DialogWindow",
+                                       "elements":  [
+                                                        {
+                                                            "id":  "DialogTitleHeading",
+                                                            "name":  "Select SAP menu item",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_InfoButton",
+                                                            "name":  "Select SAP menu item information",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "ExpandCollapsePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_MaxButton",
+                                                            "name":  "Maximize",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "Maximize",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_CloseButton",
+                                                            "name":  "Close window",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "Close",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_NotesPanel",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ActionNoteEditTextBox",
+                                                            "name":  "Add note",
+                                                            "role":  "ControlType.Edit",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "ValuePatternIdentifiers.Pattern",
+                                                                             "ScrollPatternIdentifiers.Pattern",
+                                                                             "TextPatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ActionInputArgumentsInputsList",
+                                                            "name":  "",
+                                                            "role":  "ControlType.List",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SelectionPatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern",
+                                                                             "ItemContainerPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "SAP Instance",
+                                                            "role":  "ControlType.ListItem",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SelectionItemPatternIdentifiers.Pattern",
+                                                                             "ScrollItemPatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "EnumArgumentTemplateLabelComboBox",
+                                                            "name":  "SAP Instance:",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "EnumArgumentTemplateLabelValueComboBox",
+                                                            "name":  "SAP Instance:",
+                                                            "role":  "ControlType.ComboBox",
+                                                            "help":  "Select the variable that holds the SAP instance you want to work with. This variable should have been defined in a previous SAP login action. ",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SelectionPatternIdentifiers.Pattern",
+                                                                             "ValuePatternIdentifiers.Pattern",
+                                                                             "ExpandCollapsePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern",
+                                                                             "ItemContainerPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "Select the variable that holds the SAP instance you want to work with. This variable should have been defined in a previous SAP login action. ",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "Select the variable that holds the SAP instance you want to work with. This variable should have been defined in a previous SAP login action. ",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "Menu item name",
+                                                            "role":  "ControlType.ListItem",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SelectionItemPatternIdentifiers.Pattern",
+                                                                             "ScrollItemPatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "LabelTextArgumentTextBlock",
+                                                            "name":  "Menu item name:",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "EditableTextBox",
+                                                            "name":  "Menu item name",
+                                                            "role":  "ControlType.Edit",
+                                                            "help":  "The name of the item in the toolbar to be selected.",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "ValuePatternIdentifiers.Pattern",
+                                                                             "ScrollPatternIdentifiers.Pattern",
+                                                                             "TextPatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "Text editor",
+                                                            "role":  "ControlType.Document",
+                                                            "help":  "The name of the item in the toolbar to be selected.",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "ValuePatternIdentifiers.Pattern",
+                                                                             "ScrollPatternIdentifiers.Pattern",
+                                                                             "TextPatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "HelpButton",
+                                                            "name":  "The name of the item in the toolbar to be selected.",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "The name of the item in the toolbar to be selected.",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ExceptionHandlingToggleButton",
+                                                            "name":  "On error",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "TogglePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ExceptionHandlingTextBlock",
+                                                            "name":  "On error",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ActionDialogButtonSaveButton",
+                                                            "name":  "Save",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "Save",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ActionDialogButtonCloseButton",
+                                                            "name":  "Cancel",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "Cancel",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        }
+                                                    ]
+                                   },
+                        "cancelled":  true
+                    }
+                ]
+}

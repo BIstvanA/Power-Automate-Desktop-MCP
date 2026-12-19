@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PAD actions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "version_policy",
+    "runtime_policy",
+    "observed_pad_versions",
+    "coverage",
+    "coverage_limitations",
+    "catalog_type",
+    "action_count",
+    "actions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version_policy": {
+      "const": "historical_observation_only_never_a_fixed_execution_requirement"
+    },
+    "runtime_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_pad_versions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "coverage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coverage_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "catalog_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action_id",
+          "pad_automation_id",
+          "display_name",
+          "category_id",
+          "category_name",
+          "subcategory_id",
+          "subcategory_name",
+          "category_path_ids",
+          "category_path_names",
+          "description_observed",
+          "search_keywords",
+          "enabled_when_inspected",
+          "availability_observed",
+          "verification_status",
+          "observed_pad_versions",
+          "evidence",
+          "runtime_validation_required",
+          "limitations"
+        ],
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pad_automation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subcategory_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subcategory_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "category_path_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "category_path_names": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "description_observed": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "search_keywords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "enabled_when_inspected": {
+            "type": "boolean"
+          },
+          "availability_observed": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observed_pad_versions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "runtime_validation_required": {
+            "const": true
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

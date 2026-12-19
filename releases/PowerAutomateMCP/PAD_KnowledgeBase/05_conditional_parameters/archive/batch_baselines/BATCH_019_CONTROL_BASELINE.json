@@ -1,0 +1,92 @@
+{
+  "phase": "05",
+  "batch": "019",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 3,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.65615e5086364ee00f28",
+      "pad_automation_id": "PowerPoint.WriteToPowerPoint",
+      "display_name": "Write to PowerPoint",
+      "category_name": "PowerPoint",
+      "source_record": "04_actions/records/powerpoint/powerpoint_writetopowerpoint.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Append new line:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to append a new line before writing the text",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.5c6fc38edbce1f79b4ff",
+      "pad_automation_id": "Scripting.RunDOSCommand",
+      "display_name": "Run DOS command",
+      "category_name": "Scripting",
+      "source_record": "04_actions/records/scripting/scripting_rundoscommand.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Fail after timeout:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the DOS command or application will run indefinitely or fail after a set period of time",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.988be2e077f26c59d7d8",
+      "pad_automation_id": "Scripting.RunJavascript",
+      "display_name": "Run JavaScript",
+      "category_name": "Scripting",
+      "source_record": "04_actions/records/scripting/scripting_runjavascript.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Fail after timeout:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the JavaScript script will run indefinitely or fail after a set period of time",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}

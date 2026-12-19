@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "manifest": {
+        "name": "task-analyzer",
+        "version": "0.2.0",
+        "description": "Analyzes task intent into stable requested operations without selecting or mutating PAD actions.",
+        "activation": [
+          "Analyzes task intent into stable requested operations without selecting or mutating PAD actions."
+        ],
+        "inputs": {
+          "task": "TaskRequest",
+          "context": "object"
+        },
+        "outputs": {
+          "result": "object",
+          "lifecycle": "object"
+        },
+        "dependencies": [],
+        "required_tools": [],
+        "implementation": "python_runtime_handler",
+        "capability_status": "implemented_with_runtime_handler",
+        "limitations": [
+          "No skill grants PAD UI write or execution authority."
+        ]
+      },
+      "instructions": "# task-analyzer\n\nAnalyzes task intent into stable requested operations without selecting or mutating PAD actions.\n\nThis skill is invoked by PADOrchestrator through a registered Python runtime handler. It does not directly manipulate the PAD UI. Native UI work must use existing PAD MCP tools and their confirmation, worker, validation and execution policies.\n"
+    },
+    {
+      "manifest": {
+        "name": "action-discovery",
+        "version": "0.1.0",
+        "description": "Searches all PAD catalogue records and ranks positive intent matches.",
+        "activation": [
+          "A task requires selecting PAD actions"
+        ],
+        "inputs": {
+          "request": "string",
+          "pad_version": "string?"
+        },
+        "outputs": {
+          "coverage": "object",
+          "candidates": "array"
+        },
+        "dependencies": [],
+        "required_tools": [],
+        "implementation": "python_runtime_handler",
+        "capability_status": "implemented_with_runtime_handler",
+        "limitations": [
+          "Lexical ranking is not semantic proof; candidates need inspection before configuration."
+        ]
+      },
+      "instructions": "# action-discovery\n\nDiscovers catalogue candidates independently for each requested operation and retains alternatives.\n\nThis skill is invoked by PADOrchestrator through a registered Python runtime handler. It does not directly manipulate the PAD UI. Native UI work must use existing PAD MCP tools and their confirmation, worker, validation and execution policies.\n"
+    },
+    {
+      "manifest": {
+        "name": "flow-planner",
+        "version": "0.2.0",
+        "description": "Maps operation requests and evidence-labelled candidates into an editable workflow plan.",
+        "activation": [
+          "Maps operation requests and evidence-labelled candidates into an editable workflow plan."
+        ],
+        "inputs": {
+          "task": "TaskRequest",
+          "context": "object"
+        },
+        "outputs": {
+          "result": "object",
+          "lifecycle": "object"
+        },
+        "dependencies": [
+          "action-discovery"
+        ],
+        "required_tools": [],
+        "implementation": "python_runtime_handler",
+        "capability_status": "implemented_with_runtime_handler",
+        "limitations": [
+          "No skill grants PAD UI write or execution authority."
+        ]
+      },
+      "instructions": "# flow-planner\n\nMaps operation requests and evidence-labelled candidates into an editable workflow plan.\n\nThis skill is invoked by PADOrchestrator through a registered Python runtime handler. It does not directly manipulate the PAD UI. Native UI work must use existing PAD MCP tools and their confirmation, worker, validation and execution policies.\n"
+    },
+    {
+      "manifest": {
+        "name": "flow-validator",
+        "version": "0.2.0",
+        "description": "Validates graph structure and aggregates plan quality findings; it does not validate live PAD.",
+        "activation": [
+          "Validates graph structure and aggregates plan quality findings; it does not validate live PAD."
+        ],
+        "inputs": {
+          "task": "TaskRequest",
+          "context": "object"
+        },
+        "outputs": {
+          "result": "object",
+          "lifecycle": "object"
+        },
+        "dependencies": [
+          "flow-planner"
+        ],
+        "required_tools": [],
+        "implementation": "python_runtime_handler",
+        "capability_status": "implemented_with_runtime_handler",
+        "limitations": [
+          "No skill grants PAD UI write or execution authority."
+        ]
+      },
+      "instructions": "# flow-validator\n\nValidates graph structure and aggregates plan quality findings; it does not validate live PAD.\n\nThis skill is invoked by PADOrchestrator through a registered Python runtime handler. It does not directly manipulate the PAD UI. Native UI work must use existing PAD MCP tools and their confirmation, worker, validation and execution policies.\n"
+    },
+    {
+      "manifest": {
+        "name": "authoring-strategy",
+        "version": "0.2.0",
+        "description": "Chooses semantic, discovered-native, pending-inspection or unsupported paths per step.",
+        "activation": [
+          "Chooses semantic, discovered-native, pending-inspection or unsupported paths per step."
+        ],
+        "inputs": {
+          "task": "TaskRequest",
+          "context": "object"
+        },
+        "outputs": {
+          "result": "object",
+          "lifecycle": "object"
+        },
+        "dependencies": [
+          "flow-validator"
+        ],
+        "required_tools": [],
+        "implementation": "python_runtime_handler",
+        "capability_status": "implemented_with_runtime_handler",
+        "limitations": [
+          "No skill grants PAD UI write or execution authority."
+        ]
+      },
+      "instructions": "# authoring-strategy\n\nChooses semantic, discovered-native, pending-inspection or unsupported paths per step.\n\nThis skill is invoked by PADOrchestrator through a registered Python runtime handler. It does not directly manipulate the PAD UI. Native UI work must use existing PAD MCP tools and their confirmation, worker, validation and execution policies.\n"
+    },
+    {
+      "manifest": {
+        "name": "native-inspection-coordinator",
+        "version": "0.2.0",
+        "description": "Produces handoff instructions for existing PAD native dialog inspection and binding tools.",
+        "activation": [
+          "Produces handoff instructions for existing PAD native dialog inspection and binding tools."
+        ],
+        "inputs": {
+          "task": "TaskRequest",
+          "context": "object"
+        },
+        "outputs": {
+          "result": "object",
+          "lifecycle": "object"
+        },
+        "dependencies": [
+          "authoring-strategy"
+        ],
+        "required_tools": [],
+        "implementation": "python_runtime_handler",
+        "capability_status": "implemented_with_runtime_handler",
+        "limitations": [
+          "No skill grants PAD UI write or execution authority."
+        ]
+      },
+      "instructions": "# native-inspection-coordinator\n\nProduces handoff instructions for existing PAD native dialog inspection and binding tools.\n\nThis skill is invoked by PADOrchestrator through a registered Python runtime handler. It does not directly manipulate the PAD UI. Native UI work must use existing PAD MCP tools and their confirmation, worker, validation and execution policies.\n"
+    },
+    {
+      "manifest": {
+        "name": "recovery-advisor",
+        "version": "0.2.0",
+        "description": "Recommends bounded recovery only after failure evidence; never retries consequential operations.",
+        "activation": [
+          "Recommends bounded recovery only after failure evidence; never retries consequential operations."
+        ],
+        "inputs": {
+          "task": "TaskRequest",
+          "context": "object"
+        },
+        "outputs": {
+          "result": "object",
+          "lifecycle": "object"
+        },
+        "dependencies": [
+          "flow-validator"
+        ],
+        "required_tools": [],
+        "implementation": "python_runtime_handler",
+        "capability_status": "implemented_with_runtime_handler",
+        "limitations": [
+          "No skill grants PAD UI write or execution authority."
+        ]
+      },
+      "instructions": "# recovery-advisor\n\nRecommends bounded recovery only after failure evidence; never retries consequential operations.\n\nThis skill is invoked by PADOrchestrator through a registered Python runtime handler. It does not directly manipulate the PAD UI. Native UI work must use existing PAD MCP tools and their confirmation, worker, validation and execution policies.\n"
+    },
+    {
+      "manifest": {
+        "name": "evidence-reporter",
+        "version": "0.2.0",
+        "description": "Aggregates catalogue, plan and validation evidence with explicit unverified boundaries.",
+        "activation": [
+          "Aggregates catalogue, plan and validation evidence with explicit unverified boundaries."
+        ],
+        "inputs": {
+          "task": "TaskRequest",
+          "context": "object"
+        },
+        "outputs": {
+          "result": "object",
+          "lifecycle": "object"
+        },
+        "dependencies": [
+          "authoring-strategy"
+        ],
+        "required_tools": [],
+        "implementation": "python_runtime_handler",
+        "capability_status": "implemented_with_runtime_handler",
+        "limitations": [
+          "No skill grants PAD UI write or execution authority."
+        ]
+      },
+      "instructions": "# evidence-reporter\n\nAggregates catalogue, plan and validation evidence with explicit unverified boundaries.\n\nThis skill is invoked by PADOrchestrator through a registered Python runtime handler. It does not directly manipulate the PAD UI. Native UI work must use existing PAD MCP tools and their confirmation, worker, validation and execution policies.\n"
+    }
+  ]
+}

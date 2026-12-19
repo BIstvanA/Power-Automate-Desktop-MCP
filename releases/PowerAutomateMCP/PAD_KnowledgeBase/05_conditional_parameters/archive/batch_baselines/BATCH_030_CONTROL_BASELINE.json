@@ -1,0 +1,92 @@
+{
+  "phase": "05",
+  "batch": "030",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 3,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.db156118212ab92c4597",
+      "pad_automation_id": "Variables.RemoveDuplicateItemsFromList",
+      "display_name": "Remove duplicate items from list",
+      "category_name": "Variables",
+      "source_record": "04_actions/records/variables/variables_removeduplicateitemsfromlist.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Ignore text case while searching for duplicate items:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to perform case insensitive comparison of text while searching for duplicate items (only applies to lists made of text items)",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.0acca1672fd0f771374a",
+      "pad_automation_id": "Variables.SortList",
+      "display_name": "Sort list",
+      "category_name": "Variables",
+      "source_record": "04_actions/records/variables/variables_sortlist.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Sort by list item's properties:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "If the list items are objects (such are files, folders, etc), enable this option to sort the item by a specific property. Leave this option disabled to sort the elements by their default property (e.g., file objects will be sorted by their full path)",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.4d7e9f0e286101164939",
+      "pad_automation_id": "Word.LaunchWord",
+      "display_name": "Launch Word",
+      "category_name": "Word",
+      "source_record": "04_actions/records/word/word_launchword.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Make instance visible:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to make the Word window visible or hide it",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}

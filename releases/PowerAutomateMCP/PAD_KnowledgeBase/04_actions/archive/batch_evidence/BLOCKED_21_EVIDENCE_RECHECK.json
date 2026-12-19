@@ -1,0 +1,179 @@
+﻿{
+    "timestamp_utc":  "2026-12-17T10:00:11.7664825Z",
+    "method":  "Read-only live sandbox inspection and exact action ID reconciliation against evidence",
+    "blocked_count":  21,
+    "sandbox_rows":  0,
+    "dialog_windows":  0,
+    "reclassification":  [
+                             {
+                                 "Name":  "Record evidence mismatch: cited batch has no matching action result",
+                                 "Count":  8
+                             },
+                             {
+                                 "Name":  "Virtualized tree: action not instantiated during scroll sweep",
+                                 "Count":  5
+                             },
+                             {
+                                 "Name":  "No configuration dialog detected; direct insertion not established",
+                                 "Count":  5
+                             },
+                             {
+                                 "Name":  "Known direct-insertion structural action",
+                                 "Count":  2
+                             },
+                             {
+                                 "Name":  "Dialog opened, Cancel unavailable; sandbox action remained",
+                                 "Count":  1
+                             }
+                         ],
+    "actions":  [
+                    {
+                        "id":  "ActiveDirectory.CreateGroup",
+                        "name":  "Create group",
+                        "classification":  "Record evidence mismatch: cited batch has no matching action result",
+                        "matching_evidence":  0,
+                        "original_reason":  null
+                    },
+                    {
+                        "id":  "ActiveDirectory.CreateObject",
+                        "name":  "Create object",
+                        "classification":  "Record evidence mismatch: cited batch has no matching action result",
+                        "matching_evidence":  0,
+                        "original_reason":  null
+                    },
+                    {
+                        "id":  "ActiveDirectory.CreateUser",
+                        "name":  "Create user",
+                        "classification":  "Record evidence mismatch: cited batch has no matching action result",
+                        "matching_evidence":  0,
+                        "original_reason":  null
+                    },
+                    {
+                        "id":  "ActiveDirectory.DeleteObject",
+                        "name":  "Delete object",
+                        "classification":  "Virtualized tree: action not instantiated during scroll sweep",
+                        "matching_evidence":  1,
+                        "original_reason":  "Action not instantiated after scroll sweep"
+                    },
+                    {
+                        "id":  "ActiveDirectory.GetGroupInfo",
+                        "name":  "Get group info",
+                        "classification":  "Record evidence mismatch: cited batch has no matching action result",
+                        "matching_evidence":  0,
+                        "original_reason":  null
+                    },
+                    {
+                        "id":  "ActiveDirectory.GetGroupMembers",
+                        "name":  "Get group members",
+                        "classification":  "Virtualized tree: action not instantiated during scroll sweep",
+                        "matching_evidence":  1,
+                        "original_reason":  "Action not instantiated after scroll sweep"
+                    },
+                    {
+                        "id":  "ActiveDirectory.GetUserInfo",
+                        "name":  "Get user info",
+                        "classification":  "Virtualized tree: action not instantiated during scroll sweep",
+                        "matching_evidence":  1,
+                        "original_reason":  "Action not instantiated after scroll sweep"
+                    },
+                    {
+                        "id":  "ActiveDirectory.ModifyGroup",
+                        "name":  "Modify group",
+                        "classification":  "Virtualized tree: action not instantiated during scroll sweep",
+                        "matching_evidence":  1,
+                        "original_reason":  "Action not instantiated after scroll sweep"
+                    },
+                    {
+                        "id":  "ActiveDirectory.ModifyUser",
+                        "name":  "Modify user",
+                        "classification":  "Record evidence mismatch: cited batch has no matching action result",
+                        "matching_evidence":  0,
+                        "original_reason":  null
+                    },
+                    {
+                        "id":  "ActiveDirectory.MoveObject",
+                        "name":  "Move object",
+                        "classification":  "Record evidence mismatch: cited batch has no matching action result",
+                        "matching_evidence":  0,
+                        "original_reason":  null
+                    },
+                    {
+                        "id":  "ActiveDirectory.RenameObject",
+                        "name":  "Rename object",
+                        "classification":  "Record evidence mismatch: cited batch has no matching action result",
+                        "matching_evidence":  0,
+                        "original_reason":  null
+                    },
+                    {
+                        "id":  "ActiveDirectory.UnlockUser",
+                        "name":  "Unlock user",
+                        "classification":  "Virtualized tree: action not instantiated during scroll sweep",
+                        "matching_evidence":  1,
+                        "original_reason":  "Action not instantiated after scroll sweep"
+                    },
+                    {
+                        "id":  "ActiveDirectory.UpdateUserInfo",
+                        "name":  "Update user info",
+                        "classification":  "Record evidence mismatch: cited batch has no matching action result",
+                        "matching_evidence":  0,
+                        "original_reason":  null
+                    },
+                    {
+                        "id":  "LanguageConstructs.TextTranslation",
+                        "name":  "Translate text (Preview)",
+                        "classification":  "No configuration dialog detected; direct insertion not established",
+                        "matching_evidence":  1,
+                        "original_reason":  "No configuration dialog detected; potential direct-insert action"
+                    },
+                    {
+                        "id":  "LanguageConstructs.CaseDefault",
+                        "name":  "Default case",
+                        "classification":  "Known direct-insertion structural action",
+                        "matching_evidence":  1,
+                        "original_reason":  "No configuration dialog detected; possible UI nonresponse"
+                    },
+                    {
+                        "id":  "LanguageConstructs.Else",
+                        "name":  "Else",
+                        "classification":  "Known direct-insertion structural action",
+                        "matching_evidence":  1,
+                        "original_reason":  "No configuration dialog detected; possible UI nonresponse"
+                    },
+                    {
+                        "id":  "Logging.LogMessage",
+                        "name":  "Log message",
+                        "classification":  "No configuration dialog detected; direct insertion not established",
+                        "matching_evidence":  1,
+                        "original_reason":  "No configuration dialog detected; potential direct-insert action"
+                    },
+                    {
+                        "id":  "/providers/Microsoft.PowerApps/apis/shared_microsoftcopilotstudio_RunAgentMakerEvaluationTestSet",
+                        "name":  "Evaluate Agent",
+                        "classification":  "Dialog opened, Cancel unavailable; sandbox action remained",
+                        "matching_evidence":  1,
+                        "original_reason":  "Cancel control not uniquely identified"
+                    },
+                    {
+                        "id":  "WorkQueues.BatchEnqueueWorkQueueItems",
+                        "name":  "Add multiple work queue items",
+                        "classification":  "No configuration dialog detected; direct insertion not established",
+                        "matching_evidence":  1,
+                        "original_reason":  "No configuration dialog detected; potential direct-insert action"
+                    },
+                    {
+                        "id":  "WorkQueues.EnqueueWorkQueueItem",
+                        "name":  "Add work queue item",
+                        "classification":  "No configuration dialog detected; direct insertion not established",
+                        "matching_evidence":  1,
+                        "original_reason":  "No configuration dialog detected; potential direct-insert action"
+                    },
+                    {
+                        "id":  "WorkQueues.UpdateProcessingNotes",
+                        "name":  "Update work queue item processing notes",
+                        "classification":  "No configuration dialog detected; direct insertion not established",
+                        "matching_evidence":  1,
+                        "original_reason":  "No configuration dialog detected; potential direct-insert action"
+                    }
+                ],
+    "note":  "No status upgraded; evidence mismatches must not be interpreted as UI failures; no actions executed or inserted"
+}

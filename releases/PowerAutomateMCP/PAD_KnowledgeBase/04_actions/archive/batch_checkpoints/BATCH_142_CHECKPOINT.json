@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "142",
+  "category": "Azure",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.b2d70ab9121fae9826a3",
+      "pad_automation_id": "Azure.GetSubscriptions",
+      "name": "Get subscriptions",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_getsubscriptions.json",
+      "fields": 1,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.b4690fc65c6675d98d2e",
+      "pad_automation_id": "Azure.RestartVirtualMachine",
+      "name": "Restart virtual machine",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_restartvirtualmachine.json",
+      "fields": 2,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.b54d469bad7f1be013ed",
+      "pad_automation_id": "Azure.GetDisks",
+      "name": "Get disks",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_getdisks.json",
+      "fields": 1,
+      "toggles": 0,
+      "dialog_cancelled": true
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 3,
+  "blocked": 0,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

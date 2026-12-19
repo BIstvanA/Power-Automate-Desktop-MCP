@@ -1,0 +1,562 @@
+﻿{
+    "schema_version":  "1.0",
+    "observed_version":  "2.75.152.26342",
+    "observed_at":  "2026-12-17T08:10:39.0315493Z",
+    "source":  "Historical UI Automation observation",
+    "version_is_execution_requirement":  false,
+    "records":  [
+                    {
+                        "automation_id":  "ConsoleMainWindow",
+                        "ancestor_ids":  [
+
+                                         ],
+                        "control_type":  "ControlType.Window",
+                        "name":  "Power Automate",
+                        "patterns":  [
+                                         "WindowPatternIdentifiers.Pattern",
+                                         "TransformPatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "AccountInfoButton",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow"
+                                         ],
+                        "control_type":  "ControlType.Button",
+                        "name":  "View account",
+                        "patterns":  [
+                                         "InvokePatternIdentifiers.Pattern",
+                                         "ExpandCollapsePatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "ButtonText",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "AccountInfoButton"
+                                         ],
+                        "control_type":  "ControlType.Text",
+                        "name":  null,
+                        "patterns":  [
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "PART_MinButton",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow"
+                                         ],
+                        "control_type":  "ControlType.Button",
+                        "name":  "Minimize",
+                        "patterns":  [
+                                         "InvokePatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "PART_MaxButton",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow"
+                                         ],
+                        "control_type":  "ControlType.Button",
+                        "name":  "Restore",
+                        "patterns":  [
+                                         "InvokePatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "PART_CloseButton",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow"
+                                         ],
+                        "control_type":  "ControlType.Button",
+                        "name":  "Close window",
+                        "patterns":  [
+                                         "InvokePatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "CreateNewDropDownButton",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow"
+                                         ],
+                        "control_type":  "ControlType.Button",
+                        "name":  "New",
+                        "patterns":  [
+                                         "InvokePatternIdentifiers.Pattern",
+                                         "ExpandCollapsePatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "RefreshFlowsButton",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow"
+                                         ],
+                        "control_type":  "ControlType.Button",
+                        "name":  "Refresh",
+                        "patterns":  [
+                                         "InvokePatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "GoPremiumProcessesToolBarButton",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow"
+                                         ],
+                        "control_type":  "ControlType.Button",
+                        "name":  null,
+                        "patterns":  [
+                                         "InvokePatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "TextBox",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "GoPremiumProcessesToolBarButton"
+                                         ],
+                        "control_type":  "ControlType.Text",
+                        "name":  null,
+                        "patterns":  [
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "EnvironmentsButton",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow"
+                                         ],
+                        "control_type":  "ControlType.Button",
+                        "name":  null,
+                        "patterns":  [
+                                         "TogglePatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "EnvironmentText",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "EnvironmentsButton"
+                                         ],
+                        "control_type":  "ControlType.Text",
+                        "name":  null,
+                        "patterns":  [
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "ActiveEnvironmentText",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "EnvironmentsButton"
+                                         ],
+                        "control_type":  "ControlType.Text",
+                        "name":  null,
+                        "patterns":  [
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "SettingsToggleButton",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow"
+                                         ],
+                        "control_type":  "ControlType.Button",
+                        "name":  "Settings",
+                        "patterns":  [
+                                         "TogglePatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "SettingsButton",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "SettingsToggleButton"
+                                         ],
+                        "control_type":  "ControlType.Text",
+                        "name":  null,
+                        "patterns":  [
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "HelpButton",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow"
+                                         ],
+                        "control_type":  "ControlType.Button",
+                        "name":  "Help",
+                        "patterns":  [
+                                         "InvokePatternIdentifiers.Pattern",
+                                         "ExpandCollapsePatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "CopilotToggleButton",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow"
+                                         ],
+                        "control_type":  "ControlType.Button",
+                        "name":  null,
+                        "patterns":  [
+                                         "TogglePatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "ProcessesTabControl",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow"
+                                         ],
+                        "control_type":  "ControlType.Tab",
+                        "name":  null,
+                        "patterns":  [
+                                         "SelectionPatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern",
+                                         "ItemContainerPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "HomeTab",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "ProcessesTabControl"
+                                         ],
+                        "control_type":  "ControlType.TabItem",
+                        "name":  "Home",
+                        "patterns":  [
+                                         "SelectionItemPatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "FlowsTab",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "ProcessesTabControl"
+                                         ],
+                        "control_type":  "ControlType.TabItem",
+                        "name":  "Flows",
+                        "patterns":  [
+                                         "SelectionItemPatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "TemplatesTab",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "ProcessesTabControl"
+                                         ],
+                        "control_type":  "ControlType.TabItem",
+                        "name":  "Templates",
+                        "patterns":  [
+                                         "SelectionItemPatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "TestsTab",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "ProcessesTabControl"
+                                         ],
+                        "control_type":  "ControlType.TabItem",
+                        "name":  "Tests",
+                        "patterns":  [
+                                         "SelectionItemPatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "ExamplesFlowsTab",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "ProcessesTabControl"
+                                         ],
+                        "control_type":  "ControlType.TabItem",
+                        "name":  "Examples",
+                        "patterns":  [
+                                         "SelectionItemPatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "FlowsView",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow"
+                                         ],
+                        "control_type":  "ControlType.Custom",
+                        "name":  "Flows",
+                        "patterns":  [
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "FlowsTitleTextBlock",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "FlowsView"
+                                         ],
+                        "control_type":  "ControlType.Text",
+                        "name":  null,
+                        "patterns":  [
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "ProcessesTabControl",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "FlowsView"
+                                         ],
+                        "control_type":  "ControlType.Tab",
+                        "name":  null,
+                        "patterns":  [
+                                         "SelectionPatternIdentifiers.Pattern",
+                                         "ScrollPatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern",
+                                         "ItemContainerPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "MyFlowsTab",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "FlowsView",
+                                             "ProcessesTabControl"
+                                         ],
+                        "control_type":  "ControlType.TabItem",
+                        "name":  "My flows",
+                        "patterns":  [
+                                         "SelectionItemPatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "SharedFlowsTab",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "FlowsView",
+                                             "ProcessesTabControl"
+                                         ],
+                        "control_type":  "ControlType.TabItem",
+                        "name":  "Shared with me",
+                        "patterns":  [
+                                         "SelectionItemPatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "GoPremiumListView",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "FlowsView",
+                                             "ProcessesTabControl",
+                                             "SharedFlowsTab"
+                                         ],
+                        "control_type":  "ControlType.Custom",
+                        "name":  null,
+                        "patterns":  [
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "GoPremiumImage",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "FlowsView",
+                                             "ProcessesTabControl",
+                                             "SharedFlowsTab",
+                                             "GoPremiumListView"
+                                         ],
+                        "control_type":  "ControlType.Image",
+                        "name":  null,
+                        "patterns":  [
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "SharedFlowsPremiumFeatureLabel",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "FlowsView",
+                                             "ProcessesTabControl",
+                                             "SharedFlowsTab",
+                                             "GoPremiumListView"
+                                         ],
+                        "control_type":  "ControlType.Text",
+                        "name":  null,
+                        "patterns":  [
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "DescriptionText",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "FlowsView",
+                                             "ProcessesTabControl",
+                                             "SharedFlowsTab",
+                                             "GoPremiumListView"
+                                         ],
+                        "control_type":  "ControlType.Text",
+                        "name":  null,
+                        "patterns":  [
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "FlowsListGoPremiumButton",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "FlowsView",
+                                             "ProcessesTabControl",
+                                             "SharedFlowsTab",
+                                             "GoPremiumListView"
+                                         ],
+                        "control_type":  "ControlType.Button",
+                        "name":  null,
+                        "patterns":  [
+                                         "InvokePatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "SharedFlowsExpandCollapseFiltersSectionButton",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "FlowsView",
+                                             "ProcessesTabControl"
+                                         ],
+                        "control_type":  "ControlType.Button",
+                        "name":  null,
+                        "patterns":  [
+                                         "InvokePatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "ClearSharedFlowsFiltersText",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "FlowsView",
+                                             "ProcessesTabControl",
+                                             "SharedFlowsExpandCollapseFiltersSectionButton"
+                                         ],
+                        "control_type":  "ControlType.Text",
+                        "name":  null,
+                        "patterns":  [
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    },
+                    {
+                        "automation_id":  "SearchFlowTextField",
+                        "ancestor_ids":  [
+                                             "ConsoleMainWindow",
+                                             "FlowsView",
+                                             "ProcessesTabControl"
+                                         ],
+                        "control_type":  "ControlType.Edit",
+                        "name":  null,
+                        "patterns":  [
+                                         "ValuePatternIdentifiers.Pattern",
+                                         "ScrollPatternIdentifiers.Pattern",
+                                         "TextPatternIdentifiers.Pattern",
+                                         "SynchronizedInputPatternIdentifiers.Pattern"
+                                     ],
+                        "verification_status":  "inspected",
+                        "requires_runtime_unique_match":  true
+                    }
+                ],
+    "operation":  {
+                      "mode":  "select",
+                      "id":  "SharedFlowsTab",
+                      "performed":  true,
+                      "result":  "UIA pattern called; verify resulting UI"
+                  },
+    "limitations":  [
+                        "Historical observations only; validate against current environment",
+                        "No behavior inferred from pattern presence"
+                    ]
+}

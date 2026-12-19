@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.d98dba3fcea15c5238d5",
+  "pad_automation_id": "Word.FindAndReplaceWord",
+  "display_name": "Find and replace words in Word document",
+  "category_name": "Word",
+  "catalog_description": "Finds text and replaces it with another in the active document of a Word instance.",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "Find and replace words in Word document",
+  "initially_visible_fields": [
+    {
+      "label": "Text to find",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The text to find in the document",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Text to replace with",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The text used to replace the matching text",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "initially_visible_boolean_options": [
+    {
+      "label": "All Matches:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Whether to find/ and replace text in all the matching occurrences found or in the first matching occurrence only",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    },
+    {
+      "label": "Use wildcards:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Whether to use wildcards for the text to find",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    },
+    {
+      "label": "Match case:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Whether to search for case-sensitive data",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    },
+    {
+      "label": "Match whole words only:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Whether to search for words that are the same as the specified text",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    }
+  ],
+  "output_variables": [],
+  "error_handling": [
+    {
+      "ui_automation_id": "ExceptionHandlingToggleButton",
+      "label": "On error",
+      "details_inspected": false
+    }
+  ],
+  "selectors": {
+    "action_tree_automation_id": "Word.FindAndReplaceWord",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch050_evidence.json"
+  ],
+  "observed_at": "2026-12-17T09:37:27.4419244Z",
+  "version_is_execution_requirement": false
+}

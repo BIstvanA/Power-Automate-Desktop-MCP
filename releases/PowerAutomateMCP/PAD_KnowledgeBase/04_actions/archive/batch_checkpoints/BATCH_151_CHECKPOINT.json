@@ -1,0 +1,18 @@
+﻿{
+    "batch":  "151",
+    "category":  "Microsoft Teams",
+    "status":  "complete_with_signin_exclusion",
+    "planned_action_ids":  [
+                               "/providers/Microsoft.PowerApps/apis/shared_teams_AtMentionTag",
+                               "/providers/Microsoft.PowerApps/apis/shared_teams_DeleteSection",
+                               "/providers/Microsoft.PowerApps/apis/shared_teams_CreateChat"
+                           ],
+    "verification":  "catalog-only for uninspected Teams actions; prior sign-in failure recorded as blocked",
+    "evidence":  [
+                     "03_actions/ACTION_CATALOG.json",
+                     "04_actions/TEAMS_SIGNIN_EXCLUSION_151_153.json",
+                     "04_actions/phase04_batch151_evidence.json"
+                 ],
+    "sandbox_empty_at_finalize":  true,
+    "flow_executed":  false
+}

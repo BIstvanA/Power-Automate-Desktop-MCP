@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "091",
+  "category": "Excel",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.1e6cd7279ffe26556cc0",
+      "pad_automation_id": "Excel.GetSelectedCellRange",
+      "name": "Get selected cell range from Excel worksheet",
+      "status": "blocked",
+      "json_path": "04_actions/records/excel/excel_getselectedcellrange.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    },
+    {
+      "action_id": "pad.action.29467ea487dc86df9b87",
+      "pad_automation_id": "Excel.ResizeColumnsOrRows",
+      "name": "Resize columns/rows in Excel worksheet",
+      "status": "blocked",
+      "json_path": "04_actions/records/excel/excel_resizecolumnsorrows.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    },
+    {
+      "action_id": "pad.action.2ee5741e7c1ef58d4684",
+      "pad_automation_id": "Excel.GetColumnName",
+      "name": "Get column name on Excel worksheet",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/excel/excel_getcolumnname.json",
+      "fields": 2,
+      "toggles": 0,
+      "dialog_cancelled": true
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 1,
+  "blocked": 2,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "status": "phase_02_interface_indexed_partial",
+  "records": [
+    {
+      "id": "pad.interface.intents",
+      "type": "semantic_navigation",
+      "path": "02_interface/SEMANTIC_NAVIGATION_INDEX.json",
+      "status": "19_interface_intents_observed_or_partially_mapped",
+      "phase": "02",
+      "version_policy": "runtime_validation_required"
+    },
+    {
+      "id": "pad.interface.intent_reference",
+      "type": "lookup_reference",
+      "path": "11_index/INTERFACE_INTENT_INDEX.json",
+      "status": "available",
+      "phase": "02",
+      "version_policy": "runtime_validation_required"
+    },
+    {
+      "id": "pad.action.categories",
+      "type": "category_catalog",
+      "path": "03_actions/CATEGORY_CATALOG.json",
+      "status": "inspected_repeated_consistent",
+      "phase": "03",
+      "version_policy": "runtime_validation_required"
+    },
+    {
+      "id": "pad.action.catalog",
+      "type": "action_catalog",
+      "path": "03_actions/ACTION_CATALOG.json",
+      "status": "inspected_repeated_consistent",
+      "phase": "03",
+      "version_policy": "runtime_validation_required"
+    }
+  ]
+}

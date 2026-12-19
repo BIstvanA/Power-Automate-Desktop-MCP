@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.fb43cf08010406730d10",
+  "pad_automation_id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline_CopyFolderAsync",
+  "display_name": "Copy folder",
+  "category_name": "SharePoint",
+  "catalog_description": "Copies a folder. Works in a similar way to the \"Copy to\" command in SharePoint libraries. Returns information about the new folder after copy.",
+  "verification_status": "catalog_documented_configuration_uninspected",
+  "dialog_opened": false,
+  "dialog_cancelled": false,
+  "dialog_title": null,
+  "initially_visible_fields": [],
+  "initially_visible_boolean_options": [],
+  "output_variables": [],
+  "error_handling": [],
+  "selectors": {
+    "action_tree_automation_id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline_CopyFolderAsync",
+    "dialog_automation_id": null,
+    "cancel_button_automation_id": null,
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "No configuration fields, types, defaults, requiredness or execution behavior verified",
+    "SharePoint automatic sign-in/dialog inspection excluded by user instruction",
+    "No flow executed; catalog-only evidence is not dialog inspection"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_manifests/BATCHES_154_183_MANIFEST.json",
+    "04_actions/archive/batch_evidence/CLOUD_CONNECTOR_SAFE_FINALIZATION_163_183.json"
+  ],
+  "observed_at": "2026-12-17T10:50:09.718211+00:00",
+  "version_is_execution_requirement": false,
+  "inspection_exclusion": "cloud_connector_signin_risk"
+}

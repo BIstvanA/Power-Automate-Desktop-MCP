@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.6bedfcd884e8af3f20cf",
+  "pad_automation_id": "Wait.UIAutomation.WaitForWindowContent",
+  "display_name": "Wait for window content",
+  "category_name": "UI automation",
+  "catalog_description": "Suspends the execution of the automation until a specific piece of text or UI element appears or disappears from a Window",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "Wait for window content",
+  "initially_visible_fields": [],
+  "initially_visible_boolean_options": [
+    {
+      "label": "Check UI element state:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Check whether a specific UI element is enabled or disabled",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    }
+  ],
+  "output_variables": [],
+  "error_handling": [
+    {
+      "ui_automation_id": "ExceptionHandlingToggleButton",
+      "label": "On error",
+      "details_inspected": false
+    }
+  ],
+  "selectors": {
+    "action_tree_automation_id": "Wait.UIAutomation.WaitForWindowContent",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch108_evidence.json"
+  ],
+  "observed_at": "2026-12-17T10:12:05.0717629Z",
+  "version_is_execution_requirement": false
+}

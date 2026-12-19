@@ -1,0 +1,101 @@
+# Capability matrix
+
+## Source catalog authoring
+
+Call `pad_list_authoring_actions(include_catalog=true, offset=0, limit=20)` and
+advance offset by the page size. All 619 records have routes. Five use
+`pad_add_action`. 396 are native draft candidates based on recorded dialogs
+(295 have at least one uniquely labeled supported input). 55 need inspection
+and 163 are manual because of blocked evidence or connector IDs.
+
+Use `pad_author_catalog_action(action_id="Folder.GetFiles")` for preview.
+For a native draft in an approved disposable designer, pass the exact observed
+category ID, hwnd, phase="begin" and confirm=true. Inspect the returned controls.
+Only if a dialog opened, repeat the same action ID and hwnd with phase="commit",
+confirm=true and parameters such as {"Folder":"C:/Lab","Include subfolders:":"on"}.
+Use pad_cancel_discovered_action to cancel. Begin may insert immediately.
+Preview checks supplied bindings only. Requiredness and defaults are unknown.
+Offline coverage and mocked dispatch do not establish live behavior or execution eligibility.
+
+| Feature | Implementation status |
+|---|---|
+| PAD installation/process detection, console/designer connection | Implemented |
+| UIA tree, exact selector search, stale references | Implemented |
+| Scoped UI changes and screenshots | Experimental, opt-in |
+| Flow creation and structured five-step authoring | Live-tested on PAD 2.75.152.26342 |
+| Single-subflow action inventory and visible error validation | Live-tested |
+| Console-visible flow reopening | Implemented; live read-only row discovery and dry run verified; actual reopen not yet live-tested |
+| Native console My flows navigation | Implemented; select the verified PAD console Flows tab and verify MyFlowsListGrid; unit-tested; live Windows verification not yet claimed |
+| Native action dialog inspection/recovery | Read-only inspection does not require write authorization; output edit support uses documented live controls; mocked only, live output assignment and modal recovery not verified |
+| Native draft authoring and Save draft | Same-session identity and action fingerprint required; zero-error inventory, no open dialog, enabled Save draft, observed Saved draft status and unchanged sequence required; draft-only and no execution authority |
+| Native Save draft persistence | PAD Saved draft status can be observed; durable persistence must be checked by reopening; new paths remain live-Windows-unverified |
+| Protected semantic execution checkpoint + explicitly confirmed session restoration | Implemented and unit-tested with Windows DPAPI; end-to-end close/reopen/run not yet live verified. Defaults remain disabled. |
+| Native execution | Run invoked and actual output values verified on a five-step flow; opt-in and same-session provenance required |
+| Stop | Integrated; not live-tested |
+| Native action discovery | 46 observed native categories, 448 action leaves across live batches; hidden/virtualized items and cloud connectors not certified |
+| Generic native dialog insertion | On-demand KB-resolved leaf discovery; documented text/combo/toggle/output bindings and 16,384-character Unicode ValuePattern input; mocks only for new paths, PAD decides accepted field values |
+| Native library navigation | Passive listing does not focus or alter controls; confirmed category scanning is separate from flow writes and never inserts actions |
+| Resumable structured plans | Same-session exact parameter prefix only; current process and complete visible inventory required; appends only remaining steps and never runs |
+| Full-catalog action intent resolution | Implemented for the bundled 619 indexed action records via `pad_resolve_actions`; ranked lexical discovery only, not execution authority |
+| All action parameter schemas and autonomous arbitrary action authoring | Not verified; five semantic adapters only |
+| Complex blocks, selector capture, subflows, native backup/restore, publish/import/export | Unsupported as semantic adapters |
+| Durable execution IDs/logs/debugging | Unsupported |
+
+See LIVE_TEST_20261215.md for actual evidence. Never interpret observed UI leaves as verified action schemas or runtime coverage. Default configuration is read-only and execution disabled. Local write rules stay in force. New authoring features have mocked regression coverage only; live Windows verification remains pending.
+
+### Authoring evidence levels
+
+Read-only inspection cannot mutate PAD. Confirmed library navigation can focus,
+clear search and expand categories but cannot insert actions. Native draft
+authoring is supervised and process-local; its verified Save draft operation
+does not create an execution checkpoint. Structured semantic authoring remains
+eligible only when the supported adapters and current-session parameter
+evidence pass semantic checks. `passes_semantic_checks` remains separate from
+`native_draft_save_available`; neither a native draft nor a visible Saved draft
+status certifies persistence or execution.
+
+Adaptive compatibility uses live UIA checks across builds. pad_check_compatibility reports visible targets, not certification. Other builds have simulated coverage only.
+
+`pad_show_my_flows(confirm=true)` navigates the verified native `PAD.Console.Host.exe`
+console to its `FlowsTab` and verifies `MyFlowsListGrid` visibility. It does not open
+a flow or modify flow content. The call requires confirmation and rejects a changed
+console HWND, PID or process creation time. Live grid/virtualization coverage may vary
+by PAD build and console state.
+
+## read-only diagnostics
+
+- Call pad_tool_inventory() to compare tool effects with current flags. Set
+  include_schemas=true for input schemas. Classifications never grant permission.
+- Call pad_inspect_flow(hwnd) with a designer handle from pad_list_windows.
+  Indentation estimates English If/Else if/Else/End nesting from visible labels.
+  Review warnings and visible counts. Localized labels, other blocks and hidden rows
+  can defeat the estimate. Action titles may contain user data. Do not log them.
+- pad_get_accessibility_tree now reports effective limits and reasons for partial
+  results. Hidden or virtualized entries may still be missing.
+- Synthetic coverage only for the outline. No new execution privileges or adapters.
+  Restart the source server or open the Windows package after setup.
+
+
+## Offline action reference
+
+Use pad_kb_search with a query such as "Launch Excel". Pass the returned action_id to pad_kb_get_action for observed fields and limitations. Both tools work without opening PAD. Results describe observations only and confer no execution permissions.
+
+The knowledge_base field in pad_get_capabilities reports availability and counts. Use pad_kb_search with kind set to actions, selectors or syntax. Structured plans check parameter constraints and variable references. Save and Run require matching semantic evidence. A changed build can invalidate previous checkpoint eligibility. Keep writes and execution disabled until specifically authorized.
+
+
+## PAD Intelligence progressive authoring
+
+PAD Intelligence now classifies plan steps independently as `semantic_adapter`, `discovered_native`, `draft_pending_inspection`, or `unsupported`. The current verified semantic registry remains the five live-tested adapters; no unverified catalogue entry is promoted to semantic support. Other exact-identity actions can be handed to the existing native discovery tools, which open the real PAD dialog and report currently visible controls. Binding continues to require the existing KB-supported control mapping; unseen fields remain unresolved for manual PAD completion. Native drafts remain draft-only and do not receive execution eligibility.
+
+The deterministic architect includes a multi-step create-folder / get-files / for-each / move-file draft recipe when the catalogue returns candidates for each operation. It represents dependencies and expected outputs but does not claim that generic block insertion is implemented. Complex flow-control structures still need native PAD block support.
+
+
+## PAD Intelligence source capability
+
+The Intelligence planner now decomposes file/folder intent into distinct requested operations (create, list/get, copy, move, delete, rename, read and archive), with conservative risk classification. It does not infer a move from the word "folder". Bulk single-file operations retain an unresolved loop node because structural block authoring is not yet verified.
+
+The planner discovers each operation separately, retains unresolved nodes and candidate alternatives, validates dependency order/cycles, and reports readiness separately from success. The core skill manifests are packaged and their runtime handlers are invoked by the orchestrator. Capability and adapter metadata do not grant execution authorization.
+
+The existing five semantic adapters remain the only verified structured adapters. Other exact-identity actions can be handed to the existing native discovery/dialog workflow. No new semantic adapter is claimed.
+
+GitHub Actions run 31 passed on 2026-12-19: 154 tests passed, 2 skipped; the wheel built and installed outside the checkout, and all eight packaged core skills were discovered. This does not constitute a Windows PAD or portable executable verification.

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "143",
+  "category": "Azure",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.bf31e361a55701217a42",
+      "pad_automation_id": "Azure.CreateSession",
+      "name": "Create session",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_createsession.json",
+      "fields": 4,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.d469e0e97265e8ecfb49",
+      "pad_automation_id": "Azure.DeleteSnapshot",
+      "name": "Delete snapshot",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_deletesnapshot.json",
+      "fields": 2,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.d89acad793f6af120334",
+      "pad_automation_id": "Azure.DescribeVirtualMachine",
+      "name": "Describe virtual machine",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_describevirtualmachine.json",
+      "fields": 1,
+      "toggles": 0,
+      "dialog_cancelled": true
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 3,
+  "blocked": 0,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "015",
+  "category": "File",
+  "actions_in_batch": 5,
+  "records": [
+    {
+      "action_id": "pad.action.15d924ceb0e0de790c39",
+      "pad_automation_id": "File.Delete",
+      "name": "Delete file(s)",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/file/file_delete.json",
+      "fields": 1,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.2a274cd2b6e72f648434",
+      "pad_automation_id": "Wait.File.WaitForFile",
+      "name": "Wait for file",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/file/wait_file_waitforfile.json",
+      "fields": 1,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.382dbb723dbe022f28e0",
+      "pad_automation_id": "File.ReadFromCSVFile",
+      "name": "Read from CSV file",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/file/file_readfromcsvfile.json",
+      "fields": 2,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.53f1e6b2fe67439742e0",
+      "pad_automation_id": "File.GetPathPart",
+      "name": "Get file path part",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/file/file_getpathpart.json",
+      "fields": 6,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.59b844b3cd18f33666ba",
+      "pad_automation_id": "File.GetTempPath",
+      "name": "Get temporary file",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/file/file_gettemppath.json",
+      "fields": 1,
+      "toggles": 0,
+      "dialog_cancelled": true
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 5,
+  "blocked": 0,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

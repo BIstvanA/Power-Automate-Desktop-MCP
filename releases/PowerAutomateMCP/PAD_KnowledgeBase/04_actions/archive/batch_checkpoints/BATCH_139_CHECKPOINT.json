@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "139",
+  "category": "Azure",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.03f2f577e570c9abaf49",
+      "pad_automation_id": "Azure.GetVirtualMachines",
+      "name": "Get virtual machines",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_getvirtualmachines.json",
+      "fields": 2,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.19eb6c25d8675af47498",
+      "pad_automation_id": "Azure.DeleteDisk",
+      "name": "Delete disk",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_deletedisk.json",
+      "fields": 2,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.256b6d09c10549b14770",
+      "pad_automation_id": "Azure.StopVirtualMachine",
+      "name": "Stop virtual machine",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_stopvirtualmachine.json",
+      "fields": 2,
+      "toggles": 0,
+      "dialog_cancelled": true
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 3,
+  "blocked": 0,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

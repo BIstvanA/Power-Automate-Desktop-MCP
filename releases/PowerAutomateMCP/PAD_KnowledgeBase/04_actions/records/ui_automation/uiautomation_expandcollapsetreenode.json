@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.b1f122930048f913a35f",
+  "pad_automation_id": "UIAutomation.ExpandCollapseTreeNode",
+  "display_name": "Expand/collapse tree node in window",
+  "category_name": "UI automation",
+  "catalog_description": "Expands or collapses a node of a tree view residing in a window",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "Expand/collapse tree node in window",
+  "initially_visible_fields": [
+    {
+      "label": "Folders path",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "A forward slash separated path made out of folder names leading to the tree node to expand or collapse",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "initially_visible_boolean_options": [
+    {
+      "label": "Use regular expressions:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Specify whether each folder name in the path to interpret as a regular expression",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    }
+  ],
+  "output_variables": [],
+  "error_handling": [
+    {
+      "ui_automation_id": "ExceptionHandlingToggleButton",
+      "label": "On error",
+      "details_inspected": false
+    }
+  ],
+  "selectors": {
+    "action_tree_automation_id": "UIAutomation.ExpandCollapseTreeNode",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch101_evidence.json"
+  ],
+  "observed_at": "2026-12-17T10:09:13.3372852Z",
+  "version_is_execution_requirement": false
+}

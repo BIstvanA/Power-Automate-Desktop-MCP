@@ -1,0 +1,440 @@
+﻿{
+    "timestamp_utc":  "2026-12-17T10:15:06.2376925Z",
+    "scope":  "All 47 blocked action records",
+    "method":  "Read-only exact automation ID reconciliation and live UIA sandbox check",
+    "blocked_count":  47,
+    "matched_evidence_count":  47,
+    "classification":  [
+                           {
+                               "Name":  "UIA virtualized tree not instantiated",
+                               "Count":  39
+                           },
+                           {
+                               "Name":  "No dialog detected; direct insertion unconfirmed",
+                               "Count":  5
+                           },
+                           {
+                               "Name":  "Confirmed structural direct insertion",
+                               "Count":  2
+                           },
+                           {
+                               "Name":  "Dialog cancel unavailable",
+                               "Count":  1
+                           }
+                       ],
+    "by_category":  [
+                        {
+                            "Name":  "Active Directory",
+                            "Count":  5
+                        },
+                        {
+                            "Name":  "AI Builder (Preview)",
+                            "Count":  1
+                        },
+                        {
+                            "Name":  "Conditionals",
+                            "Count":  2
+                        },
+                        {
+                            "Name":  "Excel",
+                            "Count":  16
+                        },
+                        {
+                            "Name":  "Logging",
+                            "Count":  1
+                        },
+                        {
+                            "Name":  "Microsoft Copilot Studio",
+                            "Count":  1
+                        },
+                        {
+                            "Name":  "UI automation",
+                            "Count":  18
+                        },
+                        {
+                            "Name":  "Work queues",
+                            "Count":  3
+                        }
+                    ],
+    "sandbox_rows":  0,
+    "open_dialogs":  0,
+    "records":  [
+                    {
+                        "id":  "ActiveDirectory.DeleteObject",
+                        "name":  "Delete object",
+                        "category":  "Active Directory",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "ActiveDirectory.GetGroupMembers",
+                        "name":  "Get group members",
+                        "category":  "Active Directory",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "ActiveDirectory.GetUserInfo",
+                        "name":  "Get user info",
+                        "category":  "Active Directory",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "ActiveDirectory.ModifyGroup",
+                        "name":  "Modify group",
+                        "category":  "Active Directory",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "ActiveDirectory.UnlockUser",
+                        "name":  "Unlock user",
+                        "category":  "Active Directory",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "LanguageConstructs.TextTranslation",
+                        "name":  "Translate text (Preview)",
+                        "category":  "AI Builder (Preview)",
+                        "classification":  "No dialog detected; direct insertion unconfirmed",
+                        "reason":  "No configuration dialog detected; potential direct-insert action",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "LanguageConstructs.CaseDefault",
+                        "name":  "Default case",
+                        "category":  "Conditionals",
+                        "classification":  "Confirmed structural direct insertion",
+                        "reason":  "No configuration dialog detected; possible UI nonresponse",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "LanguageConstructs.Else",
+                        "name":  "Else",
+                        "category":  "Conditionals",
+                        "classification":  "Confirmed structural direct insertion",
+                        "reason":  "No configuration dialog detected; possible UI nonresponse",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.AppendCells",
+                        "name":  "Append cells in Excel worksheet",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.CopyCellsFromExcel",
+                        "name":  "Copy cells from Excel worksheet",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.CopyExcelWorksheet",
+                        "name":  "Copy Excel worksheet",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.DeleteColumn",
+                        "name":  "Delete column from Excel worksheet",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.DeleteRow",
+                        "name":  "Delete row from Excel worksheet",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.FindAndReplace",
+                        "name":  "Find and replace cells in Excel worksheet",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.GetActiveWorksheet",
+                        "name":  "Get active Excel worksheet",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.GetAllWorksheets",
+                        "name":  "Get all Excel worksheets",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.GetSelectedCellRange",
+                        "name":  "Get selected cell range from Excel worksheet",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.GetTableRange",
+                        "name":  "Get table range from Excel worksheet",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.InsertRow",
+                        "name":  "Insert row to Excel worksheet",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.LookupRange",
+                        "name":  "Lookup range in Excel worksheet",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.PasteCellsToExcel",
+                        "name":  "Paste cells to Excel worksheet",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.RenameWorksheet",
+                        "name":  "Rename Excel worksheet",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.ResizeColumnsOrRows",
+                        "name":  "Resize columns/rows in Excel worksheet",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Excel.RunMacro",
+                        "name":  "Run Excel macro",
+                        "category":  "Excel",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "Logging.LogMessage",
+                        "name":  "Log message",
+                        "category":  "Logging",
+                        "classification":  "No dialog detected; direct insertion unconfirmed",
+                        "reason":  "No configuration dialog detected; potential direct-insert action",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "/providers/Microsoft.PowerApps/apis/shared_microsoftcopilotstudio_RunAgentMakerEvaluationTestSet",
+                        "name":  "Evaluate Agent",
+                        "category":  "Microsoft Copilot Studio",
+                        "classification":  "Dialog cancel unavailable",
+                        "reason":  "Cancel control not uniquely identified",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.CloseWindow",
+                        "name":  "Close window",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.ExtractDataFromTable",
+                        "name":  "Extract data from table",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.ExtractDataFromWindow",
+                        "name":  "Extract data from window",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.FocusTextField",
+                        "name":  "Focus text field in window",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.FocusWindow",
+                        "name":  "Focus window",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.GetSelectedCheckboxesInWindow",
+                        "name":  "Get selected checkboxes in window",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.GetSelectedRadiobuttonInWindow",
+                        "name":  "Get selected radio button in window",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.GetUIControl",
+                        "name":  "Get UI control",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.GetWindow",
+                        "name":  "Get window",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.GetWindowDetails",
+                        "name":  "Get details of window",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.MoveWindow",
+                        "name":  "Move window",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.PopulateTextField",
+                        "name":  "Populate text field in window",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.PressButton",
+                        "name":  "Press button in window",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.ResizeWindow",
+                        "name":  "Resize window",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.SetCheckboxState",
+                        "name":  "Set checkbox state in window",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.SetDropDownListValueInWindow",
+                        "name":  "Set drop-down list value in window",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.SetWindowVisibility",
+                        "name":  "Set window visibility",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "UIAutomation.TakeScreenshotOfUIElement",
+                        "name":  "Take screenshot of UI element",
+                        "category":  "UI automation",
+                        "classification":  "UIA virtualized tree not instantiated",
+                        "reason":  "Action not instantiated after scroll sweep",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "WorkQueues.BatchEnqueueWorkQueueItems",
+                        "name":  "Add multiple work queue items",
+                        "category":  "Work queues",
+                        "classification":  "No dialog detected; direct insertion unconfirmed",
+                        "reason":  "No configuration dialog detected; potential direct-insert action",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "WorkQueues.EnqueueWorkQueueItem",
+                        "name":  "Add work queue item",
+                        "category":  "Work queues",
+                        "classification":  "No dialog detected; direct insertion unconfirmed",
+                        "reason":  "No configuration dialog detected; potential direct-insert action",
+                        "matched_evidence":  true
+                    },
+                    {
+                        "id":  "WorkQueues.UpdateProcessingNotes",
+                        "name":  "Update work queue item processing notes",
+                        "category":  "Work queues",
+                        "classification":  "No dialog detected; direct insertion unconfirmed",
+                        "reason":  "No configuration dialog detected; potential direct-insert action",
+                        "matched_evidence":  true
+                    }
+                ],
+    "note":  "No status upgraded; action dialog retry not performed"
+}

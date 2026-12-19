@@ -1,0 +1,33 @@
+{
+  "type": "array",
+  "items": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Index entry",
+    "type": "object",
+    "required": [
+      "id",
+      "observed_version",
+      "records",
+      "file"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "observed_version": {
+        "type": "string",
+        "minLength": 1
+      },
+      "records": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "file": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "additionalProperties": false
+  }
+}

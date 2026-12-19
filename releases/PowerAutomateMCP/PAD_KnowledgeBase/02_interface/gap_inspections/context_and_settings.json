@@ -1,0 +1,86 @@
+﻿{
+    "schema_version":  "1.0",
+    "observed_at":  "2026-12-17T08:22:15.5269027Z",
+    "observed_version":  "2.75.152.26342",
+    "version_is_execution_requirement":  false,
+    "source":  "Local UIAutomation menu inspection",
+    "records":  [
+                    {
+                        "area":  "Variables",
+                        "status":  "inspected",
+                        "menu_count":  1,
+                        "items":  [
+                                      {
+                                          "name":  "Clear values",
+                                          "automation_id":  "VariablesContextMenuClearValuesMenuItem",
+                                          "control_type":  "ControlType.MenuItem",
+                                          "enabled":  false
+                                      }
+                                  ],
+                        "trigger_automation_id":  "VariablesContextButton",
+                        "action_taken":  "opened_context_menu_only"
+                    },
+                    {
+                        "area":  "UI elements",
+                        "status":  "inspected",
+                        "menu_count":  1,
+                        "items":  [
+                                      {
+                                          "name":  "Expand all",
+                                          "automation_id":  null,
+                                          "control_type":  "ControlType.MenuItem",
+                                          "enabled":  false
+                                      },
+                                      {
+                                          "name":  "Collapse all",
+                                          "automation_id":  null,
+                                          "control_type":  "ControlType.MenuItem",
+                                          "enabled":  false
+                                      },
+                                      {
+                                          "name":  "Remove unused UI elements",
+                                          "automation_id":  null,
+                                          "control_type":  "ControlType.MenuItem",
+                                          "enabled":  false
+                                      }
+                                  ],
+                        "trigger_automation_id":  "ContextButton",
+                        "action_taken":  "opened_context_menu_only"
+                    },
+                    {
+                        "area":  "Images",
+                        "status":  "inspected",
+                        "menu_count":  1,
+                        "items":  [
+                                      {
+                                          "name":  "Add a new folder",
+                                          "automation_id":  null,
+                                          "control_type":  "ControlType.MenuItem",
+                                          "enabled":  true
+                                      },
+                                      {
+                                          "name":  "Remove unused images",
+                                          "automation_id":  null,
+                                          "control_type":  "ControlType.MenuItem",
+                                          "enabled":  false
+                                      }
+                                  ],
+                        "trigger_automation_id":  "ImagesContextButton",
+                        "action_taken":  "opened_context_menu_only"
+                    },
+                    {
+                        "area":  "Console Settings",
+                        "status":  "unresolved",
+                        "probe":  "Console window present. Previous focused UIA descendant diff returned zero new IDs after Settings toggle.",
+                        "reason":  "No settings-specific subtree or top-level PAD window appeared in prior comparison; not assumed to be absent in app",
+                        "interaction":  "Toggle was restored Off",
+                        "requires_further_method":  "Alternative accessibility/browser-hosted inspection or user-visible screenshot with privacy review"
+                    }
+                ],
+    "limitations":  [
+                        "Menu names redacted if path-like or personal",
+                        "No menu command executed",
+                        "Settings content remains unresolved",
+                        "No production flows or settings modified"
+                    ]
+}

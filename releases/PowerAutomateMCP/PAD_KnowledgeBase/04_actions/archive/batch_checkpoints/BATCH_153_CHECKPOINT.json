@@ -1,0 +1,17 @@
+﻿{
+    "batch":  "153",
+    "category":  "Microsoft Teams",
+    "status":  "complete_with_signin_exclusion",
+    "planned_action_ids":  [
+                               "/providers/Microsoft.PowerApps/apis/shared_teams_ArchiveChannel",
+                               "/providers/Microsoft.PowerApps/apis/shared_teams_GetAllAdhocCallTranscripts",
+                               "/providers/Microsoft.PowerApps/apis/shared_teams_CreateChannel"
+                           ],
+    "verification":  "catalog-only for uninspected Teams actions; prior sign-in failure recorded as blocked",
+    "evidence":  [
+                     "03_actions/ACTION_CATALOG.json",
+                     "04_actions/TEAMS_SIGNIN_EXCLUSION_151_153.json"
+                 ],
+    "sandbox_empty_at_finalize":  true,
+    "flow_executed":  false
+}

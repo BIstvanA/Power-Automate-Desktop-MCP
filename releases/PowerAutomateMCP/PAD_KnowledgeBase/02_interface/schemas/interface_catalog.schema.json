@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Interface catalog",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalog_type",
+    "version_policy",
+    "runtime_policy",
+    "historically_observed_versions",
+    "records",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "catalog_type": {
+      "const": "pad_interface_controls"
+    },
+    "version_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "historically_observed_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Historical interface control",
+        "type": "object",
+        "required": [
+          "record_id",
+          "surface",
+          "locator",
+          "labels_observed",
+          "versions_observed",
+          "supported_patterns_observed",
+          "observation_count",
+          "ambiguous_in_observation",
+          "behavior_tested",
+          "verification_status",
+          "evidence"
+        ],
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "surface": {
+            "enum": [
+              "console",
+              "designer"
+            ]
+          },
+          "locator": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "title": "Portable locator",
+            "type": "object",
+            "required": [
+              "strategy",
+              "automation_id",
+              "control_type",
+              "ancestor_automation_ids",
+              "name_fallback",
+              "resolve_at_runtime",
+              "require_unique_match"
+            ],
+            "properties": {
+              "strategy": {
+                "type": "string",
+                "minLength": 1
+              },
+              "automation_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "control_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ancestor_automation_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "name_fallback": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "resolve_at_runtime": {
+                "const": true
+              },
+              "require_unique_match": {
+                "const": true
+              }
+            },
+            "additionalProperties": false
+          },
+          "labels_observed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "versions_observed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "supported_patterns_observed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "observation_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "ambiguous_in_observation": {
+            "type": "boolean"
+          },
+          "behavior_tested": {
+            "const": false
+          },
+          "verification_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "context_menu_owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observed_enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "140",
+  "category": "Azure",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.2f5f122656ff1af534a2",
+      "pad_automation_id": "Azure.AttachDisk",
+      "name": "Attach disk",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_attachdisk.json",
+      "fields": 4,
+      "toggles": 1,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.4c88b83821eb4348bc91",
+      "pad_automation_id": "Azure.DetachDisk",
+      "name": "Detach disk",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_detachdisk.json",
+      "fields": 3,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.898ea2a22f00209b8abb",
+      "pad_automation_id": "Azure.CreateResourceGroup",
+      "name": "Create resource group",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_createresourcegroup.json",
+      "fields": 3,
+      "toggles": 0,
+      "dialog_cancelled": true
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 3,
+  "blocked": 0,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

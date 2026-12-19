@@ -1,0 +1,68 @@
+﻿{
+    "schema_version":  "1.0",
+    "phase":  "04",
+    "kind":  "blocked_record_recheck",
+    "rechecked_at":  "2026-12-17T09:30:05.8827113Z",
+    "method":  "Read-only evidence reconciliation",
+    "blocked_count":  8,
+    "findings":  [
+                     {
+                         "action":  "Default case",
+                         "id":  "LanguageConstructs.CaseDefault",
+                         "reason":  "No configuration dialog detected; possible UI nonresponse",
+                         "sandbox_rows":  null,
+                         "assessment":  "Direct insertion into sandbox observed during batch 007; user subsequently removed both actions"
+                     },
+                     {
+                         "action":  "Else",
+                         "id":  "LanguageConstructs.Else",
+                         "reason":  "No configuration dialog detected; possible UI nonresponse",
+                         "sandbox_rows":  null,
+                         "assessment":  "Direct insertion into sandbox observed during batch 007; user subsequently removed both actions"
+                     },
+                     {
+                         "action":  "Hash text",
+                         "id":  "Cryptography.HashText",
+                         "reason":  "No configuration dialog detected; potential direct-insert action",
+                         "sandbox_rows":  0,
+                         "assessment":  "No dialog detected in batch; sandbox remained empty; cause unconfirmed (UI timing, UI nonresponse, or action behavior)"
+                     },
+                     {
+                         "action":  "Close SQL connection",
+                         "id":  "Database.Close",
+                         "reason":  "No configuration dialog detected; potential direct-insert action",
+                         "sandbox_rows":  0,
+                         "assessment":  "No dialog detected in batch; sandbox remained empty; cause unconfirmed (UI timing, UI nonresponse, or action behavior)"
+                     },
+                     {
+                         "action":  "Send email",
+                         "id":  "Email.SendEmail",
+                         "reason":  "No configuration dialog detected; potential direct-insert action",
+                         "sandbox_rows":  0,
+                         "assessment":  "No dialog detected in batch; sandbox remained empty; cause unconfirmed (UI timing, UI nonresponse, or action behavior)"
+                     },
+                     {
+                         "action":  "Download from web",
+                         "id":  "Web.DownloadFromWeb",
+                         "reason":  "No configuration dialog detected; potential direct-insert action",
+                         "sandbox_rows":  0,
+                         "assessment":  "No dialog detected in batch; sandbox remained empty; cause unconfirmed (UI timing, UI nonresponse, or action behavior)"
+                     },
+                     {
+                         "action":  "Save PowerPoint",
+                         "id":  "PowerPoint.SavePowerPoint",
+                         "reason":  "No configuration dialog detected; potential direct-insert action",
+                         "sandbox_rows":  0,
+                         "assessment":  "No dialog detected in batch; sandbox remained empty; cause unconfirmed (UI timing, UI nonresponse, or action behavior)"
+                     },
+                     {
+                         "action":  "Pad text",
+                         "id":  "Text.Pad",
+                         "reason":  "No configuration dialog detected; potential direct-insert action",
+                         "sandbox_rows":  0,
+                         "assessment":  "No dialog detected in batch; sandbox remained empty; cause unconfirmed (UI timing, UI nonresponse, or action behavior)"
+                     }
+                 ],
+    "conclusion":  "8 remain blocked/unverified; 2 confirmed structural direct insertions; 6 no-dialog observations with empty sandbox and unconfirmed cause",
+    "action_execution":  "none"
+}

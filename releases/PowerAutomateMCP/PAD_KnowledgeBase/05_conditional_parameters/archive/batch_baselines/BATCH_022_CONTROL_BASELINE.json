@@ -1,0 +1,92 @@
+{
+  "phase": "05",
+  "batch": "022",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 3,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.a332e126aea6261657c6",
+      "pad_automation_id": "TerminalEmulation.FindTextFromTerminalSession",
+      "display_name": "Search for text on terminal session",
+      "category_name": "Terminal emulation",
+      "source_record": "04_actions/records/terminal_emulation/terminalemulation_findtextfromterminalsession.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Regular expression:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to search for a regular expression instead of plain text",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.fbe432250cd3109f91f0",
+      "pad_automation_id": "TerminalEmulation.WaitForTextOnTerminalSession",
+      "display_name": "Wait for text on terminal session",
+      "category_name": "Terminal emulation",
+      "source_record": "04_actions/records/terminal_emulation/terminalemulation_waitfortextonterminalsession.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Regular expression:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to wait for a regular expression instead of plain text",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.56c7951a9873cb99143d",
+      "pad_automation_id": "Text.FromNumber",
+      "display_name": "Convert number to text",
+      "category_name": "Text",
+      "source_record": "04_actions/records/text/text_fromnumber.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Use thousands separator:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether or not to use punctuation as a 1000 separator",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+﻿{
+    "properties":  {
+                       "schema_version":  {
+                                              "type":  "string"
+                                          },
+                       "display_name":  {
+                                            "minLength":  1,
+                                            "type":  "string"
+                                        },
+                       "verification":  {
+                                            "type":  "object",
+                                            "required":  [
+                                                             "status"
+                                                         ]
+                                        },
+                       "action_id":  {
+                                         "minLength":  1,
+                                         "type":  "string"
+                                     }
+                   },
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "type":  "object",
+    "required":  [
+                     "schema_version",
+                     "action_id",
+                     "display_name",
+                     "verification"
+                 ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "036",
+  "category": "Email",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.0e63ce8b4eb4ad4918e5",
+      "pad_automation_id": "Email.RetrieveEmails",
+      "name": "Retrieve email messages",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/email/email_retrieveemails.json",
+      "fields": 4,
+      "toggles": 2,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.c0971dfed90ca1faf9e5",
+      "pad_automation_id": "Email.ProcessEmails",
+      "name": "Process email messages",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/email/email_processemails.json",
+      "fields": 2,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.db46b4fa5cbb6fb1b4a9",
+      "pad_automation_id": "Email.SendEmail",
+      "name": "Send email",
+      "status": "blocked",
+      "json_path": "04_actions/records/email/email_sendemail.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 2,
+  "blocked": 1,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

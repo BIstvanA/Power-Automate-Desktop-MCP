@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "141",
+  "category": "Azure",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.96cfc66d6ac0e980cb18",
+      "pad_automation_id": "Azure.EndSession",
+      "name": "End session",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_endsession.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.a96358279a2ac79521a4",
+      "pad_automation_id": "Azure.GetSnapshots",
+      "name": "Get snapshots",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_getsnapshots.json",
+      "fields": 1,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.ac3b4dacdc0f4e61126c",
+      "pad_automation_id": "Azure.GetResourceGroups",
+      "name": "Get resource groups",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_getresourcegroups.json",
+      "fields": 2,
+      "toggles": 0,
+      "dialog_cancelled": true
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 3,
+  "blocked": 0,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

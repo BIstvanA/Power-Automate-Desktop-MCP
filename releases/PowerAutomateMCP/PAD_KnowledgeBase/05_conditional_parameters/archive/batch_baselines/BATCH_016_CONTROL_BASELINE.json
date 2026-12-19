@@ -1,0 +1,92 @@
+{
+  "phase": "05",
+  "batch": "016",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 3,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.0c2a22ba8ae3dc472701",
+      "pad_automation_id": "MouseAndKeyboard.MoveMouseToImage",
+      "display_name": "Move mouse to image",
+      "category_name": "Mouse and keyboard",
+      "source_record": "04_actions/records/mouse_and_keyboard/mouseandkeyboard_movemousetoimage.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Send a click after moving mouse:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to send a click after the mouse is positioned over the image",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.264e95b1fac2b43223c9",
+      "pad_automation_id": "MouseAndKeyboard.MoveMouseToTextOnScreenWithOCR",
+      "display_name": "Move mouse to text on screen (OCR)",
+      "category_name": "Mouse and keyboard",
+      "source_record": "04_actions/records/mouse_and_keyboard/mouseandkeyboard_movemousetotextonscreenwithocr.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Is regular expression:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to use a regular expression to look for the text on screen",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.f8e6375711ca9e4719ca",
+      "pad_automation_id": "MouseAndKeyboard.SendKeys",
+      "display_name": "Send keys",
+      "category_name": "Mouse and keyboard",
+      "source_record": "04_actions/records/mouse_and_keyboard/mouseandkeyboard_sendkeys.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Send Text as hardware keys:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Emulate the actual keystrokes on keyboard when sending whole Text",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}
