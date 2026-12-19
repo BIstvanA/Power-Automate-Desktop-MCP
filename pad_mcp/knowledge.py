@@ -15,7 +15,7 @@ ROUTES = {
 }
 MAX_QUERY = 256
 MAX_RESULTS = 20
-MAX_CACHE_ENTRIES = 5
+MAX_CACHE_ENTRIES = 6
 
 
 class KnowledgeBase:
@@ -38,11 +38,12 @@ class KnowledgeBase:
         else: self._cache.pop(kind, None)
 
     def _load(self, kind: str) -> dict[str, Any]:
-        if kind not in ROUTES: raise ValueError("Unsupported knowledge category")
-        path = self.root / ROUTES[kind]
+        route = "00_project/PROJECT_STATE.json" if kind == "project" else ROUTES.get(kind)
+        if not route: raise ValueError("Unsupported knowledge category")
+        path = self.root / route
         if not path.is_file():
             self.clear_cache(kind)
-            raise FileNotFoundError(f"Knowledge file unavailable: {ROUTES[kind]}")
+            raise FileNotFoundError(f"Knowledge file unavailable: {route}")
         stat = path.stat()
         fingerprint = (stat.st_mtime_ns, stat.st_size)
         cached = self._cache.get(kind)

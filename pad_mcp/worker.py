@@ -2,12 +2,18 @@
 import asyncio
 import concurrent.futures
 import sys
+import json
+from uuid import uuid4
+from datetime import datetime, timezone
+from collections import Counter
 from .models import PadError
 
 class Worker:
     def __init__(self, settings, log):
         self.settings, self.log = settings, log
         self.quarantined = False
+        self.session = uuid4().hex
+        self.outcomes = Counter()
         self.lock = asyncio.Lock()
         self.pool = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix="PAD-UIA", initializer=self._init)
 
@@ -39,25 +45,35 @@ class Worker:
                 win32event.ReleaseMutex(mutex)
             mutex.Close()
 
+    def event(self, operation, outcome, code=None):
+        self.outcomes[(operation, outcome, code)] += 1
+        event = dict(session=self.session, operation=operation, outcome=outcome,
+                     timestamp=datetime.now(timezone.utc).isoformat(), code=code)
+        emit = self.log.info if outcome == "returned" else self.log.warning
+        emit("%s", json.dumps(event))
+
     async def call(self, operation, fn, *args):
         async with self.lock:
             if self.quarantined:
                 return {"ok": False, "error": {"code": "QUARANTINED", "message": "Native operation timed out. Inspect PAD and restart this server; do not retry blindly."}}
             future = asyncio.get_running_loop().run_in_executor(self.pool, self._native, fn, args)
             try:
-                result = await asyncio.wait_for(asyncio.shield(future), self.settings.operation_timeout_seconds)
-                self.log.info("operation=%s outcome=returned", operation)
+                timeout = self.settings.operation_timeout_seconds
+                if operation in {"save_flow", "verify_saved_draft", "reopen_flow"}:
+                    timeout = max(timeout, self.settings.persistence_timeout_seconds)
+                result = await asyncio.wait_for(asyncio.shield(future), timeout)
+                self.event(operation, "returned")
                 return {"ok": True, "data": result}
             except (TimeoutError, asyncio.CancelledError) as exc:
                 self.quarantined = True
                 future.add_done_callback(lambda f: None if f.cancelled() else f.exception())
-                self.log.warning("operation=%s outcome=uncertain_quarantined", operation)
+                self.event(operation, "uncertain_quarantined", type(exc).__name__)
                 if isinstance(exc, asyncio.CancelledError):
                     raise
                 return {"ok": False, "error": {"code": "TIMEOUT", "message": "Native operation may still be running. Inspect PAD and restart the MCP process before any more work."}}
             except PadError as exc:
-                self.log.warning("operation=%s outcome=refused code=%s", operation, exc.code)
+                self.event(operation, "refused", exc.code)
                 return {"ok": False, "error": {"code": exc.code, "message": exc.message}}
             except Exception as exc:
-                self.log.warning("operation=%s outcome=failed class=%s", operation, type(exc).__name__)
+                self.event(operation, "failed", type(exc).__name__)
                 return {"ok": False, "error": {"code": "NATIVE_ERROR", "message": "Native call failed; UI state may have changed. Re-inspect before retrying."}}

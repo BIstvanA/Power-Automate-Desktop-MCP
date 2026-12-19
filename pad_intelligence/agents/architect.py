@@ -12,7 +12,7 @@ _FILE_PATTERNS = (
     ("delete_files", r"\b(?:delete|remove)\s+(?:(?:the|all|selected)\s+)?files?\b|\b(?:delete|remove)\s+(?:them|those|these)\b", "Delete files", "Delete file"),
     ("rename_files", r"\brename\s+(?:(?:the|all|selected)\s+)?files?\b|\brename\s+(?:them|those|these)\b", "Rename files", "Rename file"),
     ("read_files", r"\bread\s+(?:the\s+)?(?:contents?\s+of\s+)?files?\b", "Read files", "Read text from file"),
-    ("list_files", r"\b(?:list|get|find|retrieve)\s+(?:all\s+)?(?:the\s+)?(?:csv\s+|text\s+)?files?\b", "List files", "Get files in folder"),
+    ("list_files", r"\b(?:list|get|find|retrieve)\s+(?:all\s+)?(?:the\s+)?(?:(?:csv|text|excel|xlsx|pdf)\s+)?files?\b", "List files", "Get files in folder"),
 )
 
 

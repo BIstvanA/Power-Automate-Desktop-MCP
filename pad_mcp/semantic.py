@@ -27,7 +27,9 @@ def catalog(kb):
         result = {}
         for row in index:
             item = by_id.get(row["action_id"])
-            if item and item["display_name"] == row["name"] and item["pad_automation_id"] == row["automation_id"]:
+            if (item and item["display_name"] == row["name"]
+                    and item["pad_automation_id"] == row["automation_id"]
+                    and (row.get("category") or row.get("category_name")) == item.get("category_name")):
                 for key in {row["name"], row["action_id"], row["automation_id"]}:
                     if key:
                         result.setdefault(key.casefold(), []).append(item)

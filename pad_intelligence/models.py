@@ -76,6 +76,8 @@ class RequestedOperation(StrictModel):
 
 
 class FlowStep(StrictModel):
+    parent_id: str | None = Field(default=None, min_length=1, max_length=96)
+    expression: str | None = Field(default=None, min_length=1, max_length=4096)
     step_id: str = Field(min_length=1, max_length=96)
     purpose: str = Field(min_length=1, max_length=2048)
     action_id: str | None = Field(default=None, max_length=256)

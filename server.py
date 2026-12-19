@@ -17,6 +17,7 @@ from pad_mcp.knowledge import KnowledgeBase
 from pad_mcp.kb_guard import KBGuard
 from pad_intelligence.models import TaskRequest, RequestedOperation, FlowSpec as IntelligenceFlowSpec
 from pad_intelligence.orchestrator.agent import PADOrchestrator
+from pad_intelligence.planning.review import review
 
 pad_orchestrator = PADOrchestrator()
 
@@ -189,6 +190,8 @@ async def pad_get_capabilities() -> dict:
 async def pad_health_check() -> dict:
     """Read-only availability and worker state."""
     return {"ok": not worker.quarantined, "quarantined": worker.quarantined,
+            "operation_counts": [dict(operation=op, outcome=status, code=code, count=count)
+                                 for (op, status, code), count in worker.outcomes.items()],
             "windows": await worker.call("health", windows.list_windows)}
 
 
@@ -281,6 +284,12 @@ async def pad_validate_flow(hwnd: Handle) -> dict:
 async def pad_save_flow(hwnd: Handle, dry_run: bool = True, confirm: bool = False) -> dict:
     """Save verified semantic evidence or a matching same-session native draft; never publish or claim persistence."""
     return await worker.call("save_flow",author.save,hwnd,dry_run,confirm)
+
+@mcp.tool()
+async def pad_verify_saved_draft(hwnd: Handle, expected_name: Short, dry_run: bool = True,
+                                 confirm: bool = False) -> dict:
+    """Close and reopen an unchanged session-saved MCP_Test_ designer and compare visible rows."""
+    return await worker.call("verify_saved_draft", author.verify_reopen, hwnd, expected_name, dry_run, confirm)
 
 @mcp.tool()
 async def pad_restore_execution_eligibility(hwnd: Handle, dry_run: bool = True,
@@ -439,9 +448,21 @@ async def pad_search_native_actions(query: str = "", offset: int = 0, limit: int
     return await worker.call("search_native_library", native_library.search, query, offset, limit)
 
 @mcp.tool()
-async def pad_read_test_outputs(hwnd: Handle, confirm: bool = False) -> dict:
-    """Observe only the four known test variable previews in the native Variables pane."""
-    return await worker.call("read_test_outputs", author.read_test_outputs, hwnd, confirm)
+async def pad_read_test_outputs(hwnd: Handle, confirm: bool = False,
+                                expected: dict[Literal["TestValue", "CurrentDateTime", "RandomNumber",
+                                                       "ButtonPressed"], Short] | None = None) -> dict:
+    """Observe known test previews or compare expected strings without returning values."""
+    if expected == {}:
+        return {"ok": False, "error": {"code": "EMPTY_ASSERTIONS"}}
+    result = await worker.call("read_test_outputs", author.read_test_outputs, hwnd, confirm)
+    if expected is None or not result["ok"]:
+        return result
+    observed = result["data"]["outputs"]
+    checks = {name: ("missing" if name not in observed else
+                     "match" if observed[name] == value else "mismatch")
+              for name, value in expected.items()}
+    return {"ok": True, "data": {"checks": checks, "hwnd": hwnd,
+            "all_match": all(x == "match" for x in checks.values()), "run_identity_verified": False}}
 
 
 @mcp.tool()
@@ -464,9 +485,10 @@ async def pad_author_catalog_action(action_id: Short, parameters: dict[str, str]
 
 @mcp.tool()
 async def pad_begin_discovered_action(hwnd: Handle, category_id: Short, action_id: Short,
-                                      dry_run: bool = True, confirm: bool = False) -> dict:
+                                      dry_run: bool = True, confirm: bool = False,
+                                      before_end: Annotated[int, Field(ge=2)] | None = None) -> dict:
     """Resolve an exact KB action; report scan_required on dry-run cache misses, otherwise verify its native leaf before insertion."""
-    return await worker.call("begin_discovered",discovered.begin,hwnd,category_id,action_id,dry_run,confirm)
+    return await worker.call("begin_discovered",discovered.begin,hwnd,category_id,action_id,dry_run,confirm,before_end)
 
 @mcp.tool()
 async def pad_commit_discovered_action(hwnd: Handle,
@@ -505,9 +527,9 @@ async def pad_kb_search(query: str, kind: str = "actions", limit: int = 8) -> di
 
 
 @mcp.tool()
-async def pad_kb_get_action(action_id: str) -> dict:
+async def pad_kb_get_action(action_id: str, pad_version: Short | None = None) -> dict:
     """Retrieve an identity-checked PAD action knowledge record and its verification limitations."""
-    return pad_orchestrator.discovery.capabilities.inspect(action_id)
+    return pad_orchestrator.discovery.capabilities.inspect(action_id, pad_version=pad_version)
 
 
 
@@ -546,10 +568,12 @@ async def pad_intelligence_plan(
             "writes_performed": False, "execution_performed": False,
         }
     authoring = plan.authoring_report
+    engineering = await pad_review_plan(plan.flow)
     return {
         "ok": not plan.blockers,
         "readiness": plan.readiness,
         "validation_report": plan.validation_report,
+        "engineering_review": engineering,
         "skill_lifecycle": plan.skill_lifecycle,
         "mode": "read_only_progressive_intelligence_planning",
         "plan": plan.model_dump(mode="json"),
@@ -563,6 +587,50 @@ async def pad_intelligence_plan(
         "execution_authority": "none; existing PAD MCP safeguards remain authoritative",
     }
 
+
+
+_review_snapshots = {}
+
+
+@mcp.tool()
+async def pad_review_plan(flow: IntelligenceFlowSpec, hwnd: Handle | None = None,
+                          compare_to: Short | None = None) -> dict:
+    """Review eight separate gates. Optionally compare an exact named open designer read-only."""
+    from pad_mcp.models import PadError
+    from pad_mcp.authoring import TITLE
+    from pad_mcp.checkpoints import snapshot_digest
+    from uuid import uuid4
+    snapshot = None
+    if compare_to and (hwnd is None or compare_to not in _review_snapshots):
+        return {"error": {"code": "UNKNOWN_REVIEW_SNAPSHOT"}}
+    if hwnd is not None:
+        result = await worker.call("review_inventory", author.inventory, hwnd)
+        if not result["ok"]:
+            return result
+        snapshot = result["data"]
+        if snapshot["title"] != TITLE + flow.name:
+            return {"error": {"code": "DESIGNER_MISMATCH"}}
+    try:
+        report = review(flow, knowledge, snapshot)
+        if snapshot is not None:
+            if not snapshot["complete_single_subflow"]:
+                return {**report, "snapshot_unavailable": "incomplete_inventory"}
+            current = (snapshot_digest(snapshot["title"]), snapshot_digest(snapshot["actions"]),
+                       snapshot["error_count"])
+            if compare_to:
+                previous = _review_snapshots.get(compare_to)
+                if not previous or previous[0] != current[0]:
+                    return {"error": {"code": "SNAPSHOT_TARGET_MISMATCH"}}
+                report["comparison"] = dict(visible_actions_match=previous[1] == current[1],
+                                            error_count_matches=previous[2] == current[2])
+            token = uuid4().hex
+            if len(_review_snapshots) >= 32:
+                _review_snapshots.pop(next(iter(_review_snapshots)))
+            _review_snapshots[token] = current
+            report["snapshot"] = dict(token=token, restorable=False, session_only=True)
+        return report
+    except PadError as exc:
+        return {"error": {"code": exc.code}}
 
 
 @mcp.tool()

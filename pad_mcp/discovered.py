@@ -29,6 +29,21 @@ class FieldBinding(StrictModel):
             raise ValueError("Credential and secret fields are not supported.")
         return self
 
+PAIRED = {"LanguageConstructs.Loop": "Loop", "LanguageConstructs.If": "If"}
+
+
+def inserted_rows(entry, prior, rows):
+    """Compare both sides of an insertion, allowing only suffix renumbering."""
+    at = entry.get("before_end", len(prior)+1) - 1
+    delta = len(rows) - len(prior)
+    if delta < 1 or not 0 <= at <= len(prior) or rows[:at] != prior[:at]:
+        return []
+    for old, new in zip(prior[at:], rows[at+delta:]):
+        if {**old, "index": old["index"] + delta} != new:
+            return []
+    return rows[at:at+delta]
+
+
 class DiscoveredAuthoring:
     def __init__(self,author,library):
         self.author=author
@@ -178,11 +193,15 @@ class DiscoveredAuthoring:
                 "before_count":before["action_count"],
                 "note":"Can commit/cancel observed controls, but cannot infer full action semantics or restore execution eligibility."}
 
-    def begin(self,hwnd,category_id,action_id,dry_run,confirm):
+    def begin(self,hwnd,category_id,action_id,dry_run,confirm,before_end=None):
         expected = self._resolve_kb_entry(action_id)
         action_id = expected["action_id"]
         if expected["category_id"] != category_id:
-            if dry_run or not confirm:
+            if dry_run:
+                return {"dry_run": True, "scan_required": True, "category_verified": False,
+                        "expected_category_label": expected["category_id"],
+                        "requested_category_id": category_id, "resolved_action_id": action_id}
+            if not confirm:
                 fail("ACTION_CATEGORY_MISMATCH", "Require a confirmed live category match.")
             self.author._designer(hwnd, True, confirm)
             categories = self.library.list_categories(hwnd, True)
@@ -227,6 +246,13 @@ class DiscoveredAuthoring:
         if entry["name"]!=expected["name"]:
             fail("ACTION_IDENTITY_MISMATCH","Observed native leaf name does not match its Knowledge Base record.")
         state=self.author._snapshot(root,meta)
+        if before_end is not None:
+            from .inspection import outline
+            if (not 2 <= before_end <= len(state["actions"])
+                    or state["actions"][before_end-1]["action"] != "End"
+                    or outline(state)["incomplete"]):
+                fail("INVALID_BOUNDARY", "Require a balanced visible block and exact End row.")
+            entry["before_end"] = before_end
         if not state["complete_single_subflow"] or state["error_count"]!=0:
             fail("FLOW_STATE_UNVERIFIED","Require a completely observed Main subflow with no visible errors.")
         if dry_run:
@@ -238,7 +264,8 @@ class DiscoveredAuthoring:
         self.author._focus(root)
         if state["action_count"]:
             canvas=one(root,"List","ProgramItemsListBoxActions")
-            last=[x for x in canvas.children() if x.element_info.control_type=="ListItem"][-1]
+            last=[x for x in canvas.children() if x.element_info.control_type=="ListItem"][
+                before_end-2 if before_end is not None else -1]
             last.select()
             if not last.is_selected():
                 fail("SELECTION_UNVERIFIED","Could not select the final flow action.")
@@ -289,9 +316,11 @@ class DiscoveredAuthoring:
     def _result(self,entry,before,after,meta=None):
         old=before["actions"]
         new=after["actions"]
-        appended=new[len(old):] if new[:len(old)]==old else []
-        verified=(len(appended)==1 and len(new)==len(old)+1
-                  and appended[0]["action"]==entry["name"]
+        appended=inserted_rows(entry,old,new)
+        expected=[entry["name"]]
+        if PAIRED.get(entry.get("action_id")) == entry["name"]:
+            expected.append("End")
+        verified=([row["action"] for row in appended] == expected
                   and after["complete_single_subflow"] and after["error_count"]==0)
         if verified and meta is not None:
             live_root,live_meta,_=self.author._designer(meta["hwnd"])
@@ -326,13 +355,27 @@ class DiscoveredAuthoring:
         rows = state["actions"]
         # PAD can render the pending new row before its dialog is saved.
         provisional = (not record["entry"].get("recovered_from_ui")
-                       and len(rows) == len(prior) + 1 and rows[:-1] == prior
-                       and rows[-1]["action"] == record["entry"]["name"])
+                       and [r["action"] for r in inserted_rows(record["entry"],prior,rows)]
+                       == [record["entry"]["name"]])
         if ((rows != prior and not provisional) or
                 not state["complete_single_subflow"] or state["error_count"]!=0):
             fail("FLOW_CHANGED","Flow inventory changed while the native action dialog was open.")
         self.author._foreground(dialog)
         return root,meta,dialog,record
+
+    def _preflight(self, dialog, bindings):
+        """Check all currently addressable fields before the first assignment."""
+        visible = self._fields(dialog)
+        kinds = {"text": {"Edit"}, "choice": {"ComboBox"}, "toggle": {"Button", "CheckBox"}}
+        for binding in bindings:
+            matches = [f for f in visible if (f["automation_id"], f["name"]) ==
+                       (binding.automation_id, binding.name)]
+            # The documented message timeout appears after its enable toggle.
+            if not matches and (binding.automation_id, binding.name) == ("EditableTextBox", "Timeout"):
+                if dialog.element_info.name == "Display message":
+                    continue
+            if len(matches) != 1 or matches[0]["control_type"] not in kinds[binding.operation]:
+                fail("FIELD_AMBIGUOUS", "Expected one visible, enabled, compatible unprotected field.")
 
     def commit(self,hwnd,bindings,dry_run,confirm):
         if hwnd not in self.pending:
@@ -341,6 +384,7 @@ class DiscoveredAuthoring:
         if dry_run:
             return {"kb_evidence":evidence,"dry_run":True,"binding_count":len(bindings),"entry":self.pending[hwnd]["entry"]}
         root,meta,dialog,record=self._pending(hwnd,confirm)
+        self._preflight(dialog, bindings)
         if len({(x.automation_id,x.name) for x in bindings})!=len(bindings):
             fail("DUPLICATE_FIELD","Bind each exact field once.")
         for b in bindings:

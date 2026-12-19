@@ -1,5 +1,15 @@
 # Continuation
 
+The source has static scoped planning, read-only gate reviews, advisory repair,
+session drift checks and output assertions. Next verify native block controls,
+design a supported restorable backup, and bind client approvals and output
+evidence to exact operations before enabling consequential automation.
+
+Start with the [engineering baseline](architecture/ENGINEERING_BASELINE.md).
+The shared read-only schema projection is implemented. Next, record independently
+verified per-version parameter constraints and compare them against live controls
+in approved disposable flows. Keep unsupported schema versions fail-closed.
+
 1. Preserve the verified five-step flow and repeat the opt-in live test on each supported PAD version.
 2. Test the Stop adapter and execution-state transitions; distinguish designer status from durable run identity.
 3. Live-test DPAPI checkpoint creation and explicit restored execution reauthorization on an approved flow, the exact console row reopen and modal action-dialog recovery on an explicitly approved disposable flow. Verify draft persistence by closing/reopening a disposable flow. Implement supported export/backup with restore validation before editing existing production flows.

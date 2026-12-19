@@ -96,6 +96,8 @@ class Authoring:
         self.created = {}  # process lifetime only; no guessed native flow IDs
         self.restored = {}  # explicitly reauthorized after restart; still exact-window scoped
         self.native_drafts = {}
+        self.saved_reviews = {}
+        self.pending_reopens = {}
         self.checkpoints = Checkpoints()
 
     def compatibility(self, hwnd):
@@ -137,6 +139,9 @@ class Authoring:
     def _focus(self, root):
         import win32gui
         root.set_focus()
+        deadline = time.monotonic() + 1
+        while win32gui.GetForegroundWindow() != root.handle and time.monotonic() < deadline:
+            time.sleep(.05)
         if win32gui.GetForegroundWindow()!=root.handle:
             fail("NOT_FOREGROUND","Could not bring the exact PAD window to the foreground.")
 
@@ -645,9 +650,12 @@ class Authoring:
             if (current_meta["hwnd"],current_meta["pid"],current_meta["process_created"],current_meta["title"]) != (
                     meta["hwnd"],meta["pid"],meta["process_created"],meta["title"]):
                 fail("DESIGNER_CHANGED","Designer identity changed while verifying Save draft.")
+            if candidates(current_root,"Text","Flow_status_saving_process"):
+                return None
             current=self._snapshot(current_root,current_meta)
             return (current_meta,current) if current["designer_status"]=="Status: Saved draft" else None
-        _,after=wait_for(saved,15)
+        _,after=wait_for(saved,max(self.settings.persistence_timeout_seconds,
+                                   self.settings.operation_timeout_seconds) - 5)
         if (after["actions"]!=state["actions"] or after["error_count"]!=0
                 or not after["complete_single_subflow"]):
             fail("SAVE_STATE_CHANGED","Draft saved but the visible sequence changed.")
@@ -660,11 +668,76 @@ class Authoring:
                 checkpoint=self.checkpoints.record(name,meta["pad_version"],after["actions"],provenance[2],semantic)
             except Exception:
                 checkpoint={"stored":False,"reason":"Local protected checkpoint unavailable; save draft still verified."}
+        self.saved_reviews[hwnd] = (meta["pid"], meta["process_created"], meta["title"],
+                                     meta["pad_version"], snapshot_digest(after["actions"]))
         return {"semantic":state["semantic"],"draft_only":native_draft,
                 "execution_eligible":bool(semantic and not native_draft),
                 "save_requested":True,"draft_status_verified":True,"persistence_verified":False,
                 "execution_checkpoint":checkpoint,
                 "note":"PAD reported Saved draft; a local protected semantic checkpoint is not proof of durable PAD persistence or authorization to execute. Never publishes.",**after}
+
+    def verify_reopen(self, hwnd, expected_name, dry_run, confirm):
+        if (hwnd, expected_name) in self.pending_reopens:
+            self._policy(expected_name)
+            if dry_run:
+                return {"dry_run": True, "resume_reopen": True}
+            if not confirm:
+                fail("CONFIRM_REQUIRED", "Confirm resuming the saved draft comparison.")
+            return self._finish_reopen(hwnd, expected_name)
+        root, meta, name = self._designer(hwnd)
+        self._policy(name)
+        if name != expected_name or not name.startswith("MCP_Test_"):
+            fail("TARGET_MISMATCH", "Require the exact disposable MCP_Test_ name.")
+        state = self._snapshot(root, meta)
+        proof = (meta["pid"], meta["process_created"], meta["title"],
+                 meta["pad_version"], snapshot_digest(state["actions"]))
+        if (self.saved_reviews.get(hwnd) != proof or self._dialog(root)
+                or not state["complete_single_subflow"] or state["error_count"] != 0
+                or state["designer_status"] not in {"Status: Saved draft", "Status: Ready"}):
+            fail("SAVE_UNVERIFIED", "Require an unchanged, verified saved draft in this session.")
+        console, _ = self._console()
+        if sum(label == name for label, _, _ in self._console_rows(console)) != 1:
+            fail("FLOW_NOT_UNIQUELY_VISIBLE", "Show the exact saved row before closing.")
+        if dry_run:
+            return {"dry_run": True, "action_count": state["action_count"]}
+        if not confirm:
+            fail("CONFIRM_REQUIRED", "Confirm closing and reopening this saved disposable designer.")
+        self._focus(root)
+        latest = self._snapshot(root, meta)
+        if (latest["actions"] != state["actions"] or latest["error_count"] != 0
+                or not latest["complete_single_subflow"] or self._dialog(root)
+                or latest["designer_status"] not in {"Status: Saved draft", "Status: Ready"}):
+            fail("FLOW_CHANGED", "Designer state changed before close.")
+        self._foreground(root)
+        root.close()
+        wait_for(lambda: not any(x["hwnd"] == hwnd for x in self.windows.list_windows()), 8)
+        self.saved_reviews.pop(hwnd, None)
+        for records in (self.created, self.restored, self.drafts, self.native_drafts):
+            records.pop(hwnd, None)
+        self.windows.disconnect()
+        self.pending_reopens[hwnd, name] = proof
+        return self._finish_reopen(hwnd, name)
+
+    def _finish_reopen(self, hwnd, name):
+        proof = self.pending_reopens[hwnd, name]
+        # The console refreshes its virtualized grid after a designer closes.
+        def visible():
+            if any(w["title"] == TITLE+name for w in self.windows.list_windows()):
+                return True
+            console, _ = self._console()
+            return sum(label == name for label, _, _ in self._console_rows(console)) == 1
+        wait_for(visible, 8)
+        result = self.reopen(name, False, True)
+        _, meta, actual = self._designer(result["hwnd"])
+        if (actual != name or meta["pad_version"] != proof[3]
+                or (result["hwnd"], meta["pid"], meta["process_created"]) == (hwnd, *proof[:2])
+                or not result["complete_single_subflow"]
+                or result["error_count"] != 0 or snapshot_digest(result["actions"]) != proof[-1]):
+            fail("PERSISTENCE_MISMATCH", "Reopened inventory differs from the saved draft.")
+        del self.pending_reopens[hwnd, name]
+        return {"reopened": True, "visible_persistence_verified": True,
+                "hwnd": result["hwnd"], "action_count": result["action_count"],
+                "execution_provenance_restored": False}
 
     def revoke_for_window(self,hwnd):
         root,meta,name=self._designer(hwnd)

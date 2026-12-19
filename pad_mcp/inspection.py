@@ -2,7 +2,7 @@
 
 GROUPS = {
     "execution": "run_flow stop_flow restore_execution_eligibility",
-    "designer_change": ("apply_ui_change reopen_flow create_flow add_action save_flow "
+    "designer_change": ("apply_ui_change reopen_flow create_flow add_action save_flow verify_saved_draft "
                         "create_flow_from_spec intelligence_author_flow author_catalog_action begin_discovered_action commit_discovered_action "
                         "cancel_discovered_action"),
     "ui_navigation": "list_native_categories scan_action_library scan_native_action_batch show_my_flows",
@@ -14,7 +14,7 @@ GROUPS = {
                    "check_compatibility get_capabilities health_check list_authoring_actions "
                    "get_recovery_state list_console_flows inspect_action_dialog get_flow_actions "
                    "validate_flow get_execution_status search_native_actions read_test_outputs "
-                   "inspect_flow tool_inventory kb_search kb_get_action resolve_actions intelligence_plan intelligence_skills"),
+                   "inspect_flow review_plan tool_inventory kb_search kb_get_action resolve_actions intelligence_plan intelligence_skills"),
 }
 
 
@@ -36,7 +36,7 @@ def inventory(tools, settings, schemas=False):
 
 
 def outline(snapshot):
-    """Report tentative English If blocks without exposing row details."""
+    """Report tentative English If and Loop blocks without exposing row details."""
     issues, rows, stack = [], [], []
     if not snapshot["complete_single_subflow"]:
         issues.append("incomplete_or_multiple_subflows")
@@ -51,6 +51,8 @@ def outline(snapshot):
                 issues.append(f"unmatched_boundary:{index}")
             elif label == "end":
                 stack.pop()
+            elif stack[-1][2] != "if":
+                issues.append(f"invalid_branch:{index}")
             elif stack[-1][1]:
                 issues.append(f"branch_after_else:{index}")
             else:
@@ -60,12 +62,12 @@ def outline(snapshot):
             depth -= 1
         rows.append({"index": index, "action": title, "depth": depth,
                      "parent_index": stack[depth-1][0] if depth else None})
-        if label == "if":
-            stack.append([index, False])
-    issues.extend(f"unclosed_if:{i}" for i, _ in stack)
+        if label in {"if", "loop"}:
+            stack.append([index, False, label])
+    issues.extend(f"unclosed_{kind}:{i}" for i, _, kind in stack)
     return {"actions": rows, "visible_count": len(rows),
             "reported_count": snapshot["action_count"], "subflows": snapshot["subflow_count"],
             "error_count": snapshot["error_count"], "warnings": issues,
             "incomplete": bool(issues),
-            "note": "Heuristic English If/Else if/Else/End only. Other blocks and localized "
+            "note": "Heuristic English Loop/If/Else if/Else/End only. Other blocks and localized "
                     "labels can invalidate nesting. Never use as authorization or validation."}

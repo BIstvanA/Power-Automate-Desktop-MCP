@@ -30,11 +30,11 @@ class BuilderAgent:
                    "evidence_ref": getattr(parameter, "evidence_ref", None)}
             for name, parameter in step.parameters.items()
         }
-        if step.structural_kind:
+        if step.structural_kind or step.parent_id or step.expression:
             return {"step_id": step.step_id, "strategy": "unsupported",
                     "authorable_as_draft": False,
                     "warnings": ["Structural PAD block authoring is not supported by the current flat-action bridge."],
-                    "missing_information": [step.structural_kind + " block authoring"],
+                    "missing_information": [(step.structural_kind or "scoped") + " block authoring"],
                     "next_action": "manual_structural_authoring", "parameters": values, "parameter_provenance": provenance}
         adapter = ADAPTERS.get(step.display_name) if step.display_name else None
         identity_matches = bool(adapter and adapter[1] == step.automation_id)

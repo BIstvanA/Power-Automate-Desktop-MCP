@@ -13,6 +13,7 @@ class Settings(StrictModel):
     screenshots_enabled: bool = False
     catalog_persistence_enabled: bool = False
     operation_timeout_seconds: int = Field(default=25, ge=3, le=120)
+    persistence_timeout_seconds: int = Field(default=75, ge=25, le=120)
     max_tree_nodes: int = Field(default=500, ge=20, le=3000)
     max_tree_depth: int = Field(default=12, ge=1, le=30)
 

@@ -1,6 +1,38 @@
 # Capability matrix
 
+## Engineering review
+
+The source server exposes 58 tools. Restart the source server to load changes.
+Use `pad_intelligence_plan` and inspect `engineering_review` independently of
+the planner's success flag. Pass `plan.flow` to `pad_review_plan(flow, hwnd)`
+for a read-only comparison with an exact title and flat visible action order.
+Pass the returned snapshot token as `compare_to` on a later review. The last
+32 digests are held in memory. Matching titles and visible actions cannot
+prove identity across reopen, hidden parameter equality or durable persistence.
+These snapshots cannot restore content.
+
+| Phase | Source implementation | Evidence boundary |
+|---|---|---|
+| 3 | Preflight visible field uniqueness and compatible control kinds before assignment, then recheck each binding | Synthetic controls. Conditional message timeout checked after enabling. |
+| 4–5 | Ordered FlowStep nodes use parent_id, structural_kind and expression. Use if/else, switch/case, loop/for_each/while, break/continue, try/catch and subflow. Put alternate branches inside their owner after the primary body. | Static scopes and simple %Name% references. [Nested Loop and If draft evidence](LIVE_NESTED_DRAFT.md). Other blocks remain manual. |
+| 6 | Intelligence reports per-step routes, registry conflicts and missing evidence. Excel file listing retained. | Candidate plans require review. File filters and complete intent are not inferred. |
+| 7 | Separate planning, schema, dataflow, structure, designer, persistence, runtime and acceptance gates. Optional expected map in pad_read_test_outputs compares known preview strings and suppresses raw results. | Preview comparisons are mocked. No binding to a run ID. Last three gates remain unobserved by plan review. |
+| 8 | Repair preview maps failed or incomplete gates to suggested checks. | Advisory only. No inferred root cause or automatic changes. |
+| 9 | Session comparison and JSON worker events with timestamp, session, operation, outcome and code. pad_health_check reports counts. | Returned calls do not prove successful authoring. No native backup or rollback. |
+
+Run `python -m pytest -q`. Test with a disposable flow before relying on live
+binding or output checks. Compare the inventory before and after each edit,
+then verify saving, reopening, execution and acceptance separately.
+
 ## Source catalog authoring
+
+Registry v1 projects action record format 1.0. The source inventory reports
+406 partially documented, 190 uninspected and 23 blocked records. The registry
+keeps unknown type, requiredness, defaults and verification results null.
+The 93 conditional records document candidates only. A matching historical
+version is not compatibility evidence. The five-action historical run is
+documented separately in LIVE_TEST_20261215.md. No live evidence is inferred
+from the inventory. See [architecture and test priorities](architecture/ENGINEERING_BASELINE.md).
 
 Call `pad_list_authoring_actions(include_catalog=true, offset=0, limit=20)` and
 advance offset by the page size. All 619 records have routes. Five use
@@ -24,16 +56,16 @@ Offline coverage and mocked dispatch do not establish live behavior or execution
 | Scoped UI changes and screenshots | Experimental, opt-in |
 | Flow creation and structured five-step authoring | Live-tested on PAD 2.75.152.26342 |
 | Single-subflow action inventory and visible error validation | Live-tested |
-| Console-visible flow reopening | Implemented; live read-only row discovery and dry run verified; actual reopen not yet live-tested |
+| Console-visible flow reopening | Live verified on an exact disposable console row |
 | Native console My flows navigation | Implemented; select the verified PAD console Flows tab and verify MyFlowsListGrid; unit-tested; live Windows verification not yet claimed |
 | Native action dialog inspection/recovery | Read-only inspection does not require write authorization; output edit support uses documented live controls; mocked only, live output assignment and modal recovery not verified |
 | Native draft authoring and Save draft | Same-session identity and action fingerprint required; zero-error inventory, no open dialog, enabled Save draft, observed Saved draft status and unchanged sequence required; draft-only and no execution authority |
-| Native Save draft persistence | PAD Saved draft status can be observed; durable persistence must be checked by reopening; new paths remain live-Windows-unverified |
+| Native Save draft persistence | 12-row visible fingerprint matched after close/reopen on PAD 2.75.152.26342 |
 | Protected semantic execution checkpoint + explicitly confirmed session restoration | Implemented and unit-tested with Windows DPAPI; end-to-end close/reopen/run not yet live verified. Defaults remain disabled. |
 | Native execution | Run invoked and actual output values verified on a five-step flow; opt-in and same-session provenance required |
 | Stop | Integrated; not live-tested |
 | Native action discovery | 46 observed native categories, 448 action leaves across live batches; hidden/virtualized items and cloud connectors not certified |
-| Generic native dialog insertion | On-demand KB-resolved leaf discovery; documented text/combo/toggle/output bindings and 16,384-character Unicode ValuePattern input; mocks only for new paths, PAD decides accepted field values |
+| Generic native dialog insertion | Live-tested text inputs and selected nested actions. Combo/toggle/output and maximum-length coverage remain incomplete. |
 | Native library navigation | Passive listing does not focus or alter controls; confirmed category scanning is separate from flow writes and never inserts actions |
 | Resumable structured plans | Same-session exact parameter prefix only; current process and complete visible inventory required; appends only remaining steps and never runs |
 | Full-catalog action intent resolution | Implemented for the bundled 619 indexed action records via `pad_resolve_actions`; ranked lexical discovery only, not execution authority |

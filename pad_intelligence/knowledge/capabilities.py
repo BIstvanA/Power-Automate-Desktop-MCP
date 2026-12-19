@@ -28,7 +28,7 @@ class CapabilityRegistry:
                 "candidate_count": len(candidates),
                 "discovery_scope": "all indexed catalogue actions; lexical ranking is not semantic confidence"}
 
-    def inspect(self, action_id: str) -> dict[str, Any]:
+    def inspect(self, action_id: str, *, pad_version: str | None = None) -> dict[str, Any]:
         result = self.knowledge_base.action(action_id)
         if not result.get("ok"): return result
         action = result["action"]
@@ -47,7 +47,14 @@ class CapabilityRegistry:
                         "message": "Index and detail action identities disagree."}}
         except (OSError, ValueError, TypeError, KeyError) as exc:
             return {"ok": False, "error": {"code": "KNOWLEDGE_BASE_INVALID", "message": str(exc)}}
+        from pad_mcp.schema_registry import inspect_schema
+        from pad_mcp.models import PadError
+        try:
+            registry = inspect_schema(self.knowledge_base, action_id, pad_version)
+        except PadError as exc:
+            return {"ok": False, "error": {"code": exc.code, "message": exc.message}}
         return {"ok": True, "action": action, "source": result.get("source"),
+                "registry": registry,
                 "schema_status": classify_schema_status(action),
                 "catalog_presence": "verified_in_index_and_detail",
                 "adapter_status": "not_authorized_by_catalogue",
