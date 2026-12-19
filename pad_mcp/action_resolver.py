@@ -52,6 +52,8 @@ def _schema_status(action: Mapping[str, Any]) -> str:
     options = action.get("initially_visible_boolean_options") or []
     if status in {"blocked", "catalog_documented_configuration_uninspected"}:
         return "unverified"
+    if status == "partially_documented":
+        return "partial"
     if not fields and not options and status != "verified":
         return "unverified"
     if status == "verified" and all(
@@ -63,7 +65,7 @@ def _schema_status(action: Mapping[str, Any]) -> str:
 
 
 def _execution_status(action: Mapping[str, Any]) -> str:
-    if action.get("display_name") in _ADAPTERS:
+    if action.get("display_name") in _ADAPTERS and action.get("verification_status") == "verified":
         return "verified_semantic_adapter"
     return "not_verified_for_execution"
 
