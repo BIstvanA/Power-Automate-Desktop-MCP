@@ -9,7 +9,7 @@ from .models import PadError
 OUTPUTS = {"Get current date and time": "CurrentDateTime",
            "Generate random number": "RandomNumber", "Display message": "ButtonPressed"}
 AUTO = ("BooleanArgumentTemplateToggleButton", "Close message box automatically:")
-REFERENCE = re.compile(r"%%|%([A-Za-z][A-Za-z0-9_]*)%")
+REFERENCE = re.compile(r"%[^%\r\n]+%")
 POLICY = "semantic-" + __version__
 
 
@@ -66,7 +66,10 @@ def validate(kb, specs, rows=None):
         if item["display_name"] != name or (rows is not None and rows[i-1]["action"] != name):
             reject(f"Step {i}: action identity changed.")
         known = fields(item)
+        existing_five = set({"Set variable","Wait","Get current date and time","Generate random number","Display message"})
         for key, selector in ADAPTERS[name][2].items():
+            if name not in existing_five:
+                continue
             if key == "variable":  # PAD destination is an inline editor, absent from KB inputs.
                 continue
             field = known.get(selector)
@@ -89,13 +92,23 @@ def validate(kb, specs, rows=None):
             reject(f"Step {i}: auto-close toggle is undocumented.")
         refs = set()
         for value in params.values():
-            if "%" in REFERENCE.sub("", value):
+            parts = re.findall(r"%([^%\r\n]+)%", value)
+            for expression in parts:
+                if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]*(?:\[[^\]]+\])*", expression):
+                    reject(f"Step {i}: unsupported or incomplete PAD expression.")
+            remainder = REFERENCE.sub("", value)
+            if "%" in remainder:
                 reject(f"Step {i}: unsupported or incomplete PAD expression.")
-            refs.update(m[1].casefold() for m in REFERENCE.finditer(value) if m[1])
+            refs.update(re.findall(r"%([A-Za-z][A-Za-z0-9_.]*(?:\[[^\]]+\])*)%", value))
         if refs - defined:
             reject(f"Step {i}: variable referenced before assignment.")
         if name == "Set variable":
             defined.add(params["variable"].casefold())
+        elif "output_variable" in params:
+            output_name=params["output_variable"].strip()
+            if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", output_name):
+                reject(f"Step {i}: invalid explicit output variable name.")
+            defined.add(output_name.casefold())
         elif name in OUTPUTS:
             if not item.get("output_variables"):
                 reject(f"Step {i}: output undocumented.")

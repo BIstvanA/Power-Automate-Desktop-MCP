@@ -25,7 +25,10 @@ def author_action(editor, action_id, parameters, phase, hwnd, category_id, confi
     if not hwnd or not confirm:
         fail("CONFIRM_REQUIRED", "Supply the designer handle and confirm the draft operation.")
     if info["route"] != "native_draft":
-        fail("ROUTE_REQUIRED", "Use pad_add_action for semantic actions or inspect manually.")
+        from .authoring import ADAPTERS
+        existing={"Set variable","Wait","Get current date and time","Generate random number","Display message"}
+        if info["name"] not in ADAPTERS or info["name"] in existing:
+            fail("ROUTE_REQUIRED", "Use pad_add_action for semantic actions or inspect manually.")
     if phase == "begin":
         if parameters:
             fail("BIND_AFTER_INSPECTION", "Supply parameters at commit after dialog inspection.")

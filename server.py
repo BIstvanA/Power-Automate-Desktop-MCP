@@ -10,7 +10,7 @@ from pad_mcp.worker import Worker
 from pad_mcp.windows import Windows
 from pad_mcp.catalog import Catalog
 from pad_mcp.detection import installed
-from pad_mcp.authoring import Authoring, ActionSpec, FlowSpec, ADAPTERS, TESTED_VERSION
+from pad_mcp.authoring import Authoring, ActionSpec, BatchActionSpec, FlowSpec, ADAPTERS, ACTION_IDS, TESTED_VERSION
 from pad_mcp.library import NativeLibrary
 from pad_mcp.discovered import DiscoveredAuthoring, FieldBinding
 from pad_mcp.knowledge import KnowledgeBase
@@ -205,9 +205,22 @@ async def pad_list_authoring_actions(include_catalog: bool = False,
     info = await worker.call("installed", installed)
     versions = sorted({p["file_version"] for p in info.get("data", {}).get("process_candidates", [])
                        if p.get("file_version") and p["process_name"].casefold()=="pad.designer.exe"})
+    from pad_mcp.authoring import ACTION_SCHEMAS
+    existing = {"Set variable","Wait","Get current date and time","Generate random number","Display message"}
+    actions=[]
+    for name,data in ADAPTERS.items():
+        required, optional = ACTION_SCHEMAS[name]
+        native_status = "offline_schema_and_dispatch" if name in existing else "native_windows_pending"
+        actions.append({"name": name, "action_id": ACTION_IDS[name],
+                        "parameters": sorted(required), "optional_parameters": sorted(optional),
+                        "compatibility": "tested_schema" if name in existing else "catalog_resolved_native_mapping_pending",
+                        "native_verification_status": "native_windows_verified" if name in existing and versions == [TESTED_VERSION] else native_status,
+                        "offline_tests": "passed" if name in existing else "coverage_required",
+                        })
     return {"ok": True, "pad_version": versions[0] if len(versions)==1 else None,
             "designer_versions": versions, "tested_pad_version": TESTED_VERSION,
-            "actions": [{"name": name, "parameters": list(data[2]), "optional_parameters": ["auto_close_seconds"] if name=="Display message" else []} for name,data in ADAPTERS.items()]}
+            "structured_adapter_count": len(ADAPTERS),
+            "actions": actions}
 
 @mcp.tool()
 async def pad_get_recovery_state() -> dict:
@@ -269,11 +282,29 @@ async def pad_get_flow_actions(hwnd: Handle) -> dict:
 
 @mcp.tool()
 async def pad_add_action(hwnd: Handle, action: ActionSpec, dry_run: bool = True, confirm: bool = False,
-                         expected_count: int | None = None) -> dict:
-    """Append one adaptive native action; verify the sequence after saving its dialog."""
+                         expected_count: int | None = None,
+                         before_index: Annotated[int, Field(ge=1)] | None = None,
+                         parent_id: Short | None = None,
+                         branch: Literal["main","if","else","loop","error"] | None = None) -> dict:
+    """Insert one adaptive native action at a verified global row, then configure and verify it."""
     guard = kb_guard.check("pad_add_action", actions=[action.action])
     if not guard["ok"]: return guard
-    return await guarded_call(guard, "add_action", author.add, hwnd, action, dry_run, confirm, expected_count)
+    return await guarded_call(guard, "add_action", author.add, hwnd, action, dry_run, confirm,
+                              expected_count, before_index, parent_id, branch)
+
+@mcp.tool()
+async def pad_batch_add_actions(hwnd: Handle,
+                                steps: Annotated[list[BatchActionSpec], Field(min_length=1, max_length=200)],
+                                dry_run: bool = True, confirm: bool = False,
+                                save_checkpoints: bool = False,
+                                expected_count: int | None = None) -> dict:
+    """Validate and author an ordered batch serially through the existing structured adapter."""
+    guard = kb_guard.check("pad_batch_add_actions",
+                           actions=[step.action.action for step in steps])
+    if not guard["ok"]:
+        return guard
+    return await guarded_call(guard, "batch_add_actions", author.batch_add,
+                              hwnd, steps, dry_run, confirm, save_checkpoints, expected_count)
 
 @mcp.tool()
 async def pad_validate_flow(hwnd: Handle) -> dict:

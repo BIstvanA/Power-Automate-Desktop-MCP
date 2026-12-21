@@ -20,7 +20,7 @@ def draft_sequence(flow, records, analysis):
                     step.action_id, step.automation_id, step.category, step.display_name):
                 raise ValueError
             block = PAIRED.get(step.automation_id)
-            if (info["route"] != "native_draft" or step.expression or
+            if (info["route"] not in {"native_draft", "semantic"} or step.expression or
                     (block and step.structural_kind != block.casefold()) or
                     (not block and step.structural_kind)):
                 raise ValueError
@@ -65,9 +65,19 @@ def review(flow, kb, snapshot=None):
                     route = info["route"]
                     if route == "native_draft":
                         compile_inputs(info, params)
-            except (PadError, ValueError, TypeError) as exc:
+            except PadError as exc:
                 route = "review_inputs"
                 issues.append(dict(step_id=key, code=getattr(exc, "code", "IDENTITY_OR_PARAMETERS")))
+            except (ValueError, TypeError):
+                route = "review_inputs"
+                try:
+                    current=schema(resolve(records, step.action_id or ""))
+                    mismatch=((step.action_id, step.automation_id, step.display_name, step.category) !=
+                              (current["action_id"],current["automation_id"],current["name"],current["category"]))
+                    if mismatch:
+                        issues.append(dict(step_id=key, code="IDENTITY_OR_PARAMETERS"))
+                except (PadError, ValueError, TypeError):
+                    pass
         routes.append(dict(step_id=key, route=route))
     if specs and len(specs) == len(flow.steps):
         try:

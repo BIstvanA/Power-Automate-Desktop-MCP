@@ -1,6 +1,8 @@
 """Adaptive semantic PAD UIA adapters. No private storage or cloud API."""
 import re
 import time
+import hashlib
+import json
 from typing import Annotated, Literal
 from pydantic import Field, model_validator
 from .models import StrictModel, PadError
@@ -22,18 +24,138 @@ ADAPTERS = {
         "minimum": ("EditableTextBox", "Minimum value"), "maximum": ("EditableTextBox", "Maximum value")}),
     "Display message": ("Display", "Display.ShowMessageDialog", {
         "title": ("EditableTextBox", "Message box title"), "message": ("EditableTextBox", "Message to display")}),
+    "Get files in folder": ("Folder", "Folder.GetFiles", {
+        "folder": ("EditableTextBox", "Folder"), "file_filter": ("EditableTextBox", "File filter")}),
+    "Copy file(s)": ("File", "File.Copy", {
+        "source_files": ("EditableTextBox", "File(s) to copy"), "destination_folder": ("EditableTextBox", "Destination folder")}),
+    "Move file(s)": ("File", "File.Move", {
+        "source_files": ("EditableTextBox", "File(s) to move"), "destination_folder": ("EditableTextBox", "Destination folder")}),
+    "Rename file(s)": ("File", "File.RenameFiles", {
+        "source_files": ("EditableTextBox", "File to rename"), "new_filename": ("EditableTextBox", "New file name")}),
+    "Delete file(s)": ("File", "File.Delete", {"source_files": ("EditableTextBox", "File(s) to delete")}),
+    "If file exists": ("File", "If.File.IfFile", {"file_path": ("EditableTextBox", "File path")}),
+    "Get file path part": ("File", "File.GetPathPart", {"file_path": ("EditableTextBox", "File path")}),
+    "Create folder": ("Folder", "Folder.Create", {
+        "parent_folder": ("EditableTextBox", "Create new folder into"), "folder_name": ("EditableTextBox", "New folder name")}),
+    "Delete folder": ("Folder", "Folder.Delete", {"folder_path": ("EditableTextBox", "Folder to delete")}),
+    "If folder exists": ("Folder", "If.Folder.IfFolderExists", {"folder_path": ("EditableTextBox", "Folder path")}),
+    "If": ("Conditionals", "LanguageConstructs.If", {"first_operand": ("EditableTextBox", "First operand"), "second_operand": ("EditableTextBox", "Second operand")}),
+    "Else if": ("Conditionals", "LanguageConstructs.ElseIf", {"first_operand": ("EditableTextBox", "First operand"), "second_operand": ("EditableTextBox", "Second operand")}),
+    "Else": ("Conditionals", "LanguageConstructs.Else", {}),
+    "For each": ("Loops", "LanguageConstructs.Foreach", {"collection": ("EditableTextBox", "Value to iterate")}),
+    "Loop": ("Loops", "LanguageConstructs.Loop", {
+        "start": ("EditableTextBox", "Start from"), "end": ("EditableTextBox", "End to"), "increment": ("EditableTextBox", "Increment by")}),
+    "Next loop": ("Loops", "LanguageConstructs.Continue", {}),
+    "Exit loop": ("Loops", "LanguageConstructs.Break", {}),
+    "Increase variable": ("Variables", "Variables.IncreaseVariable", {
+        "variable": ("EditableTextBox", "Variable name"), "increment": ("EditableTextBox", "Increase by")}),
+    "Create new list": ("Variables", "Variables.CreateNewList", {}),
+    "Add item to list": ("Variables", "Variables.AddItemToList", {
+        "item": ("EditableTextBox", "Add item"), "list": ("EditableTextBox", "Into list")}),
+    "Split text": ("Text", "Text.SplitText", {
+        "text": ("EditableTextBox", "Text to split"), "times": ("EditableTextBox", "Times")}),
+    "Write text to file": ("File", "File.WriteText", {
+        "file_path": ("EditableTextBox", "File path"), "text": ("EditableTextBox", "Text to write")}),
+    "Convert datetime to text": ("Text", "Text.ConvertDateTimeToText", {
+        "datetime": ("EditableTextBox", "Datetime to convert")}),
+    "Label": ("Flow control", "LanguageConstructs.Label", {}),
+    "Go to": ("Flow control", "LanguageConstructs.GoTo", {}),
+    "Stop flow": ("Flow control", "LanguageConstructs.Exit", {}),
+    "On block error": ("Flow control", "LanguageConstructs.Block", {}),
+    "Get last error": ("Flow control", "LanguageConstructs.GetLastError", {}),
+}
+
+ACTION_IDS = {
+    "Set variable": "pad.action.a633c97a2e9e1fcfddd0",
+    "Wait": "pad.action.d92bdc890816337fe6e9",
+    "Get current date and time": "pad.action.419ced964b58581be4d9",
+    "Generate random number": "pad.action.3f2a2b8489211fcf708e",
+    "Display message": "pad.action.4004cd0409db6f0367b0",
+    "Get files in folder": "pad.action.dd90cf251976a5ad025b",
+    "Copy file(s)": "pad.action.fbb5e7da8870ae51e1e8",
+    "Move file(s)": "pad.action.bbca913a3b1643635ef2",
+    "Rename file(s)": "pad.action.f10153233540b61dd95a",
+    "Delete file(s)": "pad.action.15d924ceb0e0de790c39",
+    "If file exists": "pad.action.dce7b601d0f00de4c441",
+    "Get file path part": "pad.action.53f1e6b2fe67439742e0",
+    "Create folder": "pad.action.6f46decc2366df57efc9",
+    "Delete folder": "pad.action.eec02b8644a15ea8dc0a",
+    "If folder exists": "pad.action.6d02a6248c65a41460e4",
+    "If": "pad.action.5275f1443c5ba63a5588",
+    "Else if": "pad.action.cadf08adde09d70d8afc",
+    "Else": "pad.action.761aa32dfd511863803c",
+    "For each": "pad.action.41f9c83787b0bd8e0142",
+    "Loop": "pad.action.9f2e49df8356ed7a206d",
+    "Next loop": "pad.action.7adc8f8e930b16584bb8",
+    "Exit loop": "pad.action.e9c1dc32d35cc2c94e29",
+    "Increase variable": "pad.action.f0eb5b7e64d29ac5a809",
+    "Create new list": "pad.action.06d162b52f0e0923812e",
+    "Add item to list": "pad.action.f5970c2f660931ee18bf",
+    "Split text": "pad.action.80387650332ed2045cc1",
+    "Write text to file": "pad.action.f64398b0a7c37a5f407f",
+    "Convert datetime to text": "pad.action.de22a99f7fba16009d96",
+    "Label": "pad.action.2316754eea9050818f6f",
+    "Go to": "pad.action.6348e31401cbb84b06c8",
+    "Stop flow": "pad.action.1fbf2d51d9e3f771fbd6",
+    "On block error": "pad.action.a0b09be03fb6a75a2009",
+    "Get last error": "pad.action.7dfff499f97b86df595c",
 }
 
 def valid_flow_name(name):
     return 1 <= len(name) <= 80 and name == name.strip() and name.isprintable()
 
+ACTION_SCHEMAS = {
+    "Set variable": ({"variable", "value"}, set()),
+    "Wait": ({"seconds"}, set()),
+    "Get current date and time": (set(), set()),
+    "Generate random number": ({"minimum", "maximum"}, set()),
+    "Display message": ({"title", "message"}, {"auto_close_seconds"}),
+    "Get files in folder": ({"folder"}, {"file_filter", "include_subfolders", "output_variable"}),
+    "Copy file(s)": ({"source_files", "destination_folder"}, {"existing_file_behavior", "output_variable"}),
+    "Move file(s)": ({"source_files", "destination_folder"}, {"existing_file_behavior", "output_variable"}),
+    "Rename file(s)": ({"source_files", "new_filename"}, {"rename_mode", "keep_extension", "output_variable"}),
+    "Delete file(s)": ({"source_files"}, {"access_denied_behavior"}),
+    "If file exists": ({"file_path"}, {"condition"}),
+    "Get file path part": ({"file_path"}, {
+        "output_root", "output_directory", "output_name", "output_name_without_extension", "output_extension",
+    }),
+    "Create folder": ({"parent_folder", "folder_name"}, {"full_folder_path", "output_variable"}),
+    "Delete folder": ({"folder_path"}, set()),
+    "If folder exists": ({"folder_path"}, {"condition"}),
+    "If": ({"first_operand", "second_operand"}, {"operator"}),
+    "Else if": ({"first_operand", "second_operand"}, {"operator"}),
+    "Else": (set(), set()),
+    "For each": ({"collection"}, {"iteration_variable"}),
+    "Loop": ({"start", "end", "increment"}, {"iteration_variable"}),
+    "Next loop": (set(), set()),
+    "Exit loop": (set(), set()),
+    "Increase variable": ({"variable", "increment"}, set()),
+    "Create new list": (set(), {"output_variable"}),
+    "Add item to list": ({"item", "list"}, set()),
+    "Split text": ({"text", "delimiter"}, {"times", "use_regular_expression", "regular_expression", "output_variable"}),
+    "Write text to file": ({"file_path", "text"}, {"append", "encoding", "append_newline"}),
+    "Convert datetime to text": ({"datetime"}, {"format", "output_variable"}),
+    "Label": ({"name"}, set()),
+    "Go to": ({"target_label"}, set()),
+    "Stop flow": (set(), set()),
+    "On block error": (set(), {"error_behavior", "error_route", "output_error_variable"}),
+    "Get last error": (set(), {"output_variable"}),
+}
+
 class ActionSpec(StrictModel):
-    action: Literal["Set variable", "Wait", "Get current date and time", "Generate random number", "Display message"]
+    action: Literal[
+        "Set variable", "Wait", "Get current date and time", "Generate random number", "Display message",
+        "Get files in folder", "Copy file(s)", "Move file(s)", "Rename file(s)", "Delete file(s)",
+        "If file exists", "Get file path part", "Create folder", "Delete folder", "If folder exists",
+        "If", "Else if", "Else", "For each", "Loop", "Next loop", "Exit loop",
+        "Increase variable", "Create new list", "Add item to list", "Split text",
+        "Write text to file", "Convert datetime to text", "Label", "Go to", "Stop flow",
+        "On block error", "Get last error",
+    ]
     parameters: dict[str, Annotated[str, Field(max_length=16384)]] = Field(default_factory=dict)
     @model_validator(mode="after")
     def check_fields(self):
-        expected = set(ADAPTERS[self.action][2])
-        optional = {"auto_close_seconds"} if self.action == "Display message" else set()
+        expected, optional = ACTION_SCHEMAS[self.action]
         keys = set(self.parameters)
         if not expected <= keys <= expected | optional:
             raise ValueError(f"Required keys: {sorted(expected)}; optional keys: {sorted(optional)}")
@@ -51,6 +173,39 @@ class ActionSpec(StrictModel):
             a,b = self.parameters["minimum"],self.parameters["maximum"]
             if not a.isdigit() or not b.isdigit() or not 0 <= int(a) < int(b) <= 1000000:
                 raise ValueError("Require 0 <= minimum < maximum <= 1000000.")
+        toggle_names = {
+            "include_subfolders", "keep_extension", "append", "append_newline",
+            "use_regular_expression",
+        }
+        for key in toggle_names & keys:
+            if self.parameters[key].casefold() not in {"on", "off", "true", "false", "yes", "no"}:
+                raise ValueError(f"{key} must be a boolean value.")
+        if "condition" in keys:
+            if self.parameters["condition"].casefold() not in {"exists", "does_not_exist"}:
+                raise ValueError("Condition must be exists or does_not_exist.")
+        if self.action in {"If", "Else if"}:
+            operator = self.parameters.get("operator", "equal")
+            allowed = {"equal", "not_equal", "greater_than", "less_than",
+                       "greater_than_or_equal", "less_than_or_equal", "starts_with", "contains"}
+            if operator.casefold().replace(" ", "_").replace("-", "_") not in allowed:
+                raise ValueError("Unsupported comparison operator.")
+        if self.action in {"For each", "Loop"}:
+            if "iteration_variable" in keys:
+                name = self.parameters["iteration_variable"]
+                if not re.fullmatch(r"%?[A-Za-z][A-Za-z0-9_]*%?", name):
+                    raise ValueError("Iteration variable must be a simple variable name.")
+        if self.action in {"Get files in folder", "Copy file(s)", "Move file(s)", "Rename file(s)",
+                           "Delete file(s)", "Create folder", "Delete folder", "If file exists",
+                           "If folder exists", "Write text to file", "Get file path part"}:
+            for key in {"folder", "source_files", "destination_folder", "new_filename", "file_path",
+                        "folder_path", "parent_folder", "folder_name", "text"} & keys:
+                if not self.parameters[key].strip():
+                    raise ValueError(f"{key} must not be blank.")
+        if self.action == "Loop":
+            for key in ("start", "end", "increment"):
+                value = self.parameters[key]
+                if not (value.lstrip("+-").isdigit() or re.fullmatch(r"%[A-Za-z][A-Za-z0-9_.]*%", value)):
+                    raise ValueError(f"{key} must be a numeric value or PAD expression.")
         return self
 
 class FlowSpec(StrictModel):
@@ -62,6 +217,13 @@ class FlowSpec(StrictModel):
         if not valid_flow_name(self.name):
             raise ValueError("Use a printable name of up to 80 characters without surrounding whitespace.")
         return self
+
+class BatchActionSpec(StrictModel):
+    step_id: Annotated[str, Field(min_length=1, max_length=128)]
+    action: ActionSpec
+    before_index: Annotated[int, Field(ge=1)] | None = None
+    parent_step_id: Annotated[str, Field(min_length=1, max_length=128)] | None = None
+    branch: Literal["main","if","else","loop","error"] | None = None
 
 def fail(code, message):
     raise PadError(code,message)
@@ -98,6 +260,7 @@ class Authoring:
         self.native_drafts = {}
         self.saved_reviews = {}
         self.pending_reopens = {}
+        self.batch_receipts = {}
         self.checkpoints = Checkpoints()
 
     def compatibility(self, hwnd):
@@ -168,6 +331,31 @@ class Authoring:
         self._click(dialog,control)
         self._foreground(dialog)
         assign_value(control, value)
+
+    def _bind_output_variable(self, dialog, name):
+        if not name:
+            return
+        controls=candidates(dialog,"Edit","ActionDialogVariableEditableTextBox")
+        if len(controls)==1:
+            self._edit(dialog,controls[0],name)
+            return
+        controls=candidates(dialog,"Edit","VariableEditableTextBox")
+        if len(controls)==1:
+            self._edit(dialog,controls[0],name)
+            return
+        fail("OUTPUT_CONTROL_AMBIGUOUS","Could not uniquely resolve the native output variable control.")
+
+    def _bind_toggle(self, dialog, label, value):
+        controls=candidates(dialog,"Button","BooleanArgumentTemplateToggleButton",label)
+        if len(controls)!=1:
+            fail("UI_AMBIGUOUS",f"Could not uniquely resolve toggle {label}.")
+        desired=value.casefold() in {"on","true","yes"}
+        try:
+            selected=bool(controls[0].get_toggle_state())
+        except Exception:
+            selected=None
+        if selected is not None and selected != desired:
+            self._click(dialog,controls[0])
 
     def _dialog(self, root, name=None):
         items=candidates(root,"Window","DialogWindow")
@@ -446,6 +634,10 @@ class Authoring:
         from .semantic import catalog, resolve, fields as documented_fields
         records = catalog(self.guard.kb)
         item = resolve(records, ADAPTERS[spec.action][1])
+        if spec.action not in {"Set variable","Wait","Get current date and time","Generate random number","Display message"}:
+            return {"draft_only": True, "execution_eligible": False,
+                    "action_id": item["action_id"],
+                    "native_evidence": item.get("verification_status", "unknown")}
         known = documented_fields(item)
         for key, selector in ADAPTERS[spec.action][2].items():
             if key == "variable":
@@ -749,7 +941,8 @@ class Authoring:
         self.created[meta["hwnd"]] = (meta["process_created"], [], [])
         return {"created":True,**state}
 
-    def add(self,hwnd,spec,dry_run,confirm,expected_count=None):
+    def add(self,hwnd,spec,dry_run,confirm,expected_count=None,before_index=None,parent_id=None,branch=None):
+        started=time.monotonic()
         root,meta,name=self._designer(hwnd)
         self._policy(name)
         before=self._snapshot(root,meta)
@@ -763,7 +956,10 @@ class Authoring:
         if expected_count is not None and before["action_count"]!=expected_count:
             fail("FLOW_CHANGED","Action count changed from the expected checkpoint.")
         if dry_run:
-            return {"dry_run":True,"action":spec.action,"before":before}
+            return {"dry_run":True,"action":spec.action,"adapter_id":ACTION_IDS[spec.action],
+                    "operation_duration_ms":round((time.monotonic()-started)*1000,3),
+                    "retry_count":0,"recovery_count":0,"verification_result":"preview",
+                    "failed_phase":None,"before":before}
         write_root,write_meta,_=self._designer(hwnd,True,confirm)
         if (write_meta["hwnd"],write_meta["pid"],write_meta["process_created"],write_meta["title"]) != (
                 meta["hwnd"],meta["pid"],meta["process_created"],meta["title"]):
@@ -774,13 +970,19 @@ class Authoring:
         self._focus(root)
         self.restored.pop(hwnd,None)
         self.checkpoints.revoke(name)
-        # Double-click in action library inserts after selected row. Select last row first.
+        # Double-click in the action library inserts after the selected row.
+        # Prefer an explicit verified global row index; otherwise append after the last row.
+        canvas=one(root,"List","ProgramItemsListBoxActions")
         if before["action_count"]:
-            canvas=one(root,"List","ProgramItemsListBoxActions")
-            last=[x for x in canvas.children() if x.element_info.control_type=="ListItem"][-1]
-            last.select()
-            if not last.is_selected():
-                fail("SELECTION_UNVERIFIED","Could not select the final flow action.")
+            if before_index is not None:
+                self.select_canvas_action(canvas,before, before_index)
+            else:
+                last=[x for x in canvas.children() if x.element_info.control_type=="ListItem"][-1]
+                last.select()
+                if not last.is_selected():
+                    fail("SELECTION_UNVERIFIED","Could not select the final flow action.")
+        elif before_index is not None:
+            fail("INVALID_ACTION_INDEX","An empty flow has no insertion row.")
         cat,aid,fields=ADAPTERS[spec.action]
         search=one(root,"Edit","SearchActionsSearchBox")
         search.set_edit_text(spec.action)
@@ -792,9 +994,34 @@ class Authoring:
         item=wait_for(lambda: next(iter(candidates(root,"TreeItem",aid,spec.action)),None),4)
         item=one(root,"TreeItem",aid,spec.action)
         self._click(root,item,double=True)
-        dialog=wait_for(lambda:self._dialog(root,spec.action),5)
-        for key,(field_id,field_name) in fields.items():
-            self._edit(dialog,one(dialog,"Edit",field_id,field_name),spec.parameters[key])
+        no_dialog = spec.action in {"Else", "Next loop", "Exit loop", "Stop flow",
+                                    "Label", "Go to", "On block error", "Get last error"}
+        dialog = None
+        if no_dialog:
+            for key in ("name", "target_label", "output_variable", "output_error_variable"):
+                if key in spec.parameters:
+                    fail("NATIVE_DIALOG_MAPPING_PENDING",
+                         f"Native dialog evidence is unavailable for {spec.action} parameter {key}.")
+        else:
+            dialog=wait_for(lambda:self._dialog(root,spec.action),5)
+        if dialog is not None:
+            for key,(field_id,field_name) in fields.items():
+                if key in spec.parameters:
+                    self._edit(dialog,one(dialog,"Edit",field_id,field_name),spec.parameters[key])
+            toggle_labels={
+                "include_subfolders":"Include subfolders:",
+                "keep_extension":"Keep extension:",
+                "append_newline":"Append new line:",
+            }
+            for key,label in toggle_labels.items():
+                if key in spec.parameters:
+                    self._bind_toggle(dialog,label,spec.parameters[key])
+            if "append" in spec.parameters:
+                # Append/overwrite and encoding choices are not represented by the
+                # existing initially-visible evidence; fail closed rather than guess.
+                fail("NATIVE_OPTION_MAPPING_PENDING","Append/overwrite mode is not verified in the native dialog.")
+            if "output_variable" in spec.parameters:
+                self._bind_output_variable(dialog,spec.parameters["output_variable"])
         if spec.action=="Display message" and "auto_close_seconds" in spec.parameters:
             toggle=one(dialog,"Button","BooleanArgumentTemplateToggleButton","Close message box automatically:")
             if not candidates(dialog,"Edit","EditableTextBox","Timeout"):
@@ -819,7 +1046,10 @@ class Authoring:
             self.restored.pop(hwnd,None)
             self.remember_native_draft(meta,after)
             return {"draft_only":True,"execution_eligible":False,"inserted":True,
-                    "verified_ui_sequence":True,**after}
+                    "verified_ui_sequence":True,"adapter_id":ACTION_IDS[spec.action],
+                    "operation_duration_ms":round((time.monotonic()-started)*1000,3),
+                    "retry_count":0,"recovery_count":0,"verification_result":"passed",
+                    "failed_phase":None,**after}
         # A previously empty designer may be authored without granting run eligibility.
         previous=self.created.get(hwnd)
         if previous and previous[:2] == (meta["process_created"],before["actions"]):
@@ -828,7 +1058,68 @@ class Authoring:
             self.created.pop(hwnd,None)
             prefix = self.drafts[hwnd][2] if before["actions"] else []
             self.drafts[hwnd] = (meta["process_created"], after["actions"], prefix + [spec.model_dump()])
-        return {"semantic":before["semantic"],"inserted":True,"verified_ui_sequence":True,**after}
+        return {"semantic":before["semantic"],"inserted":True,"verified_ui_sequence":True,
+                "adapter_id":ACTION_IDS[spec.action],
+                "operation_duration_ms":round((time.monotonic()-started)*1000,3),
+                "retry_count":0,"recovery_count":0,"verification_result":"passed",
+                "failed_phase":None,**after}
+
+    def batch_add(self, hwnd, steps, dry_run=True, confirm=False, save_checkpoints=False,
+                  expected_count=None):
+        ids=[step.step_id for step in steps]
+        if len(ids)!=len(set(ids)):
+            fail("DUPLICATE_STEP_ID","Batch step IDs must be unique.")
+        if not steps:
+            fail("EMPTY_BATCH","Provide at least one structured action.")
+        if len(steps)>200:
+            fail("BATCH_TOO_LARGE","A batch may contain at most 200 actions.")
+        digest=hashlib.sha256(json.dumps([step.model_dump() for step in steps],
+                                         sort_keys=True).encode()).hexdigest()
+        previous=self.batch_receipts.get((hwnd,digest))
+        if previous and not dry_run:
+            return {"ok":True,"duplicate_resubmission":True,"completed":previous["completed"],
+                    "failed":[],"pending":[],"inserted":False,"observed":previous["observed"]}
+        if dry_run:
+            preview=[]
+            root,meta,name=self._designer(hwnd)
+            state=self._snapshot(root,meta)
+            for step in steps:
+                preview.append({"step_id":step.step_id,"action":step.action.action,
+                                "dry_run":True,"before_index":step.before_index,
+                                "parent_step_id":step.parent_step_id,"branch":step.branch})
+            return {"dry_run":True,"completed":[],"failed":[],"pending":[x.step_id for x in steps],
+                    "steps":preview,"before":state,
+                    "save_checkpoints":False}
+        if not confirm:
+            fail("CONFIRM_REQUIRED","Explicit confirmation is required for batch writes.")
+        completed=[]
+        root,meta,name=self._designer(hwnd)
+        state=self._snapshot(root,meta)
+        for step in steps:
+            try:
+                result=self.add(hwnd,step.action,False,True,
+                                expected_count=expected_count,
+                                before_index=step.before_index,
+                                parent_id=step.parent_step_id,
+                                branch=step.branch)
+            except PadError as exc:
+                return {"ok":False,"error":{"code":exc.code,"message":exc.message,
+                                             "failed_step_id":step.step_id,
+                                             "completed_step_ids":completed,
+                                             "pending_step_ids":[x.step_id for x in steps[len(completed):]],
+                                             "failed_phase":"commit_or_verification",
+                                             "observed":self._snapshot(root,meta)},
+                        "completed":completed,"failed":[step.step_id],
+                        "pending":[x.step_id for x in steps[len(completed)+1:] ],
+                        "save_checkpoints":bool(save_checkpoints)}
+            completed.append(step.step_id)
+            expected_count=result.get("action_count")
+            state=result
+        result={"ok":True,"inserted":True,"completed":completed,"failed":[],"pending":[],
+                "step_count":len(completed),"save_checkpoints":bool(save_checkpoints),
+                "observed":state}
+        self.batch_receipts[(hwnd,digest)]={"completed":completed,"observed":state}
+        return result
 
     def save(self,hwnd,dry_run,confirm,expected_actions=None):
         root,meta,name=self._designer(hwnd)
