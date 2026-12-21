@@ -35,6 +35,22 @@ PHASE3_ACTION_NAMES = {
     "Clear clipboard contents", "Get clipboard text", "Set clipboard text",
 }
 
+PHASE4_ACTION_NAMES = {
+    "Update data table item", "Delete duplicate rows from data table",
+    "Delete empty rows from data table", "Delete column from data table",
+    "Retrieve data table column into list", "Find common list items",
+    "Subtract lists", "Convert JSON to custom object",
+    "Convert data table to text", "Read from CSV text variable",
+    "Insert column into data table", "Merge data tables",
+    "Convert custom object to JSON", "Find or replace in data table",
+    "Join data tables", "Get temporary file", "Move folder",
+    "Wait for file", "Zip files", "Unzip files", "Hash text",
+    "Hash from file", "Extract text from PDF",
+    "Extract PDF file pages to new PDF file", "Merge PDF files",
+    "Extract images from PDF", "Extract tables from PDF",
+    "Read XML from file", "Execute XPath expression", "Write XML to file",
+}
+
 # Observed in the running PAD designer. Defaults are native, not guessed.
 ADAPTERS = {
     "Set variable": ("Variables", "LanguageConstructs.Assign", {
@@ -197,6 +213,85 @@ ADAPTERS.update({
     "Set clipboard text": ("Clipboard", "Clipboard.SetText", {"text": ("EditableTextBox", "Clipboard text")}),
 })
 
+# Phase 4 registry entries.  Mappings include only controls observed in the
+# source dialog records.  Unknown dialogs, advanced options and unobserved
+# inputs remain fail-closed in ACTION_SCHEMAS and add().
+ADAPTERS.update({
+    "Update data table item": ("Variables", "Variables.ModifyDataTableItem", {
+        "data_table": ("EditableTextBox", "Data table"), "column": ("EditableTextBox", "Column"),
+        "row": ("EditableTextBox", "Row"), "new_value": ("EditableTextBox", "New value")}),
+    "Delete duplicate rows from data table": ("Variables", "Variables.DeleteDuplicateRowsFromDataTable", {
+        "data_table": ("EditableTextBox", "Data table")}),
+    "Delete empty rows from data table": ("Variables", "Variables.DeleteEmptyRowsFromDataTable", {
+        "data_table": ("EditableTextBox", "Data table")}),
+    "Delete column from data table": ("Variables", "Variables.DeleteColumnFromDataTable", {
+        "data_table": ("EditableTextBox", "Data table"), "column": ("EditableTextBox", "Column name")}),
+    "Retrieve data table column into list": ("Variables", "Variables.RetrieveDataTableColumnIntoList", {
+        "data_table": ("EditableTextBox", "Data table"), "column": ("EditableTextBox", "Column name or index")}),
+    "Find common list items": ("Variables", "Variables.FindCommonListItems", {
+        "first_list": ("EditableTextBox", "First list"), "second_list": ("EditableTextBox", "Second list")}),
+    "Subtract lists": ("Variables", "Variables.SubtractLists", {
+        "first_list": ("EditableTextBox", "First list"), "second_list": ("EditableTextBox", "Second list")}),
+    "Convert JSON to custom object": ("Variables", "Variables.ConvertJsonToCustomObject", {
+        "json": ("EditableTextBox", "JSON")}),
+    "Convert data table to text": ("Variables", "Variables.ConvertDataTableToCSV", {
+        "data_table": ("EditableTextBox", "Data table")}),
+    "Read from CSV text variable": ("Variables", "Variables.GenerateDataTableFromCSV", {
+        "csv_text": ("EditableTextBox", "CSV text")}),
+    "Insert column into data table": ("Variables", "Variables.AddColumnToDataTable", {
+        "data_table": ("EditableTextBox", "Data table"), "column": ("EditableTextBox", "Column name")}),
+    "Merge data tables": ("Variables", "Variables.MergeDataTables", {
+        "first_data_table": ("EditableTextBox", "First data table"),
+        "second_data_table": ("EditableTextBox", "Second data table")}),
+    "Convert custom object to JSON": ("Variables", "Variables.ConvertCustomObjectToJson", {}),
+    "Find or replace in data table": ("Variables", "Variables.FindOrReplaceInDataTable", {
+        "data_table": ("EditableTextBox", "Data table"), "search_text": ("EditableTextBox", "Text to find")}),
+    "Join data tables": ("Variables", "Variables.JoinDataTable", {
+        "first_data_table": ("EditableTextBox", "First data table"),
+        "second_data_table": ("EditableTextBox", "Second data table")}),
+    "Get temporary file": ("File", "File.GetTempPath", {}),
+    "Move folder": ("Folder", "Folder.Move", {
+        "source_folder": ("EditableTextBox", "Folder to move"),
+        "destination_folder": ("EditableTextBox", "Destination folder")}),
+    "Wait for file": ("File", "Wait.File.WaitForFile", {"file_path": ("EditableTextBox", "File path")}),
+    "Zip files": ("Compression", "Compression.ZipFiles", {
+        "archive_path": ("EditableTextBox", "Archive path"),
+        "files": ("EditableTextBox", "File(s) to zip"),
+        "archive_comment": ("EditableTextBox", "Archive comment")}),
+    "Unzip files": ("Compression", "Compression.UnzipFiles", {
+        "archive_path": ("EditableTextBox", "Archive path"),
+        "destination_folder": ("EditableTextBox", "Destination folder"),
+        "include_mask": ("EditableTextBox", "Include mask"),
+        "exclude_mask": ("EditableTextBox", "Exclude mask")}),
+    "Hash text": ("Cryptography", "Cryptography.HashText", {
+        "text": ("EditableTextBox", "Text to hash")}),
+    "Hash from file": ("Cryptography", "Cryptography.HashFromFile", {
+        "file_path": ("EditableTextBox", "File to hash")}),
+    "Extract text from PDF": ("PDF", "Pdf.ExtractTextFromPDF", {
+        "pdf_file": ("EditableTextBox", "PDF file")}),
+    "Extract PDF file pages to new PDF file": ("PDF", "Pdf.ExtractPages", {
+        "pdf_file": ("EditableTextBox", "PDF file"),
+        "page_selection": ("EditableTextBox", "Page selection"),
+        "destination_pdf": ("EditableTextBox", "Extracted PDF file path")}),
+    "Merge PDF files": ("PDF", "Pdf.MergeFiles", {
+        "pdf_files": ("EditableTextBox", "PDF files"),
+        "destination_pdf": ("EditableTextBox", "Merged PDF path")}),
+    "Extract images from PDF": ("PDF", "Pdf.ExtractImagesFromPDF", {
+        "pdf_file": ("EditableTextBox", "PDF file"),
+        "image_names": ("EditableTextBox", "Image name(s)"),
+        "destination_folder": ("EditableTextBox", "Save image(s) to")}),
+    "Extract tables from PDF": ("PDF", "Pdf.ExtractTablesFromPDF", {
+        "pdf_file": ("EditableTextBox", "PDF file")}),
+    "Read XML from file": ("XML", "XML.ReadFromFile", {
+        "file_path": ("EditableTextBox", "File path")}),
+    "Execute XPath expression": ("XML", "XML.ExecuteXPathQuery", {
+        "xml_document": ("EditableTextBox", "XML document to parse"),
+        "xpath": ("EditableTextBox", "XPath query")}),
+    "Write XML to file": ("XML", "XML.WriteXmlToFile", {
+        "file_path": ("EditableTextBox", "File path"),
+        "indentation": ("EditableTextBox", "Indentation per level")}),
+})
+
 ADAPTER_MATURITY = {
     "Set variable": "native_verified",
     "Wait": "native_verified",
@@ -208,6 +303,17 @@ ADAPTER_MATURITY.update({
     name: "native_compatibility_pending"
     for name in ADAPTERS
     if name not in ADAPTER_MATURITY
+})
+ADAPTER_MATURITY.update({
+    name: "missing_mapping_evidence"
+    for name in {
+        "Convert custom object to JSON",
+        "Merge data tables",
+        "Join data tables",
+        "Hash text",
+        "Hash from file",
+        "Write XML to file",
+    }
 })
 
 ACTION_IDS = {
@@ -310,6 +416,39 @@ ACTION_IDS.update({
     "Clear clipboard contents": "pad.action.3b3841f2111011d7255e",
     "Get clipboard text": "pad.action.22fa28319142de78a6be",
     "Set clipboard text": "pad.action.a8be12710689b7b00209",
+})
+
+ACTION_IDS.update({
+    "Update data table item": "pad.action.14e58d05cb3cf32b25ea",
+    "Delete duplicate rows from data table": "pad.action.c941cb4a17fd2c63bec1",
+    "Delete empty rows from data table": "pad.action.94bc15fcfcdd22149dc9",
+    "Delete column from data table": "pad.action.25ba34c1660f19540a5b",
+    "Retrieve data table column into list": "pad.action.dd80691e6e1018e0ce17",
+    "Find common list items": "pad.action.aadd3b985a668a4de651",
+    "Subtract lists": "pad.action.686e502c647389f1ff68",
+    "Convert JSON to custom object": "pad.action.debe166fec739f2711d7",
+    "Convert data table to text": "pad.action.3757972eb9e3a3fe1a61",
+    "Read from CSV text variable": "pad.action.9ef75ab77b063a727623",
+    "Insert column into data table": "pad.action.534d2f10058b4b5b6ddc",
+    "Merge data tables": "pad.action.a7e9a0f1d31f874dc2d7",
+    "Convert custom object to JSON": "pad.action.adbb9419592b6f978cde",
+    "Find or replace in data table": "pad.action.2230dec849945a109ce7",
+    "Join data tables": "pad.action.922be209fe2f36e2907f",
+    "Get temporary file": "pad.action.59b844b3cd18f33666ba",
+    "Move folder": "pad.action.9e7ec7a022d3e6290d76",
+    "Wait for file": "pad.action.2a274cd2b6e72f648434",
+    "Zip files": "pad.action.9f4f15ef33fa9531f688",
+    "Unzip files": "pad.action.2bedca9351a5d813f205",
+    "Hash text": "pad.action.6b88f2ca804db334cc94",
+    "Hash from file": "pad.action.6067e337ee1f41b654f4",
+    "Extract text from PDF": "pad.action.7b4c3f3095dac735aa7b",
+    "Extract PDF file pages to new PDF file": "pad.action.ad0b68d61c1c8f0f787e",
+    "Merge PDF files": "pad.action.cbd40466dee0b01c2045",
+    "Extract images from PDF": "pad.action.98c1cefc68cb21064bd6",
+    "Extract tables from PDF": "pad.action.8b4f11420a35fc676bfa",
+    "Read XML from file": "pad.action.3672676a8e4ef8739a51",
+    "Execute XPath expression": "pad.action.c1c1e060ee8c0f1a5bd9",
+    "Write XML to file": "pad.action.867d8d14a3b5ab4d6c91",
 })
 
 def valid_flow_name(name):
@@ -426,6 +565,41 @@ ACTION_SCHEMAS.update({
     "Set clipboard text": ({"text"}, set()),
 })
 
+ACTION_SCHEMAS.update({
+    "Update data table item": ({"data_table", "column", "row", "new_value"}, set()),
+    "Delete duplicate rows from data table": ({"data_table"}, set()),
+    "Delete empty rows from data table": ({"data_table"}, set()),
+    "Delete column from data table": ({"data_table", "column"}, set()),
+    "Retrieve data table column into list": ({"data_table", "column"}, {"output_variable"}),
+    "Find common list items": ({"first_list", "second_list"}, {"output_variable"}),
+    "Subtract lists": ({"first_list", "second_list"}, {"output_variable"}),
+    "Convert JSON to custom object": ({"json"}, {"output_variable"}),
+    "Convert data table to text": ({"data_table"}, {"output_variable"}),
+    "Read from CSV text variable": ({"csv_text"}, {"output_variable"}),
+    "Insert column into data table": ({"data_table", "column"}, set()),
+    "Merge data tables": ({"first_data_table", "second_data_table"}, set()),
+    "Convert custom object to JSON": ({"custom_object"}, {"output_variable"}),
+    "Find or replace in data table": ({"data_table", "search_text"}, {
+        "replacement_text", "all_matches", "use_regular_expression", "match_case",
+        "match_entire_cell", "output_variable"}),
+    "Join data tables": ({"first_data_table", "second_data_table"}, {"output_variable"}),
+    "Get temporary file": (set(), {"output_variable"}),
+    "Move folder": ({"source_folder", "destination_folder"}, {"output_variable"}),
+    "Wait for file": ({"file_path"}, set()),
+    "Zip files": ({"archive_path", "files"}, {"archive_comment", "output_variable"}),
+    "Unzip files": ({"archive_path", "destination_folder"}, {"include_mask", "exclude_mask"}),
+    "Hash text": ({"text"}, {"algorithm", "encoding", "output_variable"}),
+    "Hash from file": ({"file_path"}, {"algorithm", "encoding", "output_variable"}),
+    "Extract text from PDF": ({"pdf_file"}, {"output_variable"}),
+    "Extract PDF file pages to new PDF file": ({"pdf_file", "page_selection", "destination_pdf"}, {"output_variable"}),
+    "Merge PDF files": ({"pdf_files", "destination_pdf"}, {"output_variable"}),
+    "Extract images from PDF": ({"pdf_file", "image_names", "destination_folder"}, set()),
+    "Extract tables from PDF": ({"pdf_file"}, {"output_variable"}),
+    "Read XML from file": ({"file_path"}, {"output_variable"}),
+    "Execute XPath expression": ({"xml_document", "xpath"}, {"get_first_value_only", "output_variable"}),
+    "Write XML to file": ({"xml_document", "file_path", "indentation"}, {"format_xml"}),
+})
+
 class ActionSpec(StrictModel):
     action: str
     parameters: dict[str, Annotated[str, Field(max_length=16384)]] = Field(default_factory=dict)
@@ -458,7 +632,8 @@ class ActionSpec(StrictModel):
         toggle_names = {
             "include_subfolders", "keep_extension", "append", "append_newline",
             "use_regular_expression", "use_uppercase", "use_lowercase", "use_digits",
-            "use_symbols", "ignore_case", "sort_by_properties",
+            "use_symbols", "ignore_case", "sort_by_properties", "all_matches",
+            "match_case", "match_entire_cell", "get_first_value_only", "format_xml",
         }
         for key in toggle_names & keys:
             if self.parameters[key].casefold() not in {"on", "off", "true", "false", "yes", "no"}:
@@ -482,6 +657,14 @@ class ActionSpec(StrictModel):
                            "If folder exists", "Write text to file", "Get file path part"}:
             for key in {"folder", "source_files", "destination_folder", "new_filename", "file_path",
                         "folder_path", "parent_folder", "folder_name", "text"} & keys:
+                if not self.parameters[key].strip():
+                    raise ValueError(f"{key} must not be blank.")
+        if self.action in PHASE4_ACTION_NAMES:
+            for key in {"data_table", "first_list", "second_list", "json", "csv_text",
+                        "first_data_table", "second_data_table", "custom_object", "search_text",
+                        "source_folder", "destination_folder", "file_path", "archive_path",
+                        "files", "text", "pdf_file", "pdf_files", "destination_pdf",
+                        "image_names", "destination_folder", "xml_document", "xpath"} & keys:
                 if not self.parameters[key].strip():
                     raise ValueError(f"{key} must not be blank.")
         if self.action == "Loop":
@@ -546,6 +729,18 @@ class ActionSpec(StrictModel):
                 raise ValueError("Unsupported write_mode.")
         if "worksheet_index" in keys and "worksheet" in keys:
             raise ValueError("Choose worksheet name or worksheet index, not both.")
+        if self.action in {"Hash text", "Hash from file"} and {"algorithm", "encoding"} & keys:
+            raise ValueError("Hash algorithm and encoding controls require additional native verification.")
+        if self.action == "Convert custom object to JSON" and "custom_object" in keys:
+            raise ValueError("Custom object input control was not observed; native mapping is blocked.")
+        if self.action == "Write XML to file" and "xml_document" in keys:
+            raise ValueError("XML document input control was not observed; native mapping is blocked.")
+        if self.action in {"Merge data tables", "Join data tables"}:
+            unsupported = keys - ({"first_data_table", "second_data_table", "output_variable"} if
+                                  self.action == "Join data tables" else
+                                  {"first_data_table", "second_data_table"})
+            if unsupported:
+                raise ValueError("Join and merge criteria require additional native verification.")
         if "row_position" in keys:
             value = self.parameters["row_position"]
             if not (value.isdigit() or value.casefold() in {"first", "last", "top", "bottom", "end"}
@@ -553,7 +748,7 @@ class ActionSpec(StrictModel):
                 raise ValueError("row_position must be a numeric index or PAD expression.")
         for key in {"start_position", "length", "row_index", "decimal_places",
                     "minimum_length", "maximum_length", "total_length", "index",
-                    "decrement"} & keys:
+                    "decrement", "row", "indentation"} & keys:
             value = self.parameters[key]
             if not (value.isdigit() or re.fullmatch(r"%[^%\r\n]+%", value)):
                 raise ValueError(f"{key} must be a non-negative number or PAD expression.")
@@ -583,6 +778,17 @@ class BatchActionSpec(StrictModel):
 
 def fail(code, message):
     raise PadError(code,message)
+
+
+def structural_delta(before, after, inserted_actions, before_index=None):
+    """Verify that the live canvas changed only by the expected action rows."""
+    before_names = [row["action"] for row in before]
+    after_names = [row["action"] for row in after]
+    index = len(before_names) if before_index is None else max(0, int(before_index))
+    if index > len(before_names):
+        return False
+    expected = before_names[:index] + list(inserted_actions) + before_names[index:]
+    return after_names == expected
 
 def candidates(root, kind=None, aid=None, name=None):
     nodes = root.descendants(control_type=kind) if kind else root.descendants()
@@ -1309,7 +1515,7 @@ class Authoring:
         started=time.monotonic()
         root,meta,name=self._designer(hwnd)
         self._policy(name)
-        if spec.action in PHASE2_ACTION_NAMES or spec.action in PHASE3_ACTION_NAMES:
+        if spec.action in PHASE2_ACTION_NAMES or spec.action in PHASE3_ACTION_NAMES or spec.action in PHASE4_ACTION_NAMES:
             mapped=set(ADAPTERS[spec.action][2])
             generic_outputs={
                 "output_variable", "output_position", "output_matched_text",
@@ -1319,7 +1525,8 @@ class Authoring:
                 "visible", "include_subfolders", "ignore_case",
                 "use_regular_expression", "first_occurrence_only", "use_thousands_separator",
                 "match_case", "use_uppercase", "use_lowercase", "use_digits", "use_symbols",
-                "sort_by_properties",
+                "sort_by_properties", "all_matches", "match_entire_cell",
+                "get_first_value_only", "format_xml",
             }
             unsupported=set(spec.parameters)-mapped-generic_outputs-toggle_params
             if unsupported:
@@ -1404,6 +1611,10 @@ class Authoring:
                 "use_digits":"Use digits (0-9):",
                 "use_symbols":"Use symbols ( , . < > ? ! + - _ # $ ^ ):",
                 "sort_by_properties":"Sort by list item's properties:",
+                "all_matches":"All matches:",
+                "match_entire_cell":"Match entire cell contents:",
+                "get_first_value_only":"Get first value only:",
+                "format_xml":"Format XML:",
             }
             for key,label in toggle_labels.items():
                 if key in spec.parameters:
@@ -1446,7 +1657,10 @@ class Authoring:
             state=self._snapshot(root,meta)
             return state if state["action_count"]==len(expected) else None
         after=wait_for(updated,4)
-        if not after["complete_single_subflow"] or after["actions"][:-1] != before["actions"] or [x["action"] for x in after["actions"]]!=expected:
+        # before_index is a one-based selected canvas row; PAD inserts after it.
+        structural_index = before_index if before_index is not None else None
+        if (not after["complete_single_subflow"]
+                or not structural_delta(before["actions"], after["actions"], [spec.action], structural_index)):
             fail("INSERT_UNVERIFIED","Native action dialog closed but expected appended action sequence was not verified.")
         if after["error_count"]!=0:
             fail("PAD_VALIDATION_ERRORS","PAD reports errors after insertion; inspect before continuing.")
