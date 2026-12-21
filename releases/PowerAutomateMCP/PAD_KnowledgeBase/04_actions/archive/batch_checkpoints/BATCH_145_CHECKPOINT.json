@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "145",
+  "category": "Azure",
+  "actions_in_batch": 2,
+  "records": [
+    {
+      "action_id": "pad.action.ea00ce2c3fd3a02f704d",
+      "pad_automation_id": "Azure.CreateManagedDisk",
+      "name": "Create managed disk",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_createmanageddisk.json",
+      "fields": 6,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.f102cb32f387e0095629",
+      "pad_automation_id": "Azure.DeleteResourceGroup",
+      "name": "Delete resource group",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/azure/azure_deleteresourcegroup.json",
+      "fields": 1,
+      "toggles": 0,
+      "dialog_cancelled": true
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 2,
+  "blocked": 0,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

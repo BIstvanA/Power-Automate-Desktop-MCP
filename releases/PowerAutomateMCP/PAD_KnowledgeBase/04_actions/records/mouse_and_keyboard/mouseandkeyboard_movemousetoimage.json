@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.0c2a22ba8ae3dc472701",
+  "pad_automation_id": "MouseAndKeyboard.MoveMouseToImage",
+  "display_name": "Move mouse to image",
+  "category_name": "Mouse and keyboard",
+  "catalog_description": "Moves the mouse over an image found on screen or on the foreground window",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "Move mouse to image",
+  "initially_visible_fields": [
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The X coordinate of the point where the image is found on the screen. If the image is being searched for on the foreground window, the coordinate returned is relative to the top left corner of the window",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The Y coordinate of the point where the image is found on the screen. If the image is being searched for on the foreground window, the coordinate returned is relative to the top left corner of the window",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "initially_visible_boolean_options": [
+    {
+      "label": "Send a click after moving mouse:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Specify whether to send a click after the mouse is positioned over the image",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    }
+  ],
+  "output_variables": [
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The X coordinate of the point where the image is found on the screen. If the image is being searched for on the foreground window, the coordinate returned is relative to the top left corner of the window",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The Y coordinate of the point where the image is found on the screen. If the image is being searched for on the foreground window, the coordinate returned is relative to the top left corner of the window",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "error_handling": [
+    {
+      "ui_automation_id": "ExceptionHandlingToggleButton",
+      "label": "On error",
+      "details_inspected": false
+    }
+  ],
+  "selectors": {
+    "action_tree_automation_id": "MouseAndKeyboard.MoveMouseToImage",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch068_evidence.json"
+  ],
+  "observed_at": "2026-12-17T09:48:39.0292340Z",
+  "version_is_execution_requirement": false
+}

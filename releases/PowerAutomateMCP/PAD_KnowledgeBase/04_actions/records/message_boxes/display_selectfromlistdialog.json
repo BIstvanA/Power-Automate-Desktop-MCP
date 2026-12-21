@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.4e7449e00ef98b7b5eff",
+  "pad_automation_id": "Display.SelectFromListDialog",
+  "display_name": "Display select from list dialog",
+  "category_name": "Message boxes",
+  "catalog_description": "Displays a dialog box with options that lets the user select from a list",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "Retrieve email messages",
+  "initially_visible_fields": [
+    {
+      "label": "IMAP server",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The IMAP server address (e.g. imap.gmail.com)",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Port",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The port to use for the IMAP server. Usually this is port 993",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "User name",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The username of the email account to access",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    },
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The retrieved email message for later processing as a list of email message objects",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "initially_visible_boolean_options": [
+    {
+      "label": "Enable SSL:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Specify whether to use a secure connection to communicate with the IMAP Server",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    },
+    {
+      "label": "Accept untrusted certificates:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Specify whether untrusted certificates will be accepted",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    }
+  ],
+  "output_variables": [
+    {
+      "label": "Produced variable (label not exposed)",
+      "ui_automation_id": "ActionDialogVariableEditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The retrieved email message for later processing as a list of email message objects",
+      "direction": "output",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "error_handling": [
+    {
+      "ui_automation_id": "ExceptionHandlingToggleButton",
+      "label": "On error",
+      "details_inspected": false
+    }
+  ],
+  "selectors": {
+    "action_tree_automation_id": "Display.SelectFromListDialog",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch028_evidence.json"
+  ],
+  "observed_at": "2026-12-17T09:25:24.9672557Z",
+  "version_is_execution_requirement": false
+}

@@ -1,0 +1,153 @@
+{
+  "phase": "05",
+  "batch": "001",
+  "status": "baseline_prepared_ui_inspection_pending",
+  "created_at": "2026-12-17T11:01:26.772396+00:00",
+  "targets": [
+    {
+      "pad_automation_id": "MouseAndKeyboard.PressReleaseKey",
+      "action_id": "pad.action.2dc15eb99236d004f406",
+      "display_name": "Press/release key",
+      "category_name": "Mouse and keyboard",
+      "source_record": "04_actions/records/mouse_and_keyboard/mouseandkeyboard_pressreleasekey.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Control:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the Ctrl key will be pressed/released or not",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Alt:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the Alt key will be pressed/released or not",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Shift:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the Shift key will be pressed/released or not",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Win:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the Windows key will be pressed/released or not",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Text.Random",
+      "action_id": "pad.action.afa19538557218bc2f64",
+      "display_name": "Create random text",
+      "category_name": "Text",
+      "source_record": "04_actions/records/text/text_random.json",
+      "observed_boolean_controls": [
+        {
+          "label": "Use uppercase letters (A-Z):",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether uppercase characters will be included in the generated text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Use lowercase letters (a-z):",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether lowercase characters will be included in the generated text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Use digits (0-9):",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether digits will be included in the generated text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Use symbols ( , . < > ? ! + - _ # $ ^ ):",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether symbols will be included in the generated text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    },
+    {
+      "pad_automation_id": "Variables.FindOrReplaceInDataTable",
+      "action_id": "pad.action.2230dec849945a109ce7",
+      "display_name": "Find or replace in data table",
+      "category_name": "Variables",
+      "source_record": "04_actions/records/variables/variables_findorreplaceindatatable.json",
+      "observed_boolean_controls": [
+        {
+          "label": "All matches:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to find or replace text in all the matching cells found or the first matching cell only.",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Find using a regular expression:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to use a regular expression to match the cell contents with the text to find",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Match case:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to search for case-sensitive data",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        },
+        {
+          "label": "Match entire cell contents:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to search for cells that contain just the specified text",
+          "default_value": null,
+          "required": null,
+          "verification_status": "observed_state_not_read"
+        }
+      ],
+      "observed_choice_controls": [],
+      "conditional_states": [],
+      "verification_status": "conditional_states_not_inspected",
+      "limitations": [
+        "Initial controls were observed in Phase 04; dependent fields and state transitions are not yet inspected.",
+        "No defaults, mandatory status or accepted types inferred."
+      ]
+    }
+  ],
+  "safety": "Read-only inspection of existing evidence only; no action dialog toggled, no PAD action executed; require sandbox empty and safe cancellation before UI exploration."
+}

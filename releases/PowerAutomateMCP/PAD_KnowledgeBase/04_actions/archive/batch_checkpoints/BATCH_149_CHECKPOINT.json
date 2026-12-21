@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "149",
+  "category": "AWS",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.a5e6329449f433dff0dd",
+      "pad_automation_id": "AWS.StopEC2Instance",
+      "name": "Stop EC2 instance",
+      "status": "blocked",
+      "json_path": "04_actions/records/aws/aws_stopec2instance.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    },
+    {
+      "action_id": "pad.action.ad96a96aa53d2d95de24",
+      "pad_automation_id": "AWS.DeleteSnapshot",
+      "name": "Delete snapshot",
+      "status": "blocked",
+      "json_path": "04_actions/records/aws/aws_deletesnapshot.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    },
+    {
+      "action_id": "pad.action.c528266b065eba8bb666",
+      "pad_automation_id": "AWS.DeleteVolume",
+      "name": "Delete volume",
+      "status": "blocked",
+      "json_path": "04_actions/records/aws/aws_deletevolume.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 0,
+  "blocked": 3,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

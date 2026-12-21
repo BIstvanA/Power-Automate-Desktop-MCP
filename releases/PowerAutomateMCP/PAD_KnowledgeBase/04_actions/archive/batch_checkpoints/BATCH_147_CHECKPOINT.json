@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "147",
+  "category": "AWS",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.404d7b692c0429b07a97",
+      "pad_automation_id": "AWS.DescribeVolumes",
+      "name": "Describe volumes",
+      "status": "blocked",
+      "json_path": "04_actions/records/aws/aws_describevolumes.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    },
+    {
+      "action_id": "pad.action.51768be7646f243a3127",
+      "pad_automation_id": "AWS.DetachVolume",
+      "name": "Detach volume",
+      "status": "blocked",
+      "json_path": "04_actions/records/aws/aws_detachvolume.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    },
+    {
+      "action_id": "pad.action.51ea6dbe5f085b5ae433",
+      "pad_automation_id": "AWS.AttachVolume",
+      "name": "Attach volume",
+      "status": "blocked",
+      "json_path": "04_actions/records/aws/aws_attachvolume.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 0,
+  "blocked": 3,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

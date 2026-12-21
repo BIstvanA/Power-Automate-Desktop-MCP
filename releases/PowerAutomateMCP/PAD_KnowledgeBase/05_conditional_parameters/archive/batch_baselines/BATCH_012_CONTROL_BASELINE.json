@@ -1,0 +1,92 @@
+{
+  "phase": "05",
+  "batch": "012",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 3,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.ab1396fb90bcd9299d76",
+      "pad_automation_id": "Excel.SortCellsFromExcel",
+      "display_name": "Sort cells in Excel worksheet",
+      "category_name": "Excel",
+      "source_record": "04_actions/records/excel/excel_sortcellsfromexcel.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "First row is header:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Indicates that the first row of the worksheet is header",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.80b497f66ed21aadfaad",
+      "pad_automation_id": "Exchange.ProcessExchangeMessages",
+      "display_name": "Process Exchange email messages",
+      "category_name": "Exchange Server",
+      "source_record": "04_actions/records/exchange_server/exchange_processexchangemessages.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Move to custom folder:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to move email messages to a custom folder or a predefined Exchange folder",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.17974fe74d937a2e9563",
+      "pad_automation_id": "Exchange.SendMessage",
+      "display_name": "Send Exchange email message",
+      "category_name": "Exchange Server",
+      "source_record": "04_actions/records/exchange_server/exchange_sendmessage.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Body is HTML:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to interpret the body of the email as HTML coding",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}

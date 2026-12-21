@@ -1,0 +1,691 @@
+﻿{
+    "schema_version":  "1.0",
+    "sandbox_window":  "PAD_KB_TEST_SANDBOX",
+    "category":  "Flow control",
+    "observed_at":  "2026-12-17T09:11:41.6281486Z",
+    "version_is_execution_requirement":  false,
+    "action_execution":  "none",
+    "results":  [
+                    {
+                        "automation_id":  "FlowControl.ThrowCustomError",
+                        "status":  "dialog_inspected",
+                        "reason":  null,
+                        "observed_at":  "2026-12-17T09:11:35.0863406Z",
+                        "dialog":  {
+                                       "name":  "Throw custom error",
+                                       "id":  "DialogWindow",
+                                       "elements":  [
+                                                        {
+                                                            "id":  "DialogTitleHeading",
+                                                            "name":  "Throw custom error",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_InfoButton",
+                                                            "name":  "Throw custom error information",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "ExpandCollapsePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_MaxButton",
+                                                            "name":  "Maximize",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "Maximize",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_CloseButton",
+                                                            "name":  "Close window",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "Close",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_NotesPanel",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ActionNoteEditTextBox",
+                                                            "name":  "Add note",
+                                                            "role":  "ControlType.Edit",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "ValuePatternIdentifiers.Pattern",
+                                                                             "ScrollPatternIdentifiers.Pattern",
+                                                                             "TextPatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "Error name:",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ComboBox",
+                                                            "name":  "Error name",
+                                                            "role":  "ControlType.ComboBox",
+                                                            "help":  "The name of the error. This name will be caught by the on block error handling.",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SelectionPatternIdentifiers.Pattern",
+                                                                             "ValuePatternIdentifiers.Pattern",
+                                                                             "ExpandCollapsePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern",
+                                                                             "ItemContainerPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_EditableTextBox",
+                                                            "name":  "Error name",
+                                                            "role":  "ControlType.Edit",
+                                                            "help":  "The name of the error. This name will be caught by the on block error handling.",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "ValuePatternIdentifiers.Pattern",
+                                                                             "ScrollPatternIdentifiers.Pattern",
+                                                                             "TextPatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "The name of the error. This name will be caught by the on block error handling.",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "The name of the error. This name will be caught by the on block error handling.",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "LabelTextArgumentTextBlock",
+                                                            "name":  "Error message:",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "EditableTextBox",
+                                                            "name":  "Error message",
+                                                            "role":  "ControlType.Edit",
+                                                            "help":  "The message of the error",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "ValuePatternIdentifiers.Pattern",
+                                                                             "ScrollPatternIdentifiers.Pattern",
+                                                                             "TextPatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "Text editor",
+                                                            "role":  "ControlType.Document",
+                                                            "help":  "The message of the error",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "ValuePatternIdentifiers.Pattern",
+                                                                             "ScrollPatternIdentifiers.Pattern",
+                                                                             "TextPatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "HelpButton",
+                                                            "name":  "The message of the error",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "The message of the error",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ActionDialogButtonSaveButton",
+                                                            "name":  "Save",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "Save",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ActionDialogButtonCloseButton",
+                                                            "name":  "Cancel",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "Cancel",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        }
+                                                    ]
+                                   },
+                        "cancelled":  true
+                    },
+                    {
+                        "automation_id":  "LanguageConstructs.Wait",
+                        "status":  "dialog_inspected",
+                        "reason":  null,
+                        "observed_at":  "2026-12-17T09:11:37.3312509Z",
+                        "dialog":  {
+                                       "name":  "Wait",
+                                       "id":  "DialogWindow",
+                                       "elements":  [
+                                                        {
+                                                            "id":  "DialogTitleHeading",
+                                                            "name":  "Wait",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_InfoButton",
+                                                            "name":  "Wait information",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "ExpandCollapsePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_MaxButton",
+                                                            "name":  "Maximize",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "Maximize",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_CloseButton",
+                                                            "name":  "Close window",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "Close",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_NotesPanel",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ActionNoteEditTextBox",
+                                                            "name":  "Add note",
+                                                            "role":  "ControlType.Edit",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "ValuePatternIdentifiers.Pattern",
+                                                                             "ScrollPatternIdentifiers.Pattern",
+                                                                             "TextPatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "LabelTextArgumentTextBlock",
+                                                            "name":  "Duration:",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "EditableTextBox",
+                                                            "name":  "Duration",
+                                                            "role":  "ControlType.Edit",
+                                                            "help":  "Time duration in seconds",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "ValuePatternIdentifiers.Pattern",
+                                                                             "ScrollPatternIdentifiers.Pattern",
+                                                                             "TextPatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "Text editor",
+                                                            "role":  "ControlType.Document",
+                                                            "help":  "Time duration in seconds",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "ValuePatternIdentifiers.Pattern",
+                                                                             "ScrollPatternIdentifiers.Pattern",
+                                                                             "TextPatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "HelpButton",
+                                                            "name":  "Time duration in seconds",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "Time duration in seconds",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ActionDialogButtonSaveButton",
+                                                            "name":  "Save",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "Save",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ActionDialogButtonCloseButton",
+                                                            "name":  "Cancel",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "Cancel",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Window",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "VariablePicker",
+                                                            "name":  "Variables",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "VariablePickerButtonDropDownButtonSelectVariable",
+                                                            "name":  "Select variable",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "Select variable",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "ExpandCollapsePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        }
+                                                    ]
+                                   },
+                        "cancelled":  true
+                    },
+                    {
+                        "automation_id":  "LanguageConstructs.GetLastError",
+                        "status":  "dialog_inspected",
+                        "reason":  null,
+                        "observed_at":  "2026-12-17T09:11:39.4912360Z",
+                        "dialog":  {
+                                       "name":  "Get last error",
+                                       "id":  "DialogWindow",
+                                       "elements":  [
+                                                        {
+                                                            "id":  "DialogTitleHeading",
+                                                            "name":  "Get last error",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_InfoButton",
+                                                            "name":  "Get last error information",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "ExpandCollapsePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_MaxButton",
+                                                            "name":  "Maximize",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "Maximize",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_CloseButton",
+                                                            "name":  "Close window",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "Close",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_NotesPanel",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ActionNoteEditTextBox",
+                                                            "name":  "Add note",
+                                                            "role":  "ControlType.Edit",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "ValuePatternIdentifiers.Pattern",
+                                                                             "ScrollPatternIdentifiers.Pattern",
+                                                                             "TextPatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "Store into:",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "EditableText",
+                                                            "name":  "Store into",
+                                                            "role":  "ControlType.Edit",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "ValuePatternIdentifiers.Pattern",
+                                                                             "ScrollPatternIdentifiers.Pattern",
+                                                                             "TextPatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ResetLabelToggleButton",
+                                                            "name":  "Clear error:",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ResetToggleButton",
+                                                            "name":  "Clear error:",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "After the error is stored in the variable, it\u0027s cleared so that next time the error is retrieved, it won\u0027t retrieve the same error value.",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "TogglePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "PART_DraggingThumb",
+                                                            "name":  "",
+                                                            "role":  "ControlType.Thumb",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "After the error is stored in the variable, it\u0027s cleared so that next time the error is retrieved, it won\u0027t retrieve the same error value.",
+                                                            "role":  "ControlType.Custom",
+                                                            "help":  "After the error is stored in the variable, it\u0027s cleared so that next time the error is retrieved, it won\u0027t retrieve the same error value.",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ActionDialogButtonSaveButton",
+                                                            "name":  "Save",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "Save",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "ActionDialogButtonCloseButton",
+                                                            "name":  "Cancel",
+                                                            "role":  "ControlType.Button",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "InvokePatternIdentifiers.Pattern",
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        },
+                                                        {
+                                                            "id":  "",
+                                                            "name":  "Cancel",
+                                                            "role":  "ControlType.Text",
+                                                            "help":  "",
+                                                            "enabled":  true,
+                                                            "patterns":  [
+                                                                             "SynchronizedInputPatternIdentifiers.Pattern"
+                                                                         ]
+                                                        }
+                                                    ]
+                                   },
+                        "cancelled":  true
+                    }
+                ]
+}

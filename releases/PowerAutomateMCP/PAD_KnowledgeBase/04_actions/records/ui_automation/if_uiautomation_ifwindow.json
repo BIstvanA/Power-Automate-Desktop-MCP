@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.91e34b01b99776fbb211",
+  "pad_automation_id": "If.UIAutomation.IfWindow",
+  "display_name": "If window",
+  "category_name": "UI automation",
+  "catalog_description": "This action marks the beginning of a conditional block of actions depending on whether a window is open or not or whether a window is the focused (foreground) window",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "If window",
+  "initially_visible_fields": [],
+  "initially_visible_boolean_options": [],
+  "output_variables": [],
+  "error_handling": [],
+  "selectors": {
+    "action_tree_automation_id": "If.UIAutomation.IfWindow",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch109_evidence.json"
+  ],
+  "observed_at": "2026-12-17T10:12:34.3524083Z",
+  "version_is_execution_requirement": false
+}

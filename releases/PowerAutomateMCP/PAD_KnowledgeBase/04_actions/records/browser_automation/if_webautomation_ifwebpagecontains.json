@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.8e4553d06af9011624f5",
+  "pad_automation_id": "If.WebAutomation.IfWebPageContains",
+  "display_name": "If web page contains",
+  "category_name": "Browser automation",
+  "catalog_description": "Mark the beginning of a conditional block of actions, depending on whether a specific piece of text or element exists in a web page",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "If web page contains",
+  "initially_visible_fields": [],
+  "initially_visible_boolean_options": [
+    {
+      "label": "Check UI element state:",
+      "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+      "description_or_help": "Check whether a specific UI element is enabled or disabled",
+      "default_value": null,
+      "required": null,
+      "verification_status": "observed_state_not_read"
+    }
+  ],
+  "output_variables": [],
+  "error_handling": [
+    {
+      "ui_automation_id": "ExceptionHandlingToggleButton",
+      "label": "On error",
+      "details_inspected": false
+    }
+  ],
+  "selectors": {
+    "action_tree_automation_id": "If.WebAutomation.IfWebPageContains",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch127_evidence.json"
+  ],
+  "observed_at": "2026-12-17T10:28:17.6824240Z",
+  "version_is_execution_requirement": false
+}

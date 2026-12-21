@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "078",
+  "category": "Active Directory",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.8d4ee8b121d90d35a148",
+      "pad_automation_id": "ActiveDirectory.ModifyGroup",
+      "name": "Modify group",
+      "status": "blocked",
+      "json_path": "04_actions/records/active_directory/activedirectory_modifygroup.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    },
+    {
+      "action_id": "pad.action.c63f2642e8b430ebcc1e",
+      "pad_automation_id": "ActiveDirectory.GetUserInfo",
+      "name": "Get user info",
+      "status": "blocked",
+      "json_path": "04_actions/records/active_directory/activedirectory_getuserinfo.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    },
+    {
+      "action_id": "pad.action.fec67b829539d8a5b5d7",
+      "pad_automation_id": "ActiveDirectory.UnlockUser",
+      "name": "Unlock user",
+      "status": "blocked",
+      "json_path": "04_actions/records/active_directory/activedirectory_unlockuser.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 0,
+  "blocked": 3,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

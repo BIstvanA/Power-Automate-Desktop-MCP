@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "037",
+  "category": "Windows services",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.2a2c70617bf2e7534afd",
+      "pad_automation_id": "Services.Stop",
+      "name": "Stop service",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/windows_services/services_stop.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.2dee9fe37435ad80156a",
+      "pad_automation_id": "Wait.Services.WaitForService",
+      "name": "Wait for service",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/windows_services/wait_services_waitforservice.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.8fc5dd95abd261ee5fc0",
+      "pad_automation_id": "Services.Pause",
+      "name": "Pause service",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/windows_services/services_pause.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": true
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 3,
+  "blocked": 0,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

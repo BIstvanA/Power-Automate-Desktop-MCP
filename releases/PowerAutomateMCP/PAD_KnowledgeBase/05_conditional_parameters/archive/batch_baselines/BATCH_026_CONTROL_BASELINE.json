@@ -1,0 +1,92 @@
+{
+  "phase": "05",
+  "batch": "026",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 3,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.72b90326753a1b6a2576",
+      "pad_automation_id": "UIAutomation.GetSelectedRadiobuttonInWindow",
+      "display_name": "Get selected radio button in window",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/uiautomation_getselectedradiobuttoninwindow.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Bring to front:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the window containing the UI element should be brought to the front during execution. If this option is disabled, the action will be executed in the background. Note that not all UI elements may be compatible with having the option disabled. Additionally, if execution of the action requires scrolling, disabling this option may not extract all elements.",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.29481e4bb09a79d84309",
+      "pad_automation_id": "UIAutomation.GetWindow",
+      "display_name": "Get window",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/uiautomation_getwindow.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Bring window to front:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to bring the window to the foreground automatically upon acquiring it",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.5053ac43d4986658c3df",
+      "pad_automation_id": "If.UIAutomation.IfImage",
+      "display_name": "If image",
+      "category_name": "UI automation",
+      "source_record": "04_actions/records/ui_automation/if_uiautomation_ifimage.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Find all images in the list:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Check whether all images on the list exist or don't exist",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historical observation",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "observed_version",
+    "observed_at",
+    "source",
+    "version_is_execution_requirement",
+    "records",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "observed_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version_is_execution_requirement": {
+      "const": false
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "title": "Captured UIA control",
+            "type": "object",
+            "required": [
+              "automation_id",
+              "ancestor_ids",
+              "control_type",
+              "name",
+              "patterns",
+              "verification_status",
+              "requires_runtime_unique_match"
+            ],
+            "properties": {
+              "automation_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ancestor_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "control_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "patterns": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "verification_status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requires_runtime_unique_match": {
+                "const": true
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "title": "Captured menu",
+            "type": "object",
+            "required": [
+              "menu",
+              "status",
+              "items"
+            ],
+            "properties": {
+              "menu": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "title": "Captured menu item",
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "automation_id",
+                    "accelerator_key",
+                    "access_key",
+                    "enabled"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "automation_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "accelerator_key": {
+                      "type": "string"
+                    },
+                    "access_key": {
+                      "type": "string"
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "operation": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

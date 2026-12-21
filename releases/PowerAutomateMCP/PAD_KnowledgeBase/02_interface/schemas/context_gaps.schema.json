@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Context gap observations",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "observed_at",
+    "observed_version",
+    "version_is_execution_requirement",
+    "source",
+    "records",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "observed_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version_is_execution_requirement": {
+      "const": false
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "title": "Context menu group",
+            "type": "object",
+            "required": [
+              "area",
+              "status",
+              "menu_count",
+              "items",
+              "trigger_automation_id",
+              "action_taken"
+            ],
+            "properties": {
+              "area": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "const": "inspected"
+              },
+              "menu_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "title": "Context menu item",
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "automation_id",
+                    "control_type",
+                    "enabled"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "automation_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "control_type": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "trigger_automation_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "action_taken": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "title": "Unresolved Settings record",
+            "type": "object",
+            "required": [
+              "area",
+              "status",
+              "probe",
+              "reason",
+              "interaction",
+              "requires_further_method"
+            ],
+            "properties": {
+              "area": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "const": "unresolved"
+              },
+              "probe": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "interaction": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requires_further_method": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

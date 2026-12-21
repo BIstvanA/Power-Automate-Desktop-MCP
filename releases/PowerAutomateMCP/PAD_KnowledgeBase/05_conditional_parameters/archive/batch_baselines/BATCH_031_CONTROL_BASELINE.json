@@ -1,0 +1,92 @@
+{
+  "phase": "05",
+  "batch": "031",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 3,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.793c99221fa0549b1748",
+      "pad_automation_id": "Word.WriteToWord",
+      "display_name": "Write to Word document",
+      "category_name": "Word",
+      "source_record": "04_actions/records/word/word_writetoword.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Append new line:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to append a new line at the start of the overall text to write to the document",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.c1c1e060ee8c0f1a5bd9",
+      "pad_automation_id": "XML.ExecuteXPathQuery",
+      "display_name": "Execute XPath expression",
+      "category_name": "XML",
+      "source_record": "04_actions/records/xml/xml_executexpathquery.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Get first value only:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to retrieve a single value (the first value only) or all the values that match the provided XPath expression",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.867d8d14a3b5ab4d6c91",
+      "pad_automation_id": "XML.WriteXmlToFile",
+      "display_name": "Write XML to file",
+      "category_name": "XML",
+      "source_record": "04_actions/records/xml/xml_writexmltofile.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Format XML:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to format the XML",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}

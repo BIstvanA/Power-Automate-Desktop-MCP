@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.669218f65d13c4487538",
+  "pad_automation_id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline_DiscardFileCheckOut",
+  "display_name": "Discard check out",
+  "category_name": "SharePoint",
+  "catalog_description": "If you check out a file and don’t make changes to it, or you make changes that you don’t want to keep, you can simply discard the checkout, rather than saving the file. If your organization tracks versions, a new version is created each time you check a file back into the library. By discarding the checkout, you can avoid making new versions when you haven’t made any changes to the file.",
+  "verification_status": "catalog_documented_configuration_uninspected",
+  "dialog_opened": false,
+  "dialog_cancelled": false,
+  "dialog_title": null,
+  "initially_visible_fields": [],
+  "initially_visible_boolean_options": [],
+  "output_variables": [],
+  "error_handling": [],
+  "selectors": {
+    "action_tree_automation_id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline_DiscardFileCheckOut",
+    "dialog_automation_id": null,
+    "cancel_button_automation_id": null,
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "No configuration fields, types, defaults, requiredness or execution behavior verified",
+    "SharePoint automatic sign-in/dialog inspection excluded by user instruction",
+    "No flow executed; catalog-only evidence is not dialog inspection"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_manifests/BATCHES_154_183_MANIFEST.json",
+    "04_actions/archive/batch_evidence/CLOUD_CONNECTOR_SAFE_FINALIZATION_163_183.json"
+  ],
+  "observed_at": "2026-12-17T10:50:09.695748+00:00",
+  "version_is_execution_requirement": false,
+  "inspection_exclusion": "cloud_connector_signin_risk"
+}

@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Semantic navigation",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "index_type",
+    "version_policy",
+    "runtime_validation_required",
+    "intents",
+    "keyword_to_intent_ids",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "index_type": {
+      "const": "semantic_interface_navigation"
+    },
+    "version_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime_validation_required": {
+      "const": true
+    },
+    "intents": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Navigation intent",
+        "type": "object",
+        "required": [
+          "intent_id",
+          "title",
+          "phrases",
+          "surface",
+          "status",
+          "historical_version_is_execution_requirement",
+          "steps",
+          "unresolved_controls",
+          "side_effect_policy"
+        ],
+        "properties": {
+          "intent_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "phrases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "surface": {
+            "enum": [
+              "console",
+              "designer"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "historical_version_is_execution_requirement": {
+            "const": false
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "title": "Navigation step",
+              "type": "object",
+              "required": [
+                "operation",
+                "target_automation_id",
+                "target_record_ids",
+                "expected_automation_id",
+                "expected_record_ids",
+                "runtime_resolution",
+                "execute_automatically"
+              ],
+              "properties": {
+                "operation": {
+                  "enum": [
+                    "select",
+                    "inspect",
+                    "invoke",
+                    "expand"
+                  ]
+                },
+                "target_automation_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "target_record_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "expected_automation_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "expected_record_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "runtime_resolution": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "execute_automatically": {
+                  "const": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "unresolved_controls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "side_effect_policy": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "keyword_to_intent_ids": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

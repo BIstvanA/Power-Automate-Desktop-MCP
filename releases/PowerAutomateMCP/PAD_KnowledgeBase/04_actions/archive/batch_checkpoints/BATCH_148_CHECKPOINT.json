@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "148",
+  "category": "AWS",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.83e51123e4fc95df803e",
+      "pad_automation_id": "AWS.RebootEC2Instance",
+      "name": "Reboot EC2 instance",
+      "status": "blocked",
+      "json_path": "04_actions/records/aws/aws_rebootec2instance.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    },
+    {
+      "action_id": "pad.action.8ff3d8a5fe5d2b163a06",
+      "pad_automation_id": "AWS.DescribeEC2Instance",
+      "name": "Describe instances",
+      "status": "blocked",
+      "json_path": "04_actions/records/aws/aws_describeec2instance.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    },
+    {
+      "action_id": "pad.action.a4924becbc9a581bcae8",
+      "pad_automation_id": "AWS.CreateSnapshot",
+      "name": "Create snapshot",
+      "status": "blocked",
+      "json_path": "04_actions/records/aws/aws_createsnapshot.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 0,
+  "blocked": 3,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}

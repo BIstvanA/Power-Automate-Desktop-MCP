@@ -1,0 +1,23 @@
+{
+  "name": "action-discovery",
+  "version": "0.1.0",
+  "description": "Searches all PAD catalogue records and ranks positive intent matches.",
+  "activation": [
+    "A task requires selecting PAD actions"
+  ],
+  "inputs": {
+    "request": "string",
+    "pad_version": "string?"
+  },
+  "outputs": {
+    "coverage": "object",
+    "candidates": "array"
+  },
+  "dependencies": [],
+  "required_tools": [],
+  "implementation": "python_runtime_handler",
+  "capability_status": "implemented_with_runtime_handler",
+  "limitations": [
+    "Lexical ranking is not semantic proof; candidates need inspection before configuration."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "status": "phase_02_interface_indexed_partial",
+  "records": [
+    {
+      "id": "pad.interface.catalog",
+      "type": "interface_catalog",
+      "path": "02_interface/INTERFACE_CATALOG.json",
+      "status": "historically_inspected",
+      "phase": "02",
+      "version_policy": "observed_versions_are_provenance"
+    },
+    {
+      "id": "pad.interface.semantic_navigation",
+      "type": "intent_index",
+      "path": "02_interface/SEMANTIC_NAVIGATION_INDEX.json",
+      "status": "routing_index_created_live_validation_required",
+      "phase": "02",
+      "version_policy": "observed_versions_are_provenance"
+    },
+    {
+      "id": "pad.interface.shortcuts",
+      "type": "shortcut_index",
+      "path": "02_interface/KEYBOARD_SHORTCUTS.json",
+      "status": "accelerators_observed_not_executed",
+      "phase": "02",
+      "version_policy": "observed_versions_are_provenance"
+    },
+    {
+      "id": "pad.interface.phase_02_validation",
+      "type": "validation_report",
+      "path": "02_interface/PHASE_02_VALIDATION_REPORT.json",
+      "status": "schema_validated_with_documented_gaps",
+      "phase": "02",
+      "version_policy": "runtime_validation_required"
+    },
+    {
+      "id": "pad.action.categories",
+      "type": "category_catalog",
+      "path": "03_actions/CATEGORY_CATALOG.json",
+      "status": "inspected_repeated_consistent",
+      "phase": "03",
+      "version_policy": "runtime_validation_required"
+    },
+    {
+      "id": "pad.action.catalog",
+      "type": "action_catalog",
+      "path": "03_actions/ACTION_CATALOG.json",
+      "status": "inspected_repeated_consistent",
+      "phase": "03",
+      "version_policy": "runtime_validation_required"
+    }
+  ]
+}

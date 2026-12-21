@@ -1,0 +1,92 @@
+{
+  "phase": "05",
+  "batch": "008",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 3,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.2f5f122656ff1af534a2",
+      "pad_automation_id": "Azure.AttachDisk",
+      "display_name": "Attach disk",
+      "category_name": "Azure",
+      "source_record": "04_actions/records/azure/azure_attachdisk.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Disk is managed:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the disk to attach is managed",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.e98327682850751c7a70",
+      "pad_automation_id": "WebAutomation.HoverOverElement",
+      "display_name": "Hover mouse over element on web page",
+      "category_name": "Browser automation",
+      "source_record": "04_actions/records/browser_automation/webautomation_hoveroverelement.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Move mouse to hover:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether to physically move the mouse cursor over the element in order to hover the UI element. A physical hover is required for cases where emulated hover doesn't perform the intentional action on the element. As this option requires the browser window to be focused, it will automatically bring it to the foreground.",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.8e4553d06af9011624f5",
+      "pad_automation_id": "If.WebAutomation.IfWebPageContains",
+      "display_name": "If web page contains",
+      "category_name": "Browser automation",
+      "source_record": "04_actions/records/browser_automation/if_webautomation_ifwebpagecontains.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Check UI element state:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Check whether a specific UI element is enabled or disabled",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}

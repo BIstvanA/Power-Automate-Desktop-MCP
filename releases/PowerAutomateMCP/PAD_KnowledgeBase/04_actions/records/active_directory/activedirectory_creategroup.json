@@ -1,0 +1,52 @@
+{
+    "schema_version":  "1.0",
+    "action_id":  "pad.action.3af43c68e12f21d6e13b",
+    "pad_automation_id":  "ActiveDirectory.CreateGroup",
+    "display_name":  "Create group",
+    "category_name":  "Active Directory",
+    "catalog_description":  "Creates a group in the Active Directory",
+    "verification_status":  "catalog_documented_configuration_uninspected",
+    "dialog_opened":  false,
+    "dialog_cancelled":  false,
+    "dialog_title":  null,
+    "initially_visible_fields":  [
+
+                                 ],
+    "initially_visible_boolean_options":  [
+
+                                          ],
+    "output_variables":  [
+
+                         ],
+    "error_handling":  [
+
+                       ],
+    "selectors":  {
+                      "action_tree_automation_id":  "ActiveDirectory.CreateGroup",
+                      "dialog_automation_id":  null,
+                      "cancel_button_automation_id":  null,
+                      "require_unique_runtime_match":  true
+                  },
+    "dependencies":  null,
+    "configuration_requirements":  null,
+    "limitations":  [
+                        "Catalog discovery verified; no action-specific configuration inspection evidence exists",
+                        "Do not infer fields, defaults, requiredness, dependencies or runtime behavior",
+                        "No action saved or executed"
+                    ],
+    "evidence":  [
+                     "03_actions/ACTION_CATALOG.json",
+                     "04_actions/archive/batch_evidence/EVIDENCE_MISMATCH_CORRECTION_8.json"
+                 ],
+    "observed_at":  "2026-12-17T09:54:29.8949489Z",
+    "version_is_execution_requirement":  false,
+    "evidence_correction":  {
+                                "reason":  "No matching action result found in any phase04 batch evidence file; earlier batch reference was assigned incorrectly",
+                                "previous_evidence":  [
+                                                          "03_actions/ACTION_CATALOG.json",
+                                                          "04_actions/archive/batch_evidence/phase04_batch079_evidence.json"
+                                                      ],
+                                "configuration_inspected":  false,
+                                "corrected_at_utc":  "2026-12-17T10:02:21.9388473Z"
+                            }
+}

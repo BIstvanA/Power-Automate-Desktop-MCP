@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historical console home",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "scope",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Console home control",
+        "type": "object",
+        "required": [
+          "id",
+          "automation_id",
+          "control_type",
+          "ancestor_ids",
+          "supported_patterns",
+          "status",
+          "pad_version",
+          "interaction_tested"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "automation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "control_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ancestor_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "supported_patterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pad_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interaction_tested": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

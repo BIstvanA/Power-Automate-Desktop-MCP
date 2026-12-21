@@ -1,0 +1,38 @@
+﻿{
+    "schema_version":  "1.0",
+    "phase":  "04",
+    "kind":  "read_only_structural_action_recheck",
+    "rechecked_at":  "2026-12-17T09:43:50.9199661Z",
+    "sandbox":  "PAD_KB_TEST_SANDBOX",
+    "sandbox_rows":  0,
+    "method":  "Live UIA read-only inspection plus historical action catalog and batch evidence",
+    "actions":  [
+                    {
+                        "id":  "LanguageConstructs.CaseDefault",
+                        "name":  "Default case",
+                        "status":  "blocked",
+                        "finding":  "Previously inserted directly into sandbox; no configuration dialog; do not retry double click"
+                    },
+                    {
+                        "id":  "LanguageConstructs.Else",
+                        "name":  "Else",
+                        "status":  "blocked",
+                        "finding":  "Previously inserted directly into sandbox; no configuration dialog; do not retry double click"
+                    },
+                    {
+                        "id":  "LanguageConstructs.Break",
+                        "name":  "Exit loop",
+                        "status":  "catalog_documented_configuration_uninspected",
+                        "finding":  "Cataloged structural action; configuration not inspected; do not risk insertion"
+                    },
+                    {
+                        "id":  "LanguageConstructs.Continue",
+                        "name":  "Next loop",
+                        "status":  "catalog_documented_configuration_uninspected",
+                        "finding":  "Cataloged structural action; configuration not inspected; do not risk insertion"
+                    }
+                ],
+    "live_tree_note":  "All four UIA IDs returned zero matches in currently expanded descendant tree; this is inconclusive due to tree virtualization/collapsed categories",
+    "action_execution":  "none",
+    "changes":  "No flow edits; no status upgrades without new evidence"
+}

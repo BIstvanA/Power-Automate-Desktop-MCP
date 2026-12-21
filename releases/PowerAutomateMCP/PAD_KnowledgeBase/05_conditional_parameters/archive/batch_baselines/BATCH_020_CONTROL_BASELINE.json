@@ -1,0 +1,92 @@
+{
+  "phase": "05",
+  "batch": "020",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 3,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.de82f0a9a28f93f5f5f1",
+      "pad_automation_id": "Scripting.RunPowershellScript",
+      "display_name": "Run PowerShell script",
+      "category_name": "Scripting",
+      "source_record": "04_actions/records/scripting/scripting_runpowershellscript.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Fail after timeout:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the Powershell script will run indefinitely or fail after a set period of time",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.91e05f9fea740cca7093",
+      "pad_automation_id": "Scripting.RunVBScript",
+      "display_name": "Run VBScript",
+      "category_name": "Scripting",
+      "source_record": "04_actions/records/scripting/scripting_runvbscript.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Fail after timeout:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specify whether the VBScript script will run indefinitely or fail after a set period of time",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.1d6f1dbb18bd6bd996f5",
+      "pad_automation_id": "If.System.IfProcess",
+      "display_name": "If process",
+      "category_name": "System",
+      "source_record": "04_actions/records/system/if_system_ifprocess.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "From User:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Determine whether the process runs under a specific user or not",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}

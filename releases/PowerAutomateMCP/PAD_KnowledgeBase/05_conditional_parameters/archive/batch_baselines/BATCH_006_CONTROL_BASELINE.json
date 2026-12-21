@@ -1,0 +1,114 @@
+{
+  "phase": "05",
+  "batch": "006",
+  "generated_at": "2026-12-17T11:06:30.460660+00:00",
+  "status": "baseline_documented_interactive_conditional_inspection_pending",
+  "action_count": 3,
+  "initial_controls_count": 5,
+  "verified_conditional_transitions": 0,
+  "evidence_basis": "04_actions/records; existing Phase 04 observations only",
+  "pad_dialogs_opened_in_this_batch": 0,
+  "pad_actions_executed": 0,
+  "actions": [
+    {
+      "action_id": "pad.action.ffd83b5f6a983788a513",
+      "pad_automation_id": "Outlook.RetrieveEmailMessages",
+      "display_name": "Retrieve email messages from Outlook",
+      "category_name": "Outlook",
+      "source_record": "04_actions/records/outlook/outlook_retrieveemailmessages.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Mark as read:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to mark as read all the unread messages retrieved",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Read body as HTML:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to read the message body as HTML",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.d4982ab884a425710558",
+      "pad_automation_id": "Outlook.SendEmailThroughOutlook",
+      "display_name": "Send email message through Outlook",
+      "category_name": "Outlook",
+      "source_record": "04_actions/records/outlook/outlook_sendemailthroughoutlook.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Body is HTML:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to interpret the body of the email as HTML coding",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        },
+        {
+          "control_kind": "boolean",
+          "label": "Save as draft:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Saves the email in the drafts folder instead of sending it",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    },
+    {
+      "action_id": "pad.action.c9b5a98e15516a831cca",
+      "pad_automation_id": "AWS.CreateEc2Session",
+      "display_name": "Create EC2 session",
+      "category_name": "AWS",
+      "source_record": "04_actions/records/aws/aws_createec2session.json",
+      "observed_initial_controls": [
+        {
+          "control_kind": "boolean",
+          "label": "Access keys:",
+          "ui_automation_id": "BooleanArgumentTemplateToggleButton",
+          "description_or_help": "Specifies whether to use access key ID and secret access key in order to create the EC2 session",
+          "initial_control_observed_in_phase04": true,
+          "current_value": null,
+          "dependent_fields": null,
+          "conditional_behavior": "not_inspected",
+          "verified_state_transitions": []
+        }
+      ],
+      "conditional_states": [],
+      "verification_status": "baseline_documented_conditional_states_unverified",
+      "limitations": [
+        "Initial controls are sourced from Phase 04; no option changes or dependent fields inspected in Phase 05.",
+        "Unknown values are null, not inferred empty or false."
+      ]
+    }
+  ]
+}

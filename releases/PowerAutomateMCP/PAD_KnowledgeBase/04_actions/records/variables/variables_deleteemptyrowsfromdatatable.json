@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "action_id": "pad.action.94bc15fcfcdd22149dc9",
+  "pad_automation_id": "Variables.DeleteEmptyRowsFromDataTable",
+  "display_name": "Delete empty rows from data table",
+  "category_name": "Variables",
+  "catalog_description": "Deletes the rows of the data table that have all of their cells empty",
+  "verification_status": "partially_documented",
+  "dialog_opened": true,
+  "dialog_cancelled": true,
+  "dialog_title": "Delete empty rows from data table",
+  "initially_visible_fields": [
+    {
+      "label": "Data table",
+      "ui_automation_id": "EditableTextBox",
+      "control_type": "ControlType.Edit",
+      "description_or_help": "The data table variable to work with. This variable must have been previously specified by an action that produces a data table variable",
+      "direction": "input",
+      "data_type": null,
+      "default_value": null,
+      "required": null,
+      "visible_initially": true,
+      "verification_status": "control_observed_type_default_required_unknown"
+    }
+  ],
+  "initially_visible_boolean_options": [],
+  "output_variables": [],
+  "error_handling": [],
+  "selectors": {
+    "action_tree_automation_id": "Variables.DeleteEmptyRowsFromDataTable",
+    "dialog_automation_id": "DialogWindow",
+    "cancel_button_automation_id": "ActionDialogButtonCloseButton",
+    "require_unique_runtime_match": true
+  },
+  "dependencies": null,
+  "configuration_requirements": null,
+  "limitations": [
+    "Data types, requiredness and default values were not independently read from the initial UIA tree",
+    "Only initially visible controls inspected; no advanced panels or errors expanded",
+    "No action saved or executed; behavior unverified"
+  ],
+  "evidence": [
+    "03_actions/ACTION_CATALOG.json",
+    "04_actions/archive/batch_evidence/phase04_batch005_evidence.json"
+  ],
+  "observed_at": "2026-12-17T08:59:14.4688923Z",
+  "version_is_execution_requirement": false
+}

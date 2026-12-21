@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "phase": "04",
+  "batch": "077",
+  "category": "Active Directory",
+  "actions_in_batch": 3,
+  "records": [
+    {
+      "action_id": "pad.action.610827904328cd7dc212",
+      "pad_automation_id": "ActiveDirectory.GetGroupMembers",
+      "name": "Get group members",
+      "status": "blocked",
+      "json_path": "04_actions/records/active_directory/activedirectory_getgroupmembers.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    },
+    {
+      "action_id": "pad.action.6df9e47ab1cb5ed5e942",
+      "pad_automation_id": "ActiveDirectory.ConnectToServer",
+      "name": "Connect to server",
+      "status": "partially_documented",
+      "json_path": "04_actions/records/active_directory/activedirectory_connecttoserver.json",
+      "fields": 2,
+      "toggles": 1,
+      "dialog_cancelled": true
+    },
+    {
+      "action_id": "pad.action.7dc222f065f9d295e27e",
+      "pad_automation_id": "ActiveDirectory.DeleteObject",
+      "name": "Delete object",
+      "status": "blocked",
+      "json_path": "04_actions/records/active_directory/activedirectory_deleteobject.json",
+      "fields": 0,
+      "toggles": 0,
+      "dialog_cancelled": false
+    }
+  ],
+  "completed": 0,
+  "partially_documented": 1,
+  "blocked": 2,
+  "action_execution": "none",
+  "production_flows_modified": false,
+  "next_action": "Continue next catalog actions in authorized batches"
+}
