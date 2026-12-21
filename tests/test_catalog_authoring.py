@@ -11,7 +11,7 @@ def test_catalog_coverage():
     pages = [inventory(kb, i, 100) for i in range(0, 619, 100)]
     rows = [a for page in pages for a in page["actions"]]
     assert len(rows) == len({a["action_id"] for a in rows}) == 619
-    assert pages[0]["routes"] == dict(semantic=63, native_draft=345,
+    assert pages[0]["routes"] == dict(semantic=93, native_draft=315,
                                      manual=162, inspection_required=49)
 
 

@@ -69,7 +69,7 @@ Offline coverage and mocked dispatch do not establish live behavior or execution
 | Native library navigation | Passive listing does not focus or alter controls; confirmed category scanning is separate from flow writes and never inserts actions |
 | Resumable structured plans | Same-session exact parameter prefix only; current process and complete visible inventory required; appends only remaining steps and never runs |
 | Full-catalog action intent resolution | Implemented for the bundled 619 indexed action records via `pad_resolve_actions`; ranked lexical discovery only, not execution authority |
-| All action parameter schemas and autonomous arbitrary action authoring | 63 registry adapters; 58 non-live-verified entries pending native Windows evidence |
+| All action parameter schemas and autonomous arbitrary action authoring | 93 registry adapters; 88 non-live-verified entries pending native Windows evidence |
 | Complex blocks, selector capture, subflows, native backup/restore, publish/import/export | Unsupported as semantic adapters |
 | Durable execution IDs/logs/debugging | Unsupported |
 
@@ -145,6 +145,15 @@ Unsupported supplied parameters and unmapped native controls fail before
 mutation. Launch Excel and Close Excel do not execute actions during authoring.
 No Phase 2 action is counted as native-, save/reopen- or runtime-verified.
 See [Phase 2 adapter coverage](PHASE2_STRUCTURED_ADAPTERS.md).
+
+## Phase 3 structured adapter expansion
+
+The authoritative structured registry now contains 93 entries: 33 preserved
+Phase 1 entries, 30 Phase 2 entries and 30 additional Phase 3 entries from the
+bundled catalog. Phase 3 covers text, variables, file conversion, folder and
+clipboard actions. Native compatibility remains pending for every Phase 3
+entry until disposable Windows dialog and commit evidence is independently
+observed. See [Phase 3 adapter coverage](PHASE3_STRUCTURED_ADAPTERS.md).
 
 ## 2026-12 native authoring reliability update
 

@@ -25,6 +25,16 @@ PHASE2_ACTION_NAMES = {
     "Get subfolders in folder",
 }
 
+PHASE3_ACTION_NAMES = {
+    "Append line to text", "Create HTML content", "Create random text", "Crop text",
+    "Escape text for regular expression", "Join text", "Pad text", "Recognize entities in text", "Reverse text",
+    "Clear data table", "Clear list", "Decrease variable", "Filter list", "Merge lists",
+    "Remove item from list", "Reverse list", "Shuffle list", "Sort list", "Truncate number",
+    "Convert Base64 to file", "Convert binary data to file", "Convert file to Base64", "Convert file to binary data",
+    "Copy folder", "Empty folder", "Get special folder", "Rename folder",
+    "Clear clipboard contents", "Get clipboard text", "Set clipboard text",
+}
+
 # Observed in the running PAD designer. Defaults are native, not guessed.
 ADAPTERS = {
     "Set variable": ("Variables", "LanguageConstructs.Assign", {
@@ -137,6 +147,56 @@ ADAPTERS.update({
         "parent_folder": ("EditableTextBox", "Folder"), "folder_filter": ("EditableTextBox", "Folder filter")}),
 })
 
+ADAPTERS.update({
+    "Append line to text": ("Text", "Text.AppendLine", {
+        "text": ("EditableTextBox", "Original text"), "line": ("EditableTextBox", "Line to append")}),
+    "Create HTML content": ("Text", "Text.CreateHTMLContent", {}),
+    "Create random text": ("Text", "Text.Random", {
+        "minimum_length": ("EditableTextBox", "Minimum length"), "maximum_length": ("EditableTextBox", "Maximum length")}),
+    "Crop text": ("Text", "Text.CropText", {
+        "text": ("EditableTextBox", "Original text"),
+        "end_text": ("EditableTextBox", "End flag")}),
+    "Escape text for regular expression": ("Text", "Text.EscapeForRegularExpression", {
+        "text": ("EditableTextBox", "Text to escape")}),
+    "Join text": ("Text", "Text.JoinText", {"list": ("EditableTextBox", "Specify the list to join")}),
+    "Pad text": ("Text", "Text.Pad", {
+        "text": ("EditableTextBox", "Text to pad"), "padding_text": ("EditableTextBox", "Text for padding"),
+        "total_length": ("EditableTextBox", "Total length")}),
+    "Recognize entities in text": ("Text", "Text.RecognizeEntitiesInText", {
+        "text": ("EditableTextBox", "Text to recognize from")}),
+    "Reverse text": ("Text", "Text.Reverse", {"text": ("EditableTextBox", "Text to reverse")}),
+    "Clear data table": ("Variables", "Variables.ClearDataTable", {
+        "data_table": ("EditableTextBox", "Data table")}),
+    "Clear list": ("Variables", "Variables.ClearList", {"list": ("EditableTextBox", "List to clear")}),
+    "Decrease variable": ("Variables", "Variables.DecreaseVariable", {
+        "variable": ("EditableTextBox", "Variable name"), "decrement": ("EditableTextBox", "Decrease by")}),
+    "Filter list": ("Variables", "Variables.FilterList", {
+        "list": ("EditableTextBox", "List to filter")}),
+    "Merge lists": ("Variables", "Variables.MergeLists", {
+        "first_list": ("EditableTextBox", "First list"), "second_list": ("EditableTextBox", "Second list")}),
+    "Remove item from list": ("Variables", "Variables.RemoveItemFromList", {
+        "list": ("EditableTextBox", "From list"), "index": ("EditableTextBox", "At index")}),
+    "Reverse list": ("Variables", "Variables.ReverseList", {"list": ("EditableTextBox", "List to reverse")}),
+    "Shuffle list": ("Variables", "Variables.ShuffleList", {"list": ("EditableTextBox", "List to shuffle")}),
+    "Sort list": ("Variables", "Variables.SortList", {"list": ("EditableTextBox", "List to sort")}),
+    "Truncate number": ("Variables", "Variables.TruncateNumber", {"number": ("EditableTextBox", "Number to truncate")}),
+    "Convert Base64 to file": ("File", "File.ConvertFromBase64", {
+        "base64_text": ("EditableTextBox", "Base64 encoded text"), "file_path": ("EditableTextBox", "File path")}),
+    "Convert binary data to file": ("File", "File.ConvertFromBinary", {
+        "file_path": ("EditableTextBox", "File path")}),
+    "Convert file to Base64": ("File", "File.ConvertToBase64", {"file_path": ("EditableTextBox", "File path")}),
+    "Convert file to binary data": ("File", "File.ConvertToBinary", {"file_path": ("EditableTextBox", "File path")}),
+    "Copy folder": ("Folder", "Folder.Copy", {
+        "source_folder": ("EditableTextBox", "Folder to copy"), "destination_folder": ("EditableTextBox", "Destination folder")}),
+    "Empty folder": ("Folder", "Folder.Empty", {"folder": ("EditableTextBox", "Folder to empty")}),
+    "Get special folder": ("Folder", "Folder.GetSpecialFolder", {}),
+    "Rename folder": ("Folder", "Folder.Rename", {
+        "folder": ("EditableTextBox", "Folder to rename"), "new_name": ("EditableTextBox", "New folder name")}),
+    "Clear clipboard contents": ("Clipboard", "Clipboard.Clear", {}),
+    "Get clipboard text": ("Clipboard", "Clipboard.GetText", {}),
+    "Set clipboard text": ("Clipboard", "Clipboard.SetText", {"text": ("EditableTextBox", "Clipboard text")}),
+})
+
 ADAPTER_MATURITY = {
     "Set variable": "native_verified",
     "Wait": "native_verified",
@@ -219,6 +279,39 @@ ACTION_IDS.update({
     "Get subfolders in folder": "pad.action.63dcef5956794a195999",
 })
 
+ACTION_IDS.update({
+    "Append line to text": "pad.action.fbba7044d5b86cfb9a74",
+    "Create HTML content": "pad.action.03ef5ed604f71cc734d8",
+    "Create random text": "pad.action.afa19538557218bc2f64",
+    "Crop text": "pad.action.e9fead36cd3ae817cbb9",
+    "Escape text for regular expression": "pad.action.6ca08b27b257afb60b7f",
+    "Join text": "pad.action.f569972c1a6013973433",
+    "Pad text": "pad.action.db51d362dace6ac08768",
+    "Recognize entities in text": "pad.action.fc7d95455d777bcb56b4",
+    "Reverse text": "pad.action.30610a9597f5861fcda4",
+    "Clear data table": "pad.action.c07b5b0a8ea81eb5969f",
+    "Clear list": "pad.action.ed2198b84dd0991f7e74",
+    "Decrease variable": "pad.action.f5d5209d766464439aaa",
+    "Filter list": "pad.action.839c9961fb69e28b9374",
+    "Merge lists": "pad.action.61c7c994c322b786d351",
+    "Remove item from list": "pad.action.671bb0515e985811e218",
+    "Reverse list": "pad.action.eff2ef782e30daf854b0",
+    "Shuffle list": "pad.action.125b003ece9b53edc090",
+    "Sort list": "pad.action.0acca1672fd0f771374a",
+    "Truncate number": "pad.action.978312d4038561b20078",
+    "Convert Base64 to file": "pad.action.9b613babb8b46cc872dc",
+    "Convert binary data to file": "pad.action.b3185bea1826da1d4ac7",
+    "Convert file to Base64": "pad.action.5c200b8126aa5e4dbd39",
+    "Convert file to binary data": "pad.action.a4dfdbb0676aa05f5b6c",
+    "Copy folder": "pad.action.8e19a12f413a21fc7192",
+    "Empty folder": "pad.action.9d7f115afb84219e4146",
+    "Get special folder": "pad.action.dc6d7ed5d773ed042383",
+    "Rename folder": "pad.action.64dbd2c379f0afa5e268",
+    "Clear clipboard contents": "pad.action.3b3841f2111011d7255e",
+    "Get clipboard text": "pad.action.22fa28319142de78a6be",
+    "Set clipboard text": "pad.action.a8be12710689b7b00209",
+})
+
 def valid_flow_name(name):
     return 1 <= len(name) <= 80 and name == name.strip() and name.isprintable()
 
@@ -299,6 +392,40 @@ ACTION_SCHEMAS.update({
     "Get subfolders in folder": ({"parent_folder"}, {"folder_filter", "include_subfolders", "access_denied_behavior", "output_variable"}),
 })
 
+ACTION_SCHEMAS.update({
+    "Append line to text": ({"text", "line"}, {"output_variable"}),
+    "Create HTML content": (set(), {"output_variable"}),
+    "Create random text": ({"minimum_length", "maximum_length"}, {
+        "use_uppercase", "use_lowercase", "use_digits", "use_symbols", "output_variable"}),
+    "Crop text": ({"text", "end_text"}, {"ignore_case", "output_variable"}),
+    "Escape text for regular expression": ({"text"}, {"output_variable"}),
+    "Join text": ({"list"}, {"separator", "output_variable"}),
+    "Pad text": ({"text", "padding_text", "total_length"}, {"output_variable"}),
+    "Recognize entities in text": ({"text"}, {"output_variable"}),
+    "Reverse text": ({"text"}, {"output_variable"}),
+    "Clear data table": ({"data_table"}, set()),
+    "Clear list": ({"list"}, set()),
+    "Decrease variable": ({"variable", "decrement"}, set()),
+    "Filter list": ({"list"}, {"ignore_case", "output_variable"}),
+    "Merge lists": ({"first_list", "second_list"}, {"output_variable"}),
+    "Remove item from list": ({"list", "index"}, set()),
+    "Reverse list": ({"list"}, set()),
+    "Shuffle list": ({"list"}, set()),
+    "Sort list": ({"list"}, {"sort_by_properties"}),
+    "Truncate number": ({"number"}, {"output_variable"}),
+    "Convert Base64 to file": ({"base64_text", "file_path"}, set()),
+    "Convert binary data to file": ({"file_path"}, set()),
+    "Convert file to Base64": ({"file_path"}, {"output_variable"}),
+    "Convert file to binary data": ({"file_path"}, {"output_variable"}),
+    "Copy folder": ({"source_folder", "destination_folder"}, {"output_variable"}),
+    "Empty folder": ({"folder"}, set()),
+    "Get special folder": (set(), {"special_folder", "output_variable"}),
+    "Rename folder": ({"folder", "new_name"}, {"output_variable"}),
+    "Clear clipboard contents": (set(), set()),
+    "Get clipboard text": (set(), {"output_variable"}),
+    "Set clipboard text": ({"text"}, set()),
+})
+
 class ActionSpec(StrictModel):
     action: str
     parameters: dict[str, Annotated[str, Field(max_length=16384)]] = Field(default_factory=dict)
@@ -324,9 +451,14 @@ class ActionSpec(StrictModel):
             a,b = self.parameters["minimum"],self.parameters["maximum"]
             if not a.isdigit() or not b.isdigit() or not 0 <= int(a) < int(b) <= 1000000:
                 raise ValueError("Require 0 <= minimum < maximum <= 1000000.")
+        if self.action == "Create random text":
+            a,b = self.parameters["minimum_length"],self.parameters["maximum_length"]
+            if not a.isdigit() or not b.isdigit() or not 0 <= int(a) <= int(b) <= 1000:
+                raise ValueError("Random text length range must be 0 <= minimum <= maximum <= 1000.")
         toggle_names = {
             "include_subfolders", "keep_extension", "append", "append_newline",
-            "use_regular_expression",
+            "use_regular_expression", "use_uppercase", "use_lowercase", "use_digits",
+            "use_symbols", "ignore_case", "sort_by_properties",
         }
         for key in toggle_names & keys:
             if self.parameters[key].casefold() not in {"on", "off", "true", "false", "yes", "no"}:
@@ -419,7 +551,9 @@ class ActionSpec(StrictModel):
             if not (value.isdigit() or value.casefold() in {"first", "last", "top", "bottom", "end"}
                     or re.fullmatch(r"%[^%\r\n]+%", value)):
                 raise ValueError("row_position must be a numeric index or PAD expression.")
-        for key in {"start_position", "length", "row_index", "decimal_places"} & keys:
+        for key in {"start_position", "length", "row_index", "decimal_places",
+                    "minimum_length", "maximum_length", "total_length", "index",
+                    "decrement"} & keys:
             value = self.parameters[key]
             if not (value.isdigit() or re.fullmatch(r"%[^%\r\n]+%", value)):
                 raise ValueError(f"{key} must be a non-negative number or PAD expression.")
@@ -1175,7 +1309,7 @@ class Authoring:
         started=time.monotonic()
         root,meta,name=self._designer(hwnd)
         self._policy(name)
-        if spec.action in PHASE2_ACTION_NAMES:
+        if spec.action in PHASE2_ACTION_NAMES or spec.action in PHASE3_ACTION_NAMES:
             mapped=set(ADAPTERS[spec.action][2])
             generic_outputs={
                 "output_variable", "output_position", "output_matched_text",
@@ -1184,7 +1318,8 @@ class Authoring:
             toggle_params={
                 "visible", "include_subfolders", "ignore_case",
                 "use_regular_expression", "first_occurrence_only", "use_thousands_separator",
-                "match_case",
+                "match_case", "use_uppercase", "use_lowercase", "use_digits", "use_symbols",
+                "sort_by_properties",
             }
             unsupported=set(spec.parameters)-mapped-generic_outputs-toggle_params
             if unsupported:
@@ -1240,7 +1375,8 @@ class Authoring:
         item=one(root,"TreeItem",aid,spec.action)
         self._click(root,item,double=True)
         no_dialog = spec.action in {"Else", "Next loop", "Exit loop", "Stop flow",
-                                    "Label", "Go to", "On block error", "Get last error"}
+                                    "Label", "Go to", "On block error", "Get last error",
+                                    "Clear clipboard contents"}
         dialog = None
         if no_dialog:
             for key in ("name", "target_label", "output_variable", "output_error_variable"):
@@ -1263,6 +1399,11 @@ class Authoring:
                 "first_occurrence_only":"First occurrence only:",
                 "use_thousands_separator":"Use thousands separator:",
                 "match_case":"Match case:",
+                "use_uppercase":"Use uppercase letters (A-Z):",
+                "use_lowercase":"Use lowercase letters (a-z):",
+                "use_digits":"Use digits (0-9):",
+                "use_symbols":"Use symbols ( , . < > ? ! + - _ # $ ^ ):",
+                "sort_by_properties":"Sort by list item's properties:",
             }
             for key,label in toggle_labels.items():
                 if key in spec.parameters:
