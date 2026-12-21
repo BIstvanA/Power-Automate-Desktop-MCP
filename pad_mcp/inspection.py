@@ -2,7 +2,7 @@
 
 GROUPS = {
     "execution": "run_flow stop_flow restore_execution_eligibility",
-    "designer_change": ("apply_ui_change reopen_flow create_flow add_action save_flow verify_saved_draft "
+    "designer_change": ("apply_ui_change reopen_flow create_flow add_action batch_add_actions save_flow verify_saved_draft "
                         "create_flow_from_spec intelligence_author_flow author_catalog_action begin_discovered_action commit_discovered_action "
                         "cancel_discovered_action"),
     "ui_navigation": "list_native_categories scan_action_library scan_native_action_batch show_my_flows",

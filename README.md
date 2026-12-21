@@ -78,22 +78,22 @@ The catalog includes native actions and connector records. Each record has an
 authoring route based on the evidence available for that action.
 
 Call `pad_list_authoring_actions(include_catalog=true, offset=0, limit=20)` to
-page through the registry. The default call lists the five semantic adapters.
+page through the registry. The default call lists the 33 structured semantic adapters.
 
 | Route | Records | How to use it |
 |---|---:|---|
-| Semantic | 5 | Use the structured adapter and its parameter checks. |
-| Native draft | 396 | Inspect the live dialog. 295 candidates have at least one uniquely labeled, supported input. |
-| Inspection required | 55 | Resolve missing dialog evidence before configuration. |
-| Manual | 163 | Blocked records or connectors requiring manual handling. |
+| Semantic | 33 | Use `pad_add_action`; 28 entries have offline schemas and native verification pending. |
+| Native draft | 375 | Inspect the live dialog. |
+| Inspection required | 49 | Resolve missing dialog evidence before configuration. |
+| Manual | 162 | Blocked records or connectors requiring manual handling. |
 
 These routes describe available authoring paths. Required fields, defaults and
 conditional behavior remain unknown wherever the observations lack evidence.
 
-The five structured adapters are **Set variable**, **Wait**, **Get current date
-and time**, **Generate random number** and **Display message**. For other
-actions, use the catalog and live dialog tools to determine which fields can
-be configured in a supervised draft.
+The structured registry contains **33** actions: the five preserved live-tested
+adapters plus 28 Phase 1 catalog-resolved adapters. Native Windows evidence is
+pending for the additions. Use `pad_author_catalog_action` as the supervised
+fallback for unsupported or insufficiently evidenced mappings.
 
 ### Find and inspect an action
 

@@ -17,6 +17,14 @@ in approved disposable flows. Keep unsupported schema versions fail-closed.
 5. Keep discovered-action execution disabled until the semantics and safety of the exact actions are verified. No credential entry or undocumented PAD storage edits.
 6. Extend native and version-specific integration tests; keep scan requests bounded and explicitly confirmed. Preserve read-only defaults, scope and independent execution opt-in.
 
+## Phase 1 structured adapter expansion
+
+The source registry now exposes 33 structured action adapters through `pad_add_action`
+and `pad_list_authoring_actions`. The five existing live-tested adapters are preserved.
+The 28 additions use exact catalog IDs and shared schemas, but native Windows
+verification remains pending. `pad_author_catalog_action` remains the supervised
+fallback for unsupported and insufficiently evidenced native mappings.
+
 
 
 ## PAD Intelligence priorities

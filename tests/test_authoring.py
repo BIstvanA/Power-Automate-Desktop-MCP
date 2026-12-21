@@ -79,7 +79,7 @@ def test_recursive_native_scan():
     assert nested.iface_expand_collapse.CurrentExpandCollapseState==0
     items=library.search("list")["entries"]
     assert len(items)==1 and items[0]["category_path"]==["Variables","Nested"]
-    assert not items[0]["semantic_adapter"]
+    assert items[0]["semantic_adapter"]
 
 def test_mcp_tools_registered():
     import server
@@ -87,7 +87,7 @@ def test_mcp_tools_registered():
     names={x.name for x in tools}
     required={"pad_create_flow_from_spec","pad_run_flow","pad_get_execution_status","pad_read_test_outputs",
               "pad_list_native_categories","pad_scan_action_library","pad_scan_native_action_batch",
-              "pad_search_native_actions","pad_begin_discovered_action","pad_commit_discovered_action",
+              "pad_search_native_actions","pad_batch_add_actions","pad_begin_discovered_action","pad_commit_discovered_action",
               "pad_cancel_discovered_action"}
     assert required<=names
 
