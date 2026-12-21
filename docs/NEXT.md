@@ -34,6 +34,13 @@ preflight are implemented; native dialog mappings without local evidence reject
 before mutation. Execution and Windows validation remain separate authorization
 gates.
 
+## Phase 3 structured adapter expansion
+
+The source registry now contains 93 entries. Phase 3 adds 30 additional
+catalog/native identities and typed schemas across text, variables, file
+conversion, folder and clipboard actions. Native compatibility and runtime
+verification remain pending.
+
 
 
 ## PAD Intelligence priorities
