@@ -19,11 +19,20 @@ in approved disposable flows. Keep unsupported schema versions fail-closed.
 
 ## Phase 1 structured adapter expansion
 
-The source registry now exposes 33 structured action adapters through `pad_add_action`
+The source registry preserves 33 structured action adapters through `pad_add_action`
 and `pad_list_authoring_actions`. The five existing live-tested adapters are preserved.
 The 28 additions use exact catalog IDs and shared schemas, but native Windows
 verification remains pending. `pad_author_catalog_action` remains the supervised
 fallback for unsupported and insufficiently evidenced native mappings.
+
+## Phase 2 structured adapter expansion
+
+The source registry now contains 63 entries. Phase 2 adds 30 catalog/native
+identities and typed schemas for Excel, CSV/text-file, data-table, text,
+datetime, list and folder actions. Shared insertion and fail-closed parameter
+preflight are implemented; native dialog mappings without local evidence reject
+before mutation. Execution and Windows validation remain separate authorization
+gates.
 
 
 

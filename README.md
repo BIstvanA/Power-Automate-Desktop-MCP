@@ -78,7 +78,7 @@ The catalog includes native actions and connector records. Each record has an
 authoring route based on the evidence available for that action.
 
 Call `pad_list_authoring_actions(include_catalog=true, offset=0, limit=20)` to
-page through the registry. The default call lists the 33 structured semantic adapters.
+page through the registry. The default call lists the 63 registered structured adapters.
 
 | Route | Records | How to use it |
 |---|---:|---|

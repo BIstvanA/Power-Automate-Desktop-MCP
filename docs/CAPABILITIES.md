@@ -69,7 +69,7 @@ Offline coverage and mocked dispatch do not establish live behavior or execution
 | Native library navigation | Passive listing does not focus or alter controls; confirmed category scanning is separate from flow writes and never inserts actions |
 | Resumable structured plans | Same-session exact parameter prefix only; current process and complete visible inventory required; appends only remaining steps and never runs |
 | Full-catalog action intent resolution | Implemented for the bundled 619 indexed action records via `pad_resolve_actions`; ranked lexical discovery only, not execution authority |
-| All action parameter schemas and autonomous arbitrary action authoring | 33 registry adapters; 28 additions pending native Windows verification |
+| All action parameter schemas and autonomous arbitrary action authoring | 63 registry adapters; 58 non-live-verified entries pending native Windows evidence |
 | Complex blocks, selector capture, subflows, native backup/restore, publish/import/export | Unsupported as semantic adapters |
 | Durable execution IDs/logs/debugging | Unsupported |
 
@@ -131,6 +131,20 @@ The planner discovers each operation separately, retains unresolved nodes and ca
 The existing five semantic adapters remain the only verified structured adapters. Other exact-identity actions can be handed to the existing native discovery/dialog workflow. No new semantic adapter is claimed.
 
 GitHub Actions run 31 passed on 2026-12-19: 154 tests passed, 2 skipped; the wheel built and installed outside the checkout, and all eight packaged core skills were discovered. This does not constitute a Windows PAD or portable executable verification.
+
+## Phase 2 structured adapter expansion
+
+The authoritative structured registry contains 63 entries: 33 preserved
+Phase 1 entries and 30 Phase 2 entries covering Excel, CSV/text files, data
+tables, text, datetime and list/folder operations. The 30 Phase 2 entries have
+typed semantic schemas, catalog/native IDs and mocked execution-path coverage;
+native compatibility remains pending until independently authorized Windows
+testing supplies live dialog and commit evidence.
+
+Unsupported supplied parameters and unmapped native controls fail before
+mutation. Launch Excel and Close Excel do not execute actions during authoring.
+No Phase 2 action is counted as native-, save/reopen- or runtime-verified.
+See [Phase 2 adapter coverage](PHASE2_STRUCTURED_ADAPTERS.md).
 
 ## 2026-12 native authoring reliability update
 
