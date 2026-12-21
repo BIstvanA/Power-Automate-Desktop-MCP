@@ -14,6 +14,17 @@ from .native_text import assign_value, validate_native_text
 from . import TESTED_VERSION
 
 TITLE = "Power Automate | "
+PHASE2_ACTION_NAMES = {
+    "Launch Excel", "Read from Excel worksheet", "Write to Excel worksheet", "Save Excel", "Close Excel",
+    "Set active Excel worksheet",     "Get first free column/row from Excel worksheet", "Get all Excel worksheets",
+    "Add new worksheet", "Get first free row on column from Excel worksheet", "Read from CSV file",
+    "Write to CSV file", "Read text from file", "Create new data table", "Insert row into data table",
+    "Delete row from data table", "Filter data table", "Sort data table", "Replace text", "Trim text",
+    "Change text case", "Get subtext", "Parse text", "Convert text to number", "Convert number to text",
+    "Add to datetime", "Subtract dates", "Convert text to datetime", "Remove duplicate items from list",
+    "Get subfolders in folder",
+}
+
 # Observed in the running PAD designer. Defaults are native, not guessed.
 ADAPTERS = {
     "Set variable": ("Variables", "LanguageConstructs.Assign", {
@@ -65,6 +76,80 @@ ADAPTERS = {
     "Get last error": ("Flow control", "LanguageConstructs.GetLastError", {}),
 }
 
+# Phase 2 registry entries.  Fields are present only for controls observed in
+# the bundled native dialog evidence.  Entries without a complete field map
+# remain catalog/schema entries and fail closed before native mutation.
+ADAPTERS.update({
+    "Launch Excel": ("Excel", "Excel.LaunchExcel", {
+        "instance_variable": ("ActionDialogVariableEditableTextBox", "Produced variable (label not exposed)")}),
+    "Read from Excel worksheet": ("Excel", "Excel.ReadFromExcel", {
+        "start_column": ("EditableTextBox", "Start column"), "start_row": ("EditableTextBox", "Start row")}),
+    "Write to Excel worksheet": ("Excel", "Excel.WriteToExcel", {
+        "value": ("EditableTextBox", "Value to write"), "column": ("EditableTextBox", "Column"), "row": ("EditableTextBox", "Row")}),
+    "Save Excel": ("Excel", "Excel.SaveExcel", {}),
+    "Close Excel": ("Excel", "Excel.CloseExcel", {}),
+    "Set active Excel worksheet": ("Excel", "Excel.SetActiveWorksheet", {
+        "worksheet": ("EditableTextBox", "Worksheet name")}),
+    "Get first free column/row from Excel worksheet": ("Excel", "Excel.GetFirstFreeColumnRow", {}),
+    "Get all Excel worksheets": ("Excel", "Excel.GetAllWorksheets", {}),
+    "Add new worksheet": ("Excel", "Excel.AddWorksheet", {
+        "worksheet_name": ("EditableTextBox", "New worksheet name")}),
+    "Get first free row on column from Excel worksheet": ("Excel", "Excel.GetFirstFreeRowOnColumn", {
+        "column": ("EditableTextBox", "Column")}),
+    "Read from CSV file": ("File", "File.ReadFromCSVFile", {
+        "file_path": ("EditableTextBox", "File path")}),
+    "Write to CSV file": ("File", "File.WriteToCSVFile", {
+        "input_data_table": ("EditableTextBox", "Variable to write"), "file_path": ("EditableTextBox", "File path")}),
+    "Read text from file": ("File", "File.ReadTextFromFile", {
+        "file_path": ("EditableTextBox", "File path")}),
+    "Create new data table": ("Variables", "Variables.CreateNewDatatable", {}),
+    "Insert row into data table": ("Variables", "Variables.AddRowToDataTable", {
+        "data_table": ("EditableTextBox", "Data table"), "row_values": ("EditableTextBox", "New value(s)")}),
+    "Delete row from data table": ("Variables", "Variables.DeleteRowFromDataTable", {
+        "data_table": ("EditableTextBox", "Data table"), "row_index": ("EditableTextBox", "Row index")}),
+    "Filter data table": ("Variables", "Variables.FilterDataTable", {
+        "data_table": ("EditableTextBox", "Data table")}),
+    "Sort data table": ("Variables", "Variables.SortDataTable", {
+        "data_table": ("EditableTextBox", "Data table"), "column": ("EditableTextBox", "Column name")}),
+    "Replace text": ("Text", "Text.Replace", {
+        "text": ("EditableTextBox", "Text to parse"), "search_text": ("EditableTextBox", "Text to find"),
+        "replacement_text": ("EditableTextBox", "Replace with")}),
+    "Trim text": ("Text", "Text.Trim", {"text": ("EditableTextBox", "Text to trim")}),
+    "Change text case": ("Text", "Text.ChangeCase", {"text": ("EditableTextBox", "Text to convert")}),
+    "Get subtext": ("Text", "Text.GetSubtext", {
+        "text": ("EditableTextBox", "Original text"), "start_position": ("EditableTextBox", "Character position"),
+        "length": ("EditableTextBox", "Number of chars")}),
+    "Parse text": ("Text", "Text.ParseText", {
+        "text": ("EditableTextBox", "Text to parse"), "search_text": ("EditableTextBox", "Text to find"),
+        "start_position": ("EditableTextBox", "Start parsing at position")}),
+    "Convert text to number": ("Text", "Text.ToNumber", {"text": ("EditableTextBox", "Text to convert")}),
+    "Convert number to text": ("Text", "Text.FromNumber", {
+        "number": ("EditableTextBox", "Number to convert"), "decimal_places": ("EditableTextBox", "Decimal places")}),
+    "Add to datetime": ("Date time", "DateTime.Add", {
+        "datetime": ("EditableTextBox", "Datetime"), "amount": ("EditableTextBox", "Add")}),
+    "Subtract dates": ("Date time", "DateTime.Subtract", {
+        "start_datetime": ("EditableTextBox", "From date"), "end_datetime": ("EditableTextBox", "Subtract date")}),
+    "Convert text to datetime": ("Text", "Text.ConvertTextToDateTime", {
+        "text": ("EditableTextBox", "Text to convert")}),
+    "Remove duplicate items from list": ("Variables", "Variables.RemoveDuplicateItemsFromList", {
+        "list": ("EditableTextBox", "List to remove duplicate items from")}),
+    "Get subfolders in folder": ("Folder", "Folder.GetSubfolders", {
+        "parent_folder": ("EditableTextBox", "Folder"), "folder_filter": ("EditableTextBox", "Folder filter")}),
+})
+
+ADAPTER_MATURITY = {
+    "Set variable": "native_verified",
+    "Wait": "native_verified",
+    "Get current date and time": "native_verified",
+    "Generate random number": "native_verified",
+    "Display message": "native_verified",
+}
+ADAPTER_MATURITY.update({
+    name: "native_compatibility_pending"
+    for name in ADAPTERS
+    if name not in ADAPTER_MATURITY
+})
+
 ACTION_IDS = {
     "Set variable": "pad.action.a633c97a2e9e1fcfddd0",
     "Wait": "pad.action.d92bdc890816337fe6e9",
@@ -100,6 +185,39 @@ ACTION_IDS = {
     "On block error": "pad.action.a0b09be03fb6a75a2009",
     "Get last error": "pad.action.7dfff499f97b86df595c",
 }
+
+ACTION_IDS.update({
+    "Launch Excel": "pad.action.66a4a5d01b8500555135",
+    "Read from Excel worksheet": "pad.action.c5aabc717c99500435dd",
+    "Write to Excel worksheet": "pad.action.c13f13abaac3d2bc9afb",
+    "Save Excel": "pad.action.f1d5371c3eef77fe12c7",
+    "Close Excel": "pad.action.64abdb1a5712eaea02c9",
+    "Set active Excel worksheet": "pad.action.e8a43110de193f21170f",
+    "Get first free column/row from Excel worksheet": "pad.action.cb6c30c33e834d1b1f07",
+    "Get all Excel worksheets": "pad.action.f80bf297c92c11574797",
+    "Add new worksheet": "pad.action.4a8371466703f0a9c1df",
+    "Get first free row on column from Excel worksheet": "pad.action.b85485c5aa99deaee514",
+    "Read from CSV file": "pad.action.382dbb723dbe022f28e0",
+    "Write to CSV file": "pad.action.b227e9b31906cb6e615e",
+    "Read text from file": "pad.action.cbb315e6b47b17aee433",
+    "Create new data table": "pad.action.eff44186f2d9c187dcbc",
+    "Insert row into data table": "pad.action.cdca65a6df5f7cdd60ab",
+    "Delete row from data table": "pad.action.054980f69d5ae4ae5f43",
+    "Filter data table": "pad.action.61cddee60a2598557514",
+    "Sort data table": "pad.action.3fafd2a0947558ff6e38",
+    "Replace text": "pad.action.66c32445638fdea2c4bf",
+    "Trim text": "pad.action.9870c3f2dc1e29c5727e",
+    "Change text case": "pad.action.ca6641df9285b99d10be",
+    "Get subtext": "pad.action.149b738b8f96220067a1",
+    "Parse text": "pad.action.55ec3c2c8a367b4d5d6d",
+    "Convert text to number": "pad.action.67b888d3d05059beda68",
+    "Convert number to text": "pad.action.56c7951a9873cb99143d",
+    "Add to datetime": "pad.action.a486353ccf2b3850df0a",
+    "Subtract dates": "pad.action.5a6fa8997d4930c5140a",
+    "Convert text to datetime": "pad.action.fab76c1d4365702bcfe1",
+    "Remove duplicate items from list": "pad.action.db156118212ab92c4597",
+    "Get subfolders in folder": "pad.action.63dcef5956794a195999",
+})
 
 def valid_flow_name(name):
     return 1 <= len(name) <= 80 and name == name.strip() and name.isprintable()
@@ -142,19 +260,52 @@ ACTION_SCHEMAS = {
     "Get last error": (set(), {"output_variable"}),
 }
 
+ACTION_SCHEMAS.update({
+    "Launch Excel": (set(), {"launch_mode", "workbook_path", "visible", "read_only", "excel_instance", "instance_variable"}),
+    "Read from Excel worksheet": ({"excel_instance"}, {"worksheet", "worksheet_index", "read_mode", "start_column", "start_row",
+                                                       "end_column", "end_row", "first_row_header", "get_as", "output_variable"}),
+    "Write to Excel worksheet": ({"excel_instance", "value"}, {"worksheet", "worksheet_index", "column", "row", "write_mode",
+                                                                "output_variable"}),
+    "Save Excel": ({"excel_instance"}, {"save_mode", "destination_path", "file_format"}),
+    "Close Excel": ({"excel_instance"}, {"save_or_discard"}),
+    "Set active Excel worksheet": ({"excel_instance", "worksheet"}, {"worksheet_index"}),
+    "Get first free column/row from Excel worksheet": ({"excel_instance"}, {"output_first_free_column", "output_first_free_row"}),
+    "Get all Excel worksheets": ({"excel_instance"}, {"output_variable"}),
+    "Add new worksheet": ({"excel_instance", "worksheet_name"}, {"placement"}),
+    "Get first free row on column from Excel worksheet": ({"excel_instance", "column"}, {"output_variable"}),
+    "Read from CSV file": ({"file_path"}, {"encoding", "delimiter", "custom_separator", "header", "output_variable"}),
+    "Write to CSV file": ({"input_data_table", "file_path"}, {"encoding", "delimiter", "custom_separator", "header", "write_mode",
+                                                                "append_or_overwrite"}),
+    "Read text from file": ({"file_path"}, {"encoding", "read_mode", "output_variable"}),
+    "Create new data table": (set(), {"column_definitions", "initial_rows", "output_variable"}),
+    "Insert row into data table": ({"data_table", "row_values"}, {"row_position"}),
+    "Delete row from data table": ({"data_table", "row_index"}, set()),
+    "Filter data table": ({"data_table"}, {"column", "column_index", "operator", "operand", "conditions",
+                                           "output_variable"}),
+    "Sort data table": ({"data_table"}, {"column", "sort_direction", "output_variable"}),
+    "Replace text": ({"text", "search_text", "replacement_text"}, {"use_regular_expression", "ignore_case",
+                                                                     "match_selection", "output_variable"}),
+    "Trim text": ({"text"}, {"trim_mode", "output_variable"}),
+    "Change text case": ({"text"}, {"case_mode", "output_variable"}),
+    "Get subtext": ({"text", "start_position", "length"}, {"output_variable"}),
+    "Parse text": ({"text", "search_text"}, {"start_position", "use_regular_expression", "ignore_case", "first_occurrence_only",
+                                               "output_position", "output_matched_text"}),
+    "Convert text to number": ({"text"}, {"output_variable"}),
+    "Convert number to text": ({"number"}, {"decimal_places", "use_thousands_separator", "output_variable"}),
+    "Add to datetime": ({"datetime", "amount", "time_unit"}, {"output_variable"}),
+    "Subtract dates": ({"start_datetime", "end_datetime", "difference_unit"}, {"output_variable"}),
+    "Convert text to datetime": ({"text"}, {"format_mode", "custom_format", "output_variable"}),
+    "Remove duplicate items from list": ({"list"}, {"ignore_case", "output_variable"}),
+    "Get subfolders in folder": ({"parent_folder"}, {"folder_filter", "include_subfolders", "access_denied_behavior", "output_variable"}),
+})
+
 class ActionSpec(StrictModel):
-    action: Literal[
-        "Set variable", "Wait", "Get current date and time", "Generate random number", "Display message",
-        "Get files in folder", "Copy file(s)", "Move file(s)", "Rename file(s)", "Delete file(s)",
-        "If file exists", "Get file path part", "Create folder", "Delete folder", "If folder exists",
-        "If", "Else if", "Else", "For each", "Loop", "Next loop", "Exit loop",
-        "Increase variable", "Create new list", "Add item to list", "Split text",
-        "Write text to file", "Convert datetime to text", "Label", "Go to", "Stop flow",
-        "On block error", "Get last error",
-    ]
+    action: str
     parameters: dict[str, Annotated[str, Field(max_length=16384)]] = Field(default_factory=dict)
     @model_validator(mode="after")
     def check_fields(self):
+        if self.action not in ACTION_SCHEMAS:
+            raise ValueError("Unknown action.")
         expected, optional = ACTION_SCHEMAS[self.action]
         keys = set(self.parameters)
         if not expected <= keys <= expected | optional:
@@ -206,6 +357,77 @@ class ActionSpec(StrictModel):
                 value = self.parameters[key]
                 if not (value.lstrip("+-").isdigit() or re.fullmatch(r"%[A-Za-z][A-Za-z0-9_.]*%", value)):
                     raise ValueError(f"{key} must be a numeric value or PAD expression.")
+        toggle_keys = {
+            "visible", "read_only", "first_row_header", "append", "append_newline",
+            "ignore_case", "use_regular_expression", "first_occurrence_only",
+            "use_thousands_separator", "include_subfolders", "header",
+        }
+        for key in toggle_keys & keys:
+            if self.parameters[key].casefold() not in {"on", "off", "true", "false", "yes", "no"}:
+                raise ValueError(f"{key} must be a boolean value.")
+        for key in {"instance_variable", "output_variable", "output_first_free_column",
+                    "output_first_free_row", "output_position", "output_matched_text"} & keys:
+            name = self.parameters[key].strip()
+            if not re.fullmatch(r"%?[A-Za-z][A-Za-z0-9_]*%?", name):
+                raise ValueError(f"{key} must be a valid PAD variable name.")
+        enum_options = {
+            "launch_mode": {"launch_new", "open_existing"},
+            "save_mode": {"save", "save_as"},
+            "save_or_discard": {"save", "discard"},
+            "worksheet": set(),
+            "trim_mode": {"both", "leading", "trailing"},
+            "case_mode": {"uppercase", "lowercase", "titlecase"},
+            "format_mode": {"standard", "custom"},
+            "append_or_overwrite": {"append", "overwrite"},
+            "sort_direction": {"ascending", "descending"},
+            "time_unit": {"year", "month", "week", "day", "hour", "minute", "second", "millisecond"},
+            "difference_unit": {"day", "days", "hour", "hours", "minute", "minutes", "second", "seconds", "millisecond", "milliseconds"},
+            "access_denied_behavior": {"fail", "skip", "continue"},
+            "operator": {"equal", "not_equal", "greater_than", "less_than", "greater_than_or_equal", "less_than_or_equal", "contains", "starts_with"},
+        }
+        for key, allowed in enum_options.items():
+            if key in keys and allowed:
+                if self.parameters[key].casefold().replace(" ", "_").replace("-", "_") not in allowed:
+                    raise ValueError(f"Unsupported {key}.")
+        if "format_mode" in keys and self.parameters["format_mode"].casefold() == "custom" and "custom_format" not in keys:
+            raise ValueError("custom_format is required when format_mode is custom.")
+        if "launch_mode" in keys and self.parameters["launch_mode"].casefold() == "open_existing" and "workbook_path" not in keys:
+            raise ValueError("workbook_path is required when launch_mode is open_existing.")
+        if "delimiter" in keys and self.parameters["delimiter"].casefold() == "custom" and "custom_separator" not in keys:
+            raise ValueError("custom_separator is required for a custom delimiter.")
+        if "use_regular_expression" in keys and self.parameters["use_regular_expression"].casefold() in {"on", "true", "yes"}:
+            if "regular_expression" not in keys and "search_text" not in keys:
+                raise ValueError("regular_expression is required when use_regular_expression is enabled.")
+        if self.action == "Read from Excel worksheet" and "read_mode" in keys:
+            if self.parameters["read_mode"].casefold().replace(" ", "_").replace("-", "_") not in {
+                "single_cell", "range", "entire_worksheet", "first_row_header"
+            }:
+                raise ValueError("Unsupported read_mode.")
+        if self.action == "Write to Excel worksheet" and "write_mode" in keys:
+            if self.parameters["write_mode"].casefold().replace(" ", "_").replace("-", "_") not in {"value", "data_table"}:
+                raise ValueError("Unsupported write_mode.")
+        if self.action == "Read text from file" and "read_mode" in keys:
+            if self.parameters["read_mode"].casefold().replace(" ", "_").replace("-", "_") not in {"text", "lines", "entire_file"}:
+                raise ValueError("Unsupported read_mode.")
+        if self.action in {"Read from CSV file", "Write to CSV file"} and "write_mode" in keys:
+            if self.parameters["write_mode"].casefold().replace(" ", "_").replace("-", "_") not in {"overwrite", "append"}:
+                raise ValueError("Unsupported write_mode.")
+        if "worksheet_index" in keys and "worksheet" in keys:
+            raise ValueError("Choose worksheet name or worksheet index, not both.")
+        if "row_position" in keys:
+            value = self.parameters["row_position"]
+            if not (value.isdigit() or value.casefold() in {"first", "last", "top", "bottom", "end"}
+                    or re.fullmatch(r"%[^%\r\n]+%", value)):
+                raise ValueError("row_position must be a numeric index or PAD expression.")
+        for key in {"start_position", "length", "row_index", "decimal_places"} & keys:
+            value = self.parameters[key]
+            if not (value.isdigit() or re.fullmatch(r"%[^%\r\n]+%", value)):
+                raise ValueError(f"{key} must be a non-negative number or PAD expression.")
+        for key in {"amount"} & keys:
+            value = self.parameters[key]
+            if not (re.fullmatch(r"[+-]?[0-9]+(?:\.[0-9]+)?", value)
+                    or re.fullmatch(r"%[^%\r\n]+%", value)):
+                raise ValueError("amount must be a number or PAD expression.")
         return self
 
 class FlowSpec(StrictModel):
@@ -344,6 +566,14 @@ class Authoring:
             self._edit(dialog,controls[0],name)
             return
         fail("OUTPUT_CONTROL_AMBIGUOUS","Could not uniquely resolve the native output variable control.")
+
+    def _bind_multiple_output_variables(self, dialog, names):
+        controls=candidates(dialog,"Edit","ActionDialogVariableEditableTextBox")
+        if len(controls)!=len(names):
+            fail("OUTPUT_CONTROL_AMBIGUOUS",
+                 f"Expected {len(names)} native output controls; found {len(controls)}.")
+        for control,name in zip(controls,names):
+            self._edit(dialog,control,name)
 
     def _bind_toggle(self, dialog, label, value):
         controls=candidates(dialog,"Button","BooleanArgumentTemplateToggleButton",label)
@@ -945,6 +1175,21 @@ class Authoring:
         started=time.monotonic()
         root,meta,name=self._designer(hwnd)
         self._policy(name)
+        if spec.action in PHASE2_ACTION_NAMES:
+            mapped=set(ADAPTERS[spec.action][2])
+            generic_outputs={
+                "output_variable", "output_position", "output_matched_text",
+                "output_first_free_column", "output_first_free_row", "instance_variable",
+            }
+            toggle_params={
+                "visible", "include_subfolders", "ignore_case",
+                "use_regular_expression", "first_occurrence_only", "use_thousands_separator",
+                "match_case",
+            }
+            unsupported=set(spec.parameters)-mapped-generic_outputs-toggle_params
+            if unsupported:
+                fail("NATIVE_OPTION_MAPPING_PENDING",
+                     f"{spec.action} has no verified native dialog mapping for: {', '.join(sorted(unsupported))}.")
         before=self._snapshot(root,meta)
         if not before["complete_single_subflow"] or before["error_count"]!=0:
             fail("FLOW_STATE_UNVERIFIED","Require a fully observed single-subflow with zero visible errors.")
@@ -1012,6 +1257,12 @@ class Authoring:
                 "include_subfolders":"Include subfolders:",
                 "keep_extension":"Keep extension:",
                 "append_newline":"Append new line:",
+                "visible":"Make instance visible:",
+                "ignore_case":"Ignore case:",
+                "use_regular_expression":"Use regular expressions for find and replace:",
+                "first_occurrence_only":"First occurrence only:",
+                "use_thousands_separator":"Use thousands separator:",
+                "match_case":"Match case:",
             }
             for key,label in toggle_labels.items():
                 if key in spec.parameters:
@@ -1022,6 +1273,24 @@ class Authoring:
                 fail("NATIVE_OPTION_MAPPING_PENDING","Append/overwrite mode is not verified in the native dialog.")
             if "output_variable" in spec.parameters:
                 self._bind_output_variable(dialog,spec.parameters["output_variable"])
+            if "instance_variable" in spec.parameters:
+                self._bind_output_variable(dialog,spec.parameters["instance_variable"])
+            if spec.action=="Get first free column/row from Excel worksheet":
+                names=[
+                    spec.parameters.get("output_first_free_column"),
+                    spec.parameters.get("output_first_free_row"),
+                ]
+                names=[name for name in names if name]
+                if names:
+                    self._bind_multiple_output_variables(dialog,names)
+            if spec.action=="Parse text":
+                names=[
+                    spec.parameters.get("output_position"),
+                    spec.parameters.get("output_matched_text"),
+                ]
+                names=[name for name in names if name]
+                if names:
+                    self._bind_multiple_output_variables(dialog,names)
         if spec.action=="Display message" and "auto_close_seconds" in spec.parameters:
             toggle=one(dialog,"Button","BooleanArgumentTemplateToggleButton","Close message box automatically:")
             if not candidates(dialog,"Edit","EditableTextBox","Timeout"):
