@@ -1,6 +1,7 @@
 """Read-only projections. Never infer execution eligibility from labels."""
 
 GROUPS = {
+    "simple_high_level": "plan build resume status inspect run",
     "execution": "run_flow stop_flow restore_execution_eligibility",
     "designer_change": ("apply_ui_change reopen_flow create_flow add_action batch_add_actions save_flow verify_saved_draft "
                         "create_flow_from_spec intelligence_author_flow author_catalog_action begin_discovered_action commit_discovered_action "

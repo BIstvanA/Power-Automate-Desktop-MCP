@@ -7,6 +7,7 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
 class Settings(StrictModel):
+    mcp_profile: Literal["simple", "expert"] = "simple"
     ui_write_enabled: bool = False
     writable_title_prefixes: list[Short] = Field(default_factory=list, max_length=20)
     semantic_execution_enabled: bool = False

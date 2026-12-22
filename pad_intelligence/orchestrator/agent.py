@@ -11,6 +11,7 @@ from pad_intelligence.orchestrator.state import TaskState
 from pad_intelligence.skills.dispatcher import SkillDispatcher
 from pad_intelligence.skills.contracts import SkillContext
 from pad_intelligence.recovery.policy import decide_retry
+from pad_intelligence.orchestrator.registry import TaskRegistry
 
 
 CORE_SKILLS = (
@@ -30,6 +31,7 @@ class PADOrchestrator:
         self.skills = skill_dispatcher or SkillDispatcher()
         self._register_handlers()
         self.core_skills = [manifest.name for manifest in self.skills.registry.resolve(CORE_SKILLS)]
+        self.registry = TaskRegistry()
 
     def _register_handlers(self):
         handlers = {
@@ -100,8 +102,26 @@ class PADOrchestrator:
     def _run_skill(self, name, task, data):
         return self.skills.run(name, SkillContext(request=task.request, data=data))
 
-    def plan(self, task: TaskRequest, *, candidate_limit: int = 20) -> TaskPlan:
-        state = TaskState(task_id=str(uuid4()))
+    def plan(self, task: TaskRequest, *, candidate_limit: int = 20,
+             task_id: str | None = None) -> TaskPlan:
+        canonical = f"{task.flow_name or ''}\n{task.request}"
+        existing_record = None
+        if task_id:
+            existing = self.registry.get(task_id)
+            if existing and existing["state"].canonical_request == canonical:
+                existing_record = existing
+                state = existing["state"]
+                state.plan_revision += 1
+            else:
+                state = TaskState(task_id=str(uuid4()), canonical_request=canonical)
+        else:
+            equivalent = self.registry.find_equivalent(canonical)
+            if equivalent:
+                existing_record = equivalent
+                state = equivalent["state"]
+                state.plan_revision += 1
+            else:
+                state = TaskState(task_id=str(uuid4()), canonical_request=canonical)
         state.record("discover", "Analyze requested operations and discover each operation independently.")
         lifecycle, data = [], {"task": task.model_dump(mode="json"), "candidate_limit": candidate_limit}
         for name in self.core_skills:
@@ -173,7 +193,7 @@ class PADOrchestrator:
             "execution_limitations": ["Planning never grants execution eligibility or authorization."],
             "recommended_next_actions": [item["next_action"] for item in authoring["steps"]],
         }
-        return TaskPlan(
+        task_plan = TaskPlan(
             objective=task.request, risk_level=flow.risk_level,
             selected_skills=[item["name"] for item in lifecycle if item["completed"]],
             flow=flow, discovery=discoveries.get("candidates", []), blockers=blockers,
@@ -189,3 +209,36 @@ class PADOrchestrator:
                 "validation_evidence": state.validation_evidence,
                 "recovery_history": state.recovery_history, "events": state.events},
         )
+        state.plan_hash = self.registry.plan_hash(task_plan.model_dump(mode="json"))
+        state.lifecycle = ("NEEDS_INPUT" if task_plan.requires_user_input else
+                           "BLOCKED" if blockers else "READY")
+        state.current_operation = next((step.step_id for step in flow.steps
+                                       if step.step_id not in state.verified_completed_steps), None)
+        if existing_record is None:
+            record = self.registry.create(canonical, task_plan.model_dump(mode="json"))
+            state.task_id = record["state"].task_id
+            record["state"].canonical_request = canonical
+            record["state"].plan_revision = state.plan_revision
+            record["state"].plan_hash = state.plan_hash
+            record["state"].lifecycle = state.lifecycle
+            record["state"].phase = state.phase
+            record["state"].current_operation = state.current_operation
+            record["state"].pending_operations = state.pending_operations
+            record["state"].unresolved_information = state.unresolved_information
+            record["state"].validation_evidence = state.validation_evidence
+            record["state"].recovery_history = state.recovery_history
+            record["state"].events = state.events
+            state = record["state"]
+        else:
+            existing_record["compiled"] = task_plan.model_dump(mode="json")
+            state.plan_hash = self.registry.plan_hash(existing_record["compiled"])
+            state.lifecycle = ("NEEDS_INPUT" if task_plan.requires_user_input else
+                               "BLOCKED" if blockers else "READY")
+            state.pending_operations = [step.step_id for step in flow.steps]
+            state.unresolved_information = [
+                item for step in flow.steps
+                for item in (step.requested_operation.unresolved_information if step.requested_operation else [])
+            ]
+        task_plan.task_state["task_id"] = state.task_id
+        task_plan.task_state["plan_revision"] = state.plan_revision
+        return task_plan

@@ -59,7 +59,11 @@ class Worker:
             future = asyncio.get_running_loop().run_in_executor(self.pool, self._native, fn, args)
             try:
                 timeout = self.settings.operation_timeout_seconds
-                if operation in {"save_flow", "verify_saved_draft", "reopen_flow"}:
+                PERSISTENCE_OPERATIONS = {
+                    "save_flow", "plan_save", "verify_saved_draft",
+                    "reopen_flow", "plan_before_save",
+                }
+                if operation in PERSISTENCE_OPERATIONS:
                     timeout = max(timeout, self.settings.persistence_timeout_seconds)
                 result = await asyncio.wait_for(asyncio.shield(future), timeout)
                 self.event(operation, "returned")

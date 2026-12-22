@@ -1,0 +1,21 @@
+# Phase 6 Implementation Checklist
+
+- [x] P0.1 catalog pagination, range validation and deterministic ordering
+- [x] P0.1 explicit save/persistence timeout operation category
+- [x] P0.1 capability profile configuration
+- [x] P0.2 bounded task registry and task IDs
+- [x] P0.2 plan revision and repeated-plan continuation
+- [x] P0.2 lifecycle transition table
+- [x] P0.2 compact task status envelope
+- [x] P0.3 shared orchestrator route planning
+- [x] P0.3 stored-plan bounded structured build
+- [x] P0.5 six-tool simple MCP profile
+- [x] P0.5 expert profile and migration setting
+- [x] P0.5 AGENTS and MCP tool behavior
+- [x] P0.4 mutation journal, uncertain-mutation replay guard and shared recovery budget
+- [ ] P0.4 native reconciliation and Windows fault-injection matrix
+- [ ] P1 native PAD verification
+- [x] P1 benchmark harness and representative workflow inventory
+- [ ] P1 actual model benchmark execution
+- [ ] P1 Windows portable executable rebuild and smoke test
+- [x] P1 wheel build and outside-checkout smoke test

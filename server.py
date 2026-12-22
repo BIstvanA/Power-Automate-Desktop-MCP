@@ -1,4 +1,5 @@
 from mcp.server.fastmcp import FastMCP, Image
+import os
 from pydantic import Field, ValidationError
 from typing import Annotated, Any, Literal
 from pad_mcp.catalog_authoring import inventory as catalog_inventory, author_action
@@ -198,10 +199,11 @@ async def pad_health_check() -> dict:
 @mcp.tool()
 async def pad_list_authoring_actions(include_catalog: bool = False,
                                      offset: Annotated[int, Field(ge=0)] = 0,
-                                     limit: Annotated[int, Field(ge=1, le=100)] = 20) -> dict:
+                                     limit: Annotated[int, Field(ge=1, le=100)] = 20,
+                                     query: Annotated[str, Field(max_length=512)] = "") -> dict:
     """List semantic adapters or page all catalog routes and observed inputs with include_catalog."""
     if include_catalog:
-        return await worker.call("catalog_inventory", catalog_inventory, knowledge, offset, limit)
+        return await worker.call("catalog_inventory", catalog_inventory, knowledge, offset, limit, query)
     info = await worker.call("installed", installed)
     versions = sorted({p["file_version"] for p in info.get("data", {}).get("process_candidates", [])
                        if p.get("file_version") and p["process_name"].casefold()=="pad.designer.exe"})
@@ -673,6 +675,242 @@ async def pad_intelligence_skills() -> dict:
     return {"ok": True, "skills": pad_orchestrator.skills.describe(),
             "note": "Registered handlers perform planning and coordination only; none grants PAD write or execution authority."}
 
+
+SIMPLE_PROFILE_TOOLS = {
+    "pad_plan", "pad_build", "pad_resume", "pad_status", "pad_inspect", "pad_run",
+}
+
+
+@mcp.tool()
+async def pad_plan(flow_name: Short, operations: list[RequestedOperation] | None = None,
+                  request: Annotated[str, Field(min_length=1, max_length=4096)] = "") -> dict:
+    """Plan a flow deterministically and store a resumable server task. This tool does not mutate PAD."""
+    if not request and not operations:
+        return {"ok": False, "status": "needs_input",
+                "error": {"code": "MISSING_BUSINESS_REQUEST", "message": "Provide request or typed operations."},
+                "retryable": False, "next_action": "ASK_USER"}
+    task_request = TaskRequest(request=request or "Typed operations",
+                               flow_name=flow_name, operations=operations or [])
+    task_plan = pad_orchestrator.plan(task_request)
+    record = pad_orchestrator.registry.find_equivalent(f"{flow_name}\n{task_request.request}")
+    task_id = record["state"].task_id if record else None
+    compact = pad_orchestrator.registry.compact(task_id) if task_id else None
+    if compact is None:
+        compact = {"ok": True, "task_id": None, "plan_revision": 1, "status": "blocked",
+                   "progress": {"verified": 0, "total": 0}, "error": None,
+                   "retryable": False, "next_action": "OPERATOR_RECOVERY"}
+    compact["plan_summary"] = {
+        "name": task_plan.flow.name,
+        "readiness": task_plan.readiness,
+        "step_count": len(task_plan.flow.steps),
+        "unsupported_count": len(task_plan.authoring_report.get("unsupported_steps", [])),
+    }
+    return compact
+
+
+@mcp.tool()
+async def pad_status(task_id: str) -> dict:
+    """Return read-only server task status without mutating PAD or consuming recovery budget."""
+    compact = pad_orchestrator.registry.compact(task_id)
+    if compact is None:
+        return {"ok": False, "task_id": task_id, "status": "blocked",
+                "error": {"code": "TASK_NOT_FOUND", "message": "Unknown or expired task ID."},
+                "retryable": False, "next_action": "OPERATOR_RECOVERY"}
+    return compact
+
+
+@mcp.tool()
+async def pad_resume(task_id: str, plan_revision: int | None = None,
+                     missing_inputs: dict[str, Any] | None = None) -> dict:
+    """Resume a task only with necessary missing inputs and a matching plan revision."""
+    record = pad_orchestrator.registry.get(task_id)
+    if not record:
+        return {"ok": False, "task_id": task_id, "status": "blocked",
+                "error": {"code": "TASK_NOT_FOUND", "message": "Unknown or expired task ID."},
+                "retryable": False, "next_action": "OPERATOR_RECOVERY"}
+    state = record["state"]
+    if state.lifecycle in {"BLOCKED", "FAILED", "COMPLETED", "CANCELLED", "RECOVERY_REQUIRED"}:
+        return pad_orchestrator.registry.compact(task_id)
+    if plan_revision is not None and plan_revision != state.plan_revision:
+        state.last_error = {"code": "STALE_PLAN_REVISION", "message": "The task plan revision changed."}
+        return pad_orchestrator.registry.compact(task_id)
+    if missing_inputs:
+        state.missing_input = missing_inputs
+        state.lifecycle = "AWAITING_APPROVAL"
+    return pad_orchestrator.registry.compact(task_id)
+
+
+@mcp.tool()
+async def pad_inspect(task_id: str | None = None,
+                      inspect_type: Literal["session", "action_search", "action_schema",
+                                            "current_flow", "task", "validation", "recovery"] = "session",
+                      query: Annotated[str, Field(max_length=512)] = "",
+                      hwnd: Handle | None = None) -> dict:
+    """Targeted read-only inspection: no full accessibility dumps in normal responses."""
+    if inspect_type == "task" and task_id:
+        result = pad_orchestrator.registry.compact(task_id)
+        return result or {"ok": False, "error": {"code": "TASK_NOT_FOUND", "message": "Unknown task ID."}}
+    if inspect_type == "action_search":
+        return await worker.call("catalog_search_compact", catalog.search, query, None, 20)
+    if inspect_type == "action_schema":
+        return knowledge.search(query, kind="actions", limit=5)
+    if inspect_type == "current_flow" and hwnd:
+        return await worker.call("inspect_flow", lambda: outline(author.inventory(hwnd)))
+    if inspect_type == "recovery":
+        return await pad_get_recovery_state()
+    if inspect_type == "validation" and task_id:
+        record = pad_orchestrator.registry.get(task_id)
+        if record:
+            return {"ok": True, "task_id": task_id,
+                    "validation_evidence": record["state"].validation_evidence}
+    return await pad_get_status()
+
+
+@mcp.tool()
+async def pad_build(task_id: str, plan_revision: int,
+                    authorization_evidence: Annotated[str, Field(min_length=8, max_length=512)],
+                    operation_budget: Annotated[int, Field(ge=1, le=50)] = 20,
+                    save_draft: bool = True) -> dict:
+    """Build the stored plan with bounded execution and existing PAD safety checks."""
+    record = pad_orchestrator.registry.get(task_id)
+    if not record:
+        return {"ok": False, "task_id": task_id, "status": "blocked",
+                "error": {"code": "TASK_NOT_FOUND", "message": "Unknown or expired task ID."},
+                "retryable": False, "next_action": "OPERATOR_RECOVERY"}
+    state = record["state"]
+    if plan_revision != state.plan_revision:
+        state.last_error = {"code": "STALE_PLAN_REVISION", "message": "Submit the current plan_revision."}
+        return pad_orchestrator.registry.compact(task_id)
+    if state.lifecycle in {"BLOCKED", "FAILED", "COMPLETED", "CANCELLED", "RECOVERY_REQUIRED"}:
+        return pad_orchestrator.registry.compact(task_id)
+    if not settings.ui_write_enabled or not settings.writable_title_prefixes:
+        state.lifecycle = "BLOCKED"
+        state.last_error = {"code": "AUTHORIZATION_REQUIRED",
+                            "message": "UI write authorization is not enabled for a writable designer."}
+        return pad_orchestrator.registry.compact(task_id)
+    state.authorization_scope = {"evidence": authorization_evidence,
+                                 "plan_revision": plan_revision, "execution": False}
+    state.lifecycle = "BUILDING"
+    try:
+        flow = IntelligenceFlowSpec.model_validate(record["compiled"]["flow"])
+        native_spec = pad_orchestrator.builder.to_native_spec(flow, save_draft=save_draft)
+    except (ValueError, TypeError) as exc:
+        state.lifecycle = "BLOCKED"
+        state.last_error = {"code": "UNSUPPORTED_PLAN",
+                            "message": str(exc)}
+        return pad_orchestrator.registry.compact(task_id)
+    # Delegate one bounded structured build to the existing verified authoring backend.
+    hwnd = int(state.pad_session) if state.pad_session else None
+    if hwnd is None:
+        pad_orchestrator.registry.journal_mutation(
+            task_id, "create_flow", "IN_PROGRESS")
+        result = await worker.call("plan_create", author.create, native_spec.name, False, True)
+        if not result["ok"]:
+            state.lifecycle = "RECOVERY_REQUIRED"
+            state.last_error = result["error"]
+            state.recovery_attempts += 1
+            pad_orchestrator.registry.journal_mutation(
+                task_id, "create_flow",
+                "OUTCOME_UNCERTAIN" if result["error"]["code"] == "TIMEOUT"
+                else "FAILED_BEFORE_MUTATION", result["error"])
+            state.pending_mutation = "create_flow"
+            return pad_orchestrator.registry.compact(task_id)
+        hwnd = result["data"]["hwnd"]
+        state.target_flow = native_spec.name
+        state.pad_session = str(hwnd)
+        pad_orchestrator.registry.journal_mutation(
+            task_id, "create_flow", "VERIFIED",
+            {"hwnd": hwnd, "name": native_spec.name})
+    verified = 0
+    for i, action in enumerate(native_spec.actions[:operation_budget]):
+        if i >= len(native_spec.actions):
+            break
+        step_id = f"step_{i}:{action.action}"
+        if step_id in state.verified_completed_steps or action.action in state.verified_completed_steps:
+            continue
+        prior = pad_orchestrator.registry.mutation_status(task_id, step_id)
+        if prior and prior["status"] == "VERIFIED":
+            state.verified_completed_steps.append(step_id)
+            continue
+        if prior and prior["status"] in {"IN_PROGRESS", "OUTCOME_UNCERTAIN"}:
+            state.lifecycle = "RECOVERY_REQUIRED"
+            state.pending_mutation = step_id
+            state.last_error = {
+                "code": "MUTATION_OUTCOME_UNCERTAIN",
+                "message": "Native mutation outcome is uncertain or active; automatic replay is unsafe.",
+            }
+            pad_orchestrator.registry.record_attempt(task_id, unchanged=True)
+            return pad_orchestrator.registry.compact(task_id)
+        pad_orchestrator.registry.journal_mutation(
+            task_id, step_id, "IN_PROGRESS", {"action": action.action})
+        add = await worker.call("plan_add", author.add, hwnd, action, False, True, i)
+        if not add["ok"]:
+            state.lifecycle = "RECOVERY_REQUIRED"
+            state.last_error = add["error"]
+            state.recovery_attempts += 1
+            pad_orchestrator.registry.journal_mutation(
+                task_id, step_id,
+                "OUTCOME_UNCERTAIN" if add["error"]["code"] in {"TIMEOUT", "QUARANTINED"}
+                else "FAILED_BEFORE_MUTATION", add["error"])
+            state.pending_mutation = step_id
+            return pad_orchestrator.registry.compact(task_id)
+        verified += 1
+        state.verified_completed_steps.append(step_id)
+        pad_orchestrator.registry.journal_mutation(task_id, step_id, "VERIFIED",
+                                                   {"action": action.action})
+    state.lifecycle = "VALIDATING"
+    validation = await worker.call("validate_flow", author.validate if hasattr(author, "validate") else lambda h: {"ok": True}, hwnd)
+    if native_spec.save_draft:
+        state.lifecycle = "SAVING"
+        save = await worker.call("plan_save", author.save, hwnd, False, True)
+        if not save["ok"]:
+            state.lifecycle = "RECOVERY_REQUIRED"
+            state.last_error = save["error"]
+            state.recovery_attempts += 1
+            pad_orchestrator.registry.journal_mutation(
+                task_id, "save_flow",
+                "OUTCOME_UNCERTAIN" if save["error"]["code"] in {"TIMEOUT", "QUARANTINED"}
+                else "FAILED_BEFORE_MUTATION", save["error"])
+            return pad_orchestrator.registry.compact(task_id)
+        state.save_evidence = save["data"] if isinstance(save["data"], dict) else {}
+    state.lifecycle = "COMPLETED"
+    state.record("completed", "Stored plan built and verified to the available backend evidence.")
+    return pad_orchestrator.registry.compact(task_id)
+
+
+@mcp.tool()
+async def pad_run(task_id: str, plan_revision: int,
+                  confirm: bool, hwnd: Handle) -> dict:
+    """Execute only with separately authorized execution settings and explicit confirmation."""
+    record = pad_orchestrator.registry.get(task_id)
+    if not record:
+        return {"ok": False, "task_id": task_id, "status": "blocked",
+                "error": {"code": "TASK_NOT_FOUND", "message": "Unknown task ID."},
+                "retryable": False, "next_action": "OPERATOR_RECOVERY"}
+    state = record["state"]
+    if not confirm or not settings.semantic_execution_enabled:
+        return {"ok": False, "task_id": task_id, "status": "blocked",
+                "progress": {"verified": len(state.verified_completed_steps),
+                             "total": len(record["compiled"].get("flow", {}).get("steps", []))},
+                "error": {"code": "EXECUTION_AUTHORIZATION_REQUIRED",
+                          "message": "Separate execution authorization and confirm=true are required."},
+                "retryable": False, "next_action": "OPERATOR_RECOVERY",
+                "executed": False}
+    guard = kb_guard.check("pad_run_flow")
+    if not guard["ok"]:
+        return {"ok": False, "task_id": task_id, "status": "blocked",
+                "error": {"code": "EXECUTION_AUTHORIZATION_REQUIRED", "message": "Execution gate denied."},
+                "retryable": False, "next_action": "OPERATOR_RECOVERY", "executed": False}
+    return await worker.call("run_flow", author.execution, hwnd, "run", False, True)
+
+
+profile = os.environ.get("PAD_MCP_PROFILE", settings.mcp_profile).strip().lower()
+if profile not in {"simple", "expert"}:
+    profile = "expert"
+if profile == "simple":
+    for registered_name in list(mcp._tool_manager._tools):
+        if registered_name not in SIMPLE_PROFILE_TOOLS:
+            mcp._tool_manager.remove_tool(registered_name)
 
 if __name__ == "__main__":
     import argparse

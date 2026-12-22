@@ -1,5 +1,17 @@
 # Power Automate Desktop MCP
 
+## Phase 6 simple interface
+
+New installations default to the `simple` MCP profile. It exposes one purpose per tool:
+`pad_plan`, `pad_build`, `pad_resume`, `pad_status`, `pad_inspect`, and `pad_run`.
+Set `PAD_MCP_PROFILE=expert` or `mcp_profile: "expert"` in local settings to expose the
+existing development and troubleshooting tools.
+
+Planning and task state are server-owned. A returned `task_id` and `plan_revision` are stable
+continuation inputs; clients do not need to resubmit complete plans. Repeated or stale calls
+return explicit status, error codes and one primary `next_action`. Draft build authorization
+does not grant flow execution.
+
 Connect an MCP client to the native Power Automate Desktop (PAD) console and
 designer on Windows. Search the action library, turn requirements into a plan,
 inspect an existing flow, and build and verify drafts through Windows UI Automation.

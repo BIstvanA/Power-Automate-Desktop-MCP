@@ -5,14 +5,32 @@ from .semantic import catalog, resolve
 from .schema_registry import describe, inspect_schema, compile_inputs
 
 
-def inventory(kb, offset, limit):
+def inventory(kb, offset, limit, query=""):
+    if type(offset) is not int or offset < 0:
+        from .authoring import fail
+        fail("INVALID_OFFSET", "offset must be a non-negative integer.")
+    if type(limit) is not int or not 1 <= limit <= 100:
+        from .authoring import fail
+        fail("INVALID_LIMIT", "limit must be between 1 and 100.")
+    if not isinstance(query, str) or len(query) > 512:
+        from .authoring import fail
+        fail("INVALID_SEARCH", "query must be text no longer than 512 characters.")
     records = catalog(kb)
     ids = [row["action_id"] for row in kb._load("actions")["records"]]
     actions = [describe(resolve(records, key)) for key in ids]
-    return dict(total=len(actions), routes=dict(Counter(a["route"] for a in actions)),
+    needle = query.strip().casefold()
+    if needle:
+        actions = [a for a in actions if needle in " ".join(
+            str(a.get(k, "")) for k in ("action_id", "name", "category", "route")
+        ).casefold()]
+    ordered = sorted(actions, key=lambda a: (str(a.get("action_id", "")).casefold(),
+                                               str(a.get("name", "")).casefold()))
+    return dict(total=len(ordered), routes=dict(Counter(a["route"] for a in ordered)),
                 draft_with_inputs=sum(a["route"] == "native_draft" and bool(a["inputs"]) for a in actions),
-                verification_counts=dict(Counter(a["verification"] for a in actions)),
-                actions=actions[offset:offset+limit], offset=offset)
+                verification_counts=dict(Counter(a["verification"] for a in ordered)),
+                actions=ordered[offset:offset+limit], offset=offset, limit=limit,
+                next_offset=(offset + limit if offset + limit < len(ordered) else None),
+                query=query)
 
 
 def author_action(editor, action_id, parameters, phase, hwnd, category_id, confirm):

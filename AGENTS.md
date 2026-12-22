@@ -1,23 +1,22 @@
-﻿# Development and agent operating guidance
+﻿# Development and client operating guidance
 
-This project controls native Windows Power Automate Desktop via MCP and observed UI Automation. Read README.md, docs/CAPABILITIES.md and docs/NEXT.md before development.
+Use the simple MCP profile unless the task explicitly requires expert debugging.
 
-## Prioritize completion, not repeated refusals
+1. Call `pad_plan` with the flow name and business operations or a natural-language request.
+2. Resolve only explicitly requested missing business inputs.
+3. Obtain draft authorization; call `pad_build(task_id, plan_revision, authorization_evidence)`.
+4. Follow exactly the returned `next_action`.
+5. Call `pad_status` or `pad_inspect(type="task")` for read-only progress.
+6. Execute only separately through `pad_run`; a draft save is not execution.
 
-Treat the user-specified flow requirements as the acceptance criteria. Once a writable designer has been explicitly authorized, proceed through native action insertion, live dialog inspection, parameter binding, save, and verification. Do not stop because an action lacks an archived Knowledge Base field mapping: the *current native PAD dialog* is authoritative for its observed controls. Keep the action catalog as discovery assistance, not a closed list of editable actions.
+Do not replan an unchanged blocked task, replay uncertain mutations, switch tools to evade
+terminal states, discover repeatedly without new evidence, fabricate parameters, or claim
+verified success without evidence.
 
-For long flows, use scroll-aware inventory and global row selection. Never equate off-screen rows with absent actions. If a dialog is open, inspect it and continue or cancel through the native MCP interface; do not ask for manual scrolling or resizing before trying the available UIA operations. When a step fails, re-observe PAD, diagnose the actual failure, and try a different supported native action route. Record what was actually built versus what remains.
+## Development
 
-Do not encode example-specific paths, routing keywords, flow titles, or user conversation content into generic adapter implementations. Keep flow-specific values in per-flow specifications and live action bindings.
-
-## Reliability and verifiable operations
-
-Use the official MCP SDK and native UIA controls; never invent PAD schemas, claim success from a click alone, or modify undocumented PAD storage. Verify action insertion, nesting, field readback, saving and execution separately. Extend unit tests with mocked virtualized canvases and add live Windows evidence as available. Run python -m pytest -q after backend changes.
-
-Prevent duplicate writes after an uncertain timeout. Keep the UIA worker serialized and preserve recoverable state wherever possible. Do not expose credentials, screenshots or raw control values in audit logs. Do not modify the existing portable folder, which can contain user-owned flows.
-
-## Authorization
-
-Honor the local write settings and the user's explicit target flow. Do not modify or run a production flow without specific authorization for that flow and operation. Creation and saving of a draft are distinct from running it. Prefer preview-and-verify for file mutations and other consequential effects. Never silently restore execution authority after reconnecting to a new PAD process or a recovered dialog.
-
-The goal is a dependable PAD authoring agent that makes progress autonomously within the operations it can observe and verify, instead of treating incomplete historical documentation as a refusal.
+Read `README.md`, `docs/CAPABILITIES.md`, `docs/NEXT.md`, and `docs/PHASE6_AUDIT.md`.
+Keep native UIA access serialized. Verify insertion, parameter readback, nesting, save and
+persistence separately. Never modify undocumented PAD storage or restore execution authority.
+Run `python -m pytest -q` after backend changes. Live Windows evidence requires an explicitly
+authorized disposable flow.
