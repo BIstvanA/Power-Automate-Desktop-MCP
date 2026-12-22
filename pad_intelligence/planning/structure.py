@@ -1,9 +1,9 @@
 """Conservative lexical scopes for planned blocks. Never generates UI actions."""
 import re
 
-BLOCKS = {"if", "else", "switch", "case", "loop", "for_each", "while",
+BLOCKS = {"if", "else", "else_if", "switch", "case", "loop", "for_each", "while",
           "try", "catch", "subflow"}
-BRANCHES = {"else": "if", "case": "switch", "catch": "try"}
+BRANCHES = {"else": "if", "else_if": "if", "case": "switch", "catch": "try"}
 
 
 def analyze(flow):
@@ -35,9 +35,18 @@ def analyze(flow):
         if kind in {"continue", "break"} and not any(
                 kinds[k] in {"loop", "for_each", "while"} for k in stack):
             structural.append(f"{key}:outside_loop")
-        operands = kind == "if" and {"First operand", "Second operand"} <= step.parameters.keys()
-        if kind in {"if", "case", "switch", "while", "for_each"} and not operands and not (step.expression or "").strip():
+        required = {
+            "if": {"First operand", "Second operand"},
+            "else_if": {"First operand", "Second operand"},
+            "while": {"First operand", "Second operand"},
+            "case": {"Value to compare"},
+            "switch": {"Value to check"},
+            "for_each": {"Value to iterate"},
+        }.get(kind)
+        if required and not required <= step.parameters.keys() and not (step.expression or "").strip():
             structural.append(f"{key}:missing_expression")
+        if siblings and siblings[-1] == "else_if" and kind not in {"else_if", "else"}:
+            structural.append(f"{key}:expected_alternate_branch")
         path = tuple(stack)
         # Alternate branches cannot read values defined only on the success path.
         scope = path[:-1] if kind in BRANCHES else path

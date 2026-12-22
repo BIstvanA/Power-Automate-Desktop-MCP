@@ -31,9 +31,14 @@ class KnowledgeBase:
         import sys
         from .config import ROOT
         base = ROOT if getattr(sys, "frozen", False) else ROOT / "releases" / "PowerAutomateMCP"
-        return base / "PAD_KnowledgeBase"
+        source = base / "PAD_KnowledgeBase"
+        if source.is_dir() or getattr(sys, "frozen", False):
+            return source
+        return Path(sys.prefix) / "share" / "power-automate-mcp" / "PAD_KnowledgeBase"
 
     def clear_cache(self, kind: str | None = None) -> None:
+        if kind in (None, "actions", "action_details"):
+            self._ranking_index = None
         if kind is None: self._cache.clear()
         else: self._cache.pop(kind, None)
 

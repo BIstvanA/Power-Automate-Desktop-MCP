@@ -11,9 +11,11 @@ TESTED_VERSION = json.loads((_package / "compatibility.json").read_text())["test
 def _source_version():
     root = _package.parent
     digest = sha256()
-    for path in [root / "server.py", _package / "compatibility.json",
-                 *sorted(_package.glob("*.py"), key=lambda p: p.name)]:
-        digest.update(path.name.encode() + b"\\0" + path.read_text(encoding="utf-8").encode())
+    paths = [root / "server.py", _package / "compatibility.json", *_package.glob("*.py"),
+             *(root / "pad_intelligence").rglob("*.py"),
+             root / "pad_intelligence" / "skill_assets" / "skills.json"]
+    for path in sorted(paths, key=lambda p: p.relative_to(root).as_posix()):
+        digest.update(path.relative_to(root).as_posix().encode() + b"\\0" + path.read_text(encoding="utf-8").encode())
     return "0+src." + digest.hexdigest()[:12]
 
 

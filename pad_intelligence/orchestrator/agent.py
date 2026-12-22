@@ -8,6 +8,7 @@ from pad_intelligence.agents.builder import BuilderAgent
 from pad_intelligence.agents.quality import QualityRecoveryAgent
 from pad_intelligence.planning.validator import validate_flow
 from pad_intelligence.orchestrator.state import TaskState
+from pad_intelligence.orchestrator.tasks import AuthoringTasks
 from pad_intelligence.skills.dispatcher import SkillDispatcher
 from pad_intelligence.skills.contracts import SkillContext
 from pad_intelligence.recovery.policy import decide_retry
@@ -28,6 +29,7 @@ class PADOrchestrator:
         self.builder = builder or BuilderAgent()
         self.quality = quality or QualityRecoveryAgent()
         self.skills = skill_dispatcher or SkillDispatcher()
+        self.tasks = AuthoringTasks()
         self._register_handlers()
         self.core_skills = [manifest.name for manifest in self.skills.registry.resolve(CORE_SKILLS)]
 

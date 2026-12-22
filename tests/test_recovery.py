@@ -159,7 +159,8 @@ def test_recover_dialog_dry_run_and_reject_mismatch(monkeypatch):
     root=object()
     author=SimpleNamespace(_designer=lambda hwnd,*args:(root,{"process_created":1},"Example"),
                            _policy=lambda name:None,
-                           _snapshot=lambda root,meta:{"complete_single_subflow":True,"error_count":0,"action_count":2})
+                           _snapshot=lambda root,meta:{"complete_single_subflow":True,"error_count":0,"action_count":2,
+                                                       "subflow_count":1})
     x=DiscoveredAuthoring(author,None)
     monkeypatch.setattr(module,"candidates",lambda parent,kind=None,aid=None,name=None:[dialog]
                         if kind=="Window" else [])

@@ -5,35 +5,62 @@ from pad_mcp.models import PadError
 from pad_mcp.schema_registry import compile_inputs, schema
 from pad_mcp.semantic import catalog, resolve, validate
 from .structure import analyze
-from pad_mcp.discovered import PAIRED
+from pad_mcp.inspection import NATIVE_BLOCKS
 
 
-def draft_sequence(flow, records, analysis):
+def draft_sequence(flow, records, analysis, *, include_bindings=False):
     """Compile explicit preorder nodes into supervised insertions from an empty Main."""
     if analysis["structural_errors"] or analysis["dataflow_errors"] or not flow.steps:
         return {"available": False, "reason": "invalid_or_empty_structure"}
-    rows, operations = [], []
+    rows, operations, boundaries = [], [], {}
+    branch_kinds = {"LanguageConstructs.Else": "else", "LanguageConstructs.ElseIf": "else_if",
+                    "LanguageConstructs.Case": "case"}
+    loop_jumps = {"LanguageConstructs.Break": "break", "LanguageConstructs.Continue": "continue"}
+    expression_labels = {"switch": "Value to check", "case": "Value to compare",
+                         "for_each": "Value to iterate"}
     for step in flow.steps:
         try:
             info = schema(resolve(records, step.action_id or ""))
             if (info["action_id"], info["automation_id"], info["category"], info["name"]) != (
                     step.action_id, step.automation_id, step.category, step.display_name):
                 raise ValueError
-            block = PAIRED.get(step.automation_id)
-            if (info["route"] != "native_draft" or step.expression or
-                    (block and step.structural_kind != block.casefold()) or
-                    (not block and step.structural_kind)):
+            native = step.automation_id
+            block = NATIVE_BLOCKS.get(native)
+            branch = branch_kinds.get(native)
+            kind = block[1] if block else branch or loop_jumps.get(native)
+            if step.structural_kind != kind:
                 raise ValueError
-            bindings = compile_inputs(info, {k: v.value for k,v in step.parameters.items()})
-        except (PadError, ValueError, TypeError):
+            parameters = {k: v.value for k,v in step.parameters.items()}
+            if step.expression:
+                label = expression_labels.get(kind)
+                # Pass a single PAD operand through verbatim. Full predicates
+                # require explicit native operand and operator mappings.
+                if label is None or label in parameters:
+                    raise ValueError
+                parameters[label] = step.expression
+            if (info["route"] not in {"native_draft", "semantic"} and
+                    (native not in loop_jumps and native != "LanguageConstructs.Else" or parameters)):
+                raise ValueError
+            operator = parameters.pop("Operator", None) if kind in {"if", "else_if", "while"} else None
+            if operator is not None and (not isinstance(operator, str) or not operator.strip() or len(operator) > 512):
+                raise ValueError
+            bindings = compile_inputs(info, parameters)
+            boundary = boundaries[step.parent_id] if step.parent_id else None
+            at = rows.index(boundary) if boundary else len(rows)
+        except (PadError, ValueError, TypeError, KeyError):
             return {"available": False, "reason": "manual_mapping_required", "step_id": step.step_id}
-        at = rows.index((step.parent_id, "End")) if step.parent_id else len(rows)
         operations.append(dict(step_id=step.step_id, action_id=step.action_id,
-                               category_label=step.category, before_end=at+1 if step.parent_id else None,
+                               category_label=step.category, before_end=at+1 if boundary else None,
                                expected_count=len(rows), binding_count=len(bindings)))
+        if include_bindings:
+            operations[-1]["bindings"] = bindings
+            operations[-1]["operator"] = operator
         rows.insert(at, (step.step_id, step.display_name))
         if block:
-            rows.insert(at+1, (step.step_id, "End"))
+            boundaries[step.step_id] = (step.step_id, "End")
+            rows.insert(at+1, boundaries[step.step_id])
+        elif branch:
+            boundaries[step.step_id] = boundary
     return {"available": True, "operations": operations, "expected_rows": [n for _, n in rows],
             "requires_live_inspection": True, "execution_authorized": False}
 
@@ -65,9 +92,19 @@ def review(flow, kb, snapshot=None):
                     route = info["route"]
                     if route == "native_draft":
                         compile_inputs(info, params)
-            except (PadError, ValueError, TypeError) as exc:
+            except PadError as exc:
                 route = "review_inputs"
                 issues.append(dict(step_id=key, code=getattr(exc, "code", "IDENTITY_OR_PARAMETERS")))
+            except (ValueError, TypeError):
+                route = "review_inputs"
+                try:
+                    current=schema(resolve(records, step.action_id or ""))
+                    mismatch=((step.action_id, step.automation_id, step.display_name, step.category) !=
+                              (current["action_id"],current["automation_id"],current["name"],current["category"]))
+                    if mismatch:
+                        issues.append(dict(step_id=key, code="IDENTITY_OR_PARAMETERS"))
+                except (PadError, ValueError, TypeError):
+                    pass
         routes.append(dict(step_id=key, route=route))
     if specs and len(specs) == len(flow.steps):
         try:

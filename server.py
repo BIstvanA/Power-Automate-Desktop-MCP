@@ -10,7 +10,7 @@ from pad_mcp.worker import Worker
 from pad_mcp.windows import Windows
 from pad_mcp.catalog import Catalog
 from pad_mcp.detection import installed
-from pad_mcp.authoring import Authoring, ActionSpec, FlowSpec, ADAPTERS, TESTED_VERSION
+from pad_mcp.authoring import Authoring, ActionSpec, BatchActionSpec, FlowSpec, ADAPTERS, ADAPTER_MATURITY, ACTION_IDS, TESTED_VERSION
 from pad_mcp.library import NativeLibrary
 from pad_mcp.discovered import DiscoveredAuthoring, FieldBinding
 from pad_mcp.knowledge import KnowledgeBase
@@ -19,7 +19,14 @@ from pad_intelligence.models import TaskRequest, RequestedOperation, FlowSpec as
 from pad_intelligence.orchestrator.agent import PADOrchestrator
 from pad_intelligence.planning.review import review
 
+from pad_intelligence.orchestrator.task_store import ProtectedTaskStore
+from pad_intelligence.orchestrator import mixed
+from pad_mcp.models import PadError
+import sys
+
 pad_orchestrator = PADOrchestrator()
+if sys.platform == "win32":
+    pad_orchestrator.tasks.store = ProtectedTaskStore()
 
 settings = load_settings()
 worker = Worker(settings, configure_logging())
@@ -28,7 +35,10 @@ catalog = Catalog(windows, settings)
 author = Authoring(windows, settings)
 native_library = NativeLibrary(author)
 discovered = DiscoveredAuthoring(author,native_library)
-mcp = FastMCP("Power Automate MCP")
+mcp = FastMCP("Power Automate MCP", instructions=(
+    "Use pad_discover_batch for offline discovery. Prepare structured or explicit native drafts once. "
+    "Continue with the current task ID and revision only within authorized scope. "
+    "Reconcile interrupted tasks before any further edits. Execution requires separate authorization."))
 mcp._mcp_server.version = __version__
 knowledge = KnowledgeBase()
 kb_guard = KBGuard(knowledge)
@@ -59,6 +69,43 @@ async def pad_tool_inventory(include_schemas: bool = False) -> dict:
 async def pad_inspect_flow(hwnd: Handle) -> dict:
     """Read visible action order with tentative English conditional nesting. No edits."""
     return await worker.call("inspect_flow", lambda: outline(author.inventory(hwnd)))
+
+
+@mcp.tool()
+async def pad_save_reopen_subflows(hwnd: Handle, expected_name: Short, confirm: bool = False) -> dict:
+    """Save and reopen a disposable multi-subflow draft, comparing every rendered tab."""
+    return await worker.call("save_reopen_subflows", author.save_reopen_multi, hwnd, expected_name,
+                             confirm, category="persistence")
+
+
+@mcp.tool()
+async def pad_create_subflow(hwnd: Handle, name: Short, dry_run: bool = True, confirm: bool = False) -> dict:
+    """Create one named subflow and verify the full rendered name set and count."""
+    return await worker.call("create_subflow", author.create_subflow, hwnd, name, dry_run, confirm)
+
+
+@mcp.tool()
+async def pad_bind_native_predicate(hwnd: Handle, first: FieldBinding, operator: FieldBinding,
+                                    second: FieldBinding, dry_run: bool = True, confirm: bool = False) -> dict:
+    """Bind two operands and an exact operator in a previously opened native predicate dialog."""
+    if (first.operation != "text" or first.name != "First operand"
+            or second.operation != "text" or second.name != "Second operand"
+            or operator.operation != "choice" or operator.name != "Operator"):
+        return {"ok": False, "error": {"code": "INVALID_PREDICATE_BINDINGS"}}
+
+    def bind():
+        pending = discovered.pending.get(hwnd, {}).get("entry", {})
+        if pending.get("action_id") not in {"LanguageConstructs.If", "LanguageConstructs.ElseIf",
+                                             "LanguageConstructs.While"}:
+            raise PadError("PREDICATE_DIALOG_REQUIRED", "Begin an exact If, Else if or Loop condition action.")
+        return discovered.commit(hwnd, [operator, first, second], dry_run, confirm)
+    return await worker.call("bind_native_predicate", bind)
+
+
+@mcp.tool()
+async def pad_inspect_subflows(hwnd: Handle) -> dict:
+    """Read rendered subflow tabs and the selected subflow label without switching tabs."""
+    return await worker.call("inspect_subflows", author.inspect_subflows, hwnd)
 
 
 @mcp.tool()
@@ -175,7 +222,13 @@ async def pad_check_compatibility(hwnd: Handle) -> dict:
 @mcp.tool()
 async def pad_get_capabilities() -> dict:
     """Report actual scope and limitations; no placeholder authoring tools."""
+    from collections import Counter
     return {"version": __version__, "read_only": not settings.ui_write_enabled,
+        "tool_count": len(await mcp.list_tools()), "tool_profile": TOOL_PROFILE,
+        "adapter_registry": {"registered": len(ADAPTERS), "maturity_counts": dict(Counter(ADAPTER_MATURITY.values())),
+                             "note": "Registration and historical evidence do not certify the current native session."},
+        "task_continuation": {"storage": "process_memory", "capacity": pad_orchestrator.tasks.capacity,
+                              "durable": pad_orchestrator.tasks.store is not None, "opt_in": True, "uncertain_mutations_replayed": False},
         "screenshots_enabled": settings.screenshots_enabled,
         "catalog_persistence_enabled": settings.catalog_persistence_enabled,
         "implemented": ["tool inventory", "offline knowledge search and action lookup", "semantic validation", "conditional flow outline", "UIA truncation reasons", "installation detection", "PAD window discovery", "UIA inspection", "supervised control interaction", "candidate catalog", "opt-in screenshot",
@@ -183,13 +236,14 @@ async def pad_get_capabilities() -> dict:
         "separate same-session native draft evidence and verified draft saving", "resumable structured authoring", "opt-in run and stop requests", "explicit post-restart semantic execution reauthorization", "passive and confirmed native library navigation", "on-demand action discovery from the bundled Knowledge Base", "packaged PAD Intelligence skill manifests and runtime handlers", "per-operation read-only PAD Intelligence planning with structured task operations", "eight runtime-dispatched core coordination skills", "per-step authoring strategy and validation reports", "deterministic file/folder operation decomposition and typed dependency graphs", "supervised discovered-action dialog authoring including documented outputs", "known output previews", "native PAD console My flows navigation"],
         "compatibility_mode": "adaptive", "tested_pad_version": TESTED_VERSION, "semantic_adapter_version": __version__, "knowledge_base": knowledge.status(), "execution_enabled": settings.semantic_execution_enabled,
         "supported_action_names": list(ADAPTERS),
-        "not_supported": ["arbitrary flow CRUD", "native backup/restore", "full action schemas", "durable execution identity/logs/debugging", "selector management", "durable Intelligence task continuation", "nested structural block compilation", "general Excel/Outlook/PDF/browser workflow recipes", "unrestricted autonomous authoring"],
+        "not_supported": ["arbitrary flow CRUD", "native backup/restore", "full action schemas", "durable execution identity/logs/debugging", "selector management", "nested structural block compilation", "general Excel/Outlook/PDF/browser workflow recipes", "unrestricted autonomous authoring"],
         "note": "Read-only inspection, library navigation, native draft authoring, verified draft saving, structured semantic authoring and execution eligibility are separate. Native drafts never grant execution eligibility. Reopened flows do not automatically inherit execution provenance. Five-step authoring and native Run were live-tested only on the stated baseline. Stop, durable run history and reopen persistence are not verified; discovered action leaves are not complete semantic schemas."}
 
 @mcp.tool()
 async def pad_health_check() -> dict:
     """Read-only availability and worker state."""
     return {"ok": not worker.quarantined, "quarantined": worker.quarantined,
+            "worker_timings": dict(worker.timings),
             "operation_counts": [dict(operation=op, outcome=status, code=code, count=count)
                                  for (op, status, code), count in worker.outcomes.items()],
             "windows": await worker.call("health", windows.list_windows)}
@@ -200,14 +254,31 @@ async def pad_list_authoring_actions(include_catalog: bool = False,
                                      offset: Annotated[int, Field(ge=0)] = 0,
                                      limit: Annotated[int, Field(ge=1, le=100)] = 20) -> dict:
     """List semantic adapters or page all catalog routes and observed inputs with include_catalog."""
+    if offset < 0 or not 1 <= limit <= 100:
+        return {"ok": False, "error": {"code": "INVALID_REQUEST", "message": "Require offset >= 0 and limit between 1 and 100."}}
     if include_catalog:
-        return await worker.call("catalog_inventory", catalog_inventory, knowledge, offset, limit)
+        return {"ok": True, "data": catalog_inventory(knowledge, offset, limit)}
     info = await worker.call("installed", installed)
     versions = sorted({p["file_version"] for p in info.get("data", {}).get("process_candidates", [])
                        if p.get("file_version") and p["process_name"].casefold()=="pad.designer.exe"})
+    from pad_mcp.authoring import ACTION_SCHEMAS
+    existing = {name for name, maturity in ADAPTER_MATURITY.items() if maturity == "native_verified"}
+    actions=[]
+    for name,data in sorted(ADAPTERS.items(), key=lambda item: (item[0].casefold(), item[0])):
+        required, optional = ACTION_SCHEMAS[name]
+        native_status = "offline_schema_and_dispatch" if name in existing else "native_windows_pending"
+        actions.append({"name": name, "action_id": ACTION_IDS[name],
+                        "parameters": sorted(required), "optional_parameters": sorted(optional),
+                        "compatibility": "tested_schema" if name in existing else "catalog_resolved_native_mapping_pending",
+                        "native_verification_status": "native_windows_verified" if name in existing and versions == [TESTED_VERSION] else native_status,
+                        "offline_tests": "passed" if name in existing else "coverage_required",
+                        })
     return {"ok": True, "pad_version": versions[0] if len(versions)==1 else None,
             "designer_versions": versions, "tested_pad_version": TESTED_VERSION,
-            "actions": [{"name": name, "parameters": list(data[2]), "optional_parameters": ["auto_close_seconds"] if name=="Display message" else []} for name,data in ADAPTERS.items()]}
+            "structured_adapter_count": len(ADAPTERS),
+            "offset": offset, "limit": limit, "total": len(actions),
+            "next_offset": offset + limit if offset + limit < len(actions) else None,
+            "actions": actions[offset:offset + limit]}
 
 @mcp.tool()
 async def pad_get_recovery_state() -> dict:
@@ -269,11 +340,29 @@ async def pad_get_flow_actions(hwnd: Handle) -> dict:
 
 @mcp.tool()
 async def pad_add_action(hwnd: Handle, action: ActionSpec, dry_run: bool = True, confirm: bool = False,
-                         expected_count: int | None = None) -> dict:
-    """Append one adaptive native action; verify the sequence after saving its dialog."""
+                         expected_count: int | None = None,
+                         before_index: Annotated[int, Field(ge=1)] | None = None,
+                         parent_id: Short | None = None,
+                         branch: Literal["main","if","else","loop","error"] | None = None) -> dict:
+    """Insert one adaptive native action at a verified global row, then configure and verify it."""
     guard = kb_guard.check("pad_add_action", actions=[action.action])
     if not guard["ok"]: return guard
-    return await guarded_call(guard, "add_action", author.add, hwnd, action, dry_run, confirm, expected_count)
+    return await guarded_call(guard, "add_action", author.add, hwnd, action, dry_run, confirm,
+                              expected_count, before_index, parent_id, branch)
+
+@mcp.tool()
+async def pad_batch_add_actions(hwnd: Handle,
+                                steps: Annotated[list[BatchActionSpec], Field(min_length=1, max_length=200)],
+                                dry_run: bool = True, confirm: bool = False,
+                                save_checkpoints: bool = False,
+                                expected_count: int | None = None) -> dict:
+    """Validate and author an ordered batch serially through the existing structured adapter."""
+    guard = kb_guard.check("pad_batch_add_actions",
+                           actions=[step.action.action for step in steps])
+    if not guard["ok"]:
+        return guard
+    return await guarded_call(guard, "batch_add_actions", author.batch_add,
+                              hwnd, steps, dry_run, confirm, save_checkpoints, expected_count)
 
 @mcp.tool()
 async def pad_validate_flow(hwnd: Handle) -> dict:
@@ -281,9 +370,10 @@ async def pad_validate_flow(hwnd: Handle) -> dict:
     return await worker.call("validate_flow", author.audit, hwnd)
 
 @mcp.tool()
-async def pad_save_flow(hwnd: Handle, dry_run: bool = True, confirm: bool = False) -> dict:
-    """Save verified semantic evidence or a matching same-session native draft; never publish or claim persistence."""
-    return await worker.call("save_flow",author.save,hwnd,dry_run,confirm)
+async def pad_save_flow(hwnd: Handle, dry_run: bool = True, confirm: bool = False,
+                        expected_actions: Annotated[list[dict], Field(max_length=1000)] | None = None) -> dict:
+    """Save a verified draft. Supply exact observed rows to reconcile a draft after reconnecting."""
+    return await worker.call("save_flow",author.save,hwnd,dry_run,confirm,expected_actions)
 
 @mcp.tool()
 async def pad_verify_saved_draft(hwnd: Handle, expected_name: Short, dry_run: bool = True,
@@ -319,6 +409,11 @@ async def pad_stop_flow(hwnd: Handle, dry_run: bool = True, confirm: bool = Fals
 async def pad_create_flow_from_spec(spec: FlowSpec, dry_run: bool = True, confirm: bool = False,
                                     existing_hwnd: Handle | None = None) -> dict:
     """Create or resume an exact same-session structured plan; append missing steps only and never execute."""
+    return await _execute_flow_spec(spec, dry_run, confirm, existing_hwnd)
+
+
+async def _execute_flow_spec(spec, dry_run=True, confirm=False, existing_hwnd=None,
+                             progress=None, max_actions=None, task=None):
     from pad_mcp.semantic import validate, PadError
     try:
         guard = validate(knowledge, spec.actions)
@@ -336,11 +431,13 @@ async def pad_create_flow_from_spec(spec: FlowSpec, dry_run: bool = True, confir
         prefix=result["data"]
         return {**guard,"dry_run":True,"name":spec.name,
                 "verified_prefix_count":prefix["verified_prefix_count"],
-                "remaining_actions":prefix["remaining_actions"],
+                "remaining_actions":prefix["remaining_actions"], "task_evidence":prefix.get("task_evidence"),
                 "save_draft":spec.save_draft}
     if not confirm:
         return {"ok":False,"error":{"code":"CONFIRM_REQUIRED","message":"Explicit confirmation required."}}
     if existing_hwnd is None:
+        if task:
+            pad_orchestrator.tasks.before_mutation(task.task_id, "create", None, 0)
         result=await worker.call("plan_create", author.create, spec.name, False, True)
         if not result["ok"]:
             return result
@@ -355,7 +452,23 @@ async def pad_create_flow_from_spec(spec: FlowSpec, dry_run: bool = True, confir
     start_count=state.get("verified_prefix_count",0)
     if existing_hwnd is None:
         start_count=0
+    if progress:
+        if task and task.durable:
+            if existing_hwnd is None:
+                observed = await worker.call("plan_inventory", author.plan_inventory, hwnd, spec)
+                if not observed["ok"]:
+                    return observed
+                state = observed["data"]
+            if (state["verified_prefix_count"] != start_count or
+                    (task.evidence and task.evidence != state["task_evidence"])):
+                return {"ok": False, "error": {"code": "TASK_EVIDENCE_CHANGED", "message": "Reconcile the changed designer."}}
+            progress(hwnd, start_count, state["task_evidence"])
+        else:
+            progress(hwnd, start_count, {})
     for i in range(start_count,len(spec.actions)):
+        if max_actions is not None and i - start_count >= max_actions:
+            return {"ok": True, "paused": True, "hwnd": hwnd, "executed": False,
+                    "last_verified_action_count": i}
         prefix=await worker.call("plan_revalidate",author.plan_inventory,hwnd,spec)
         if not prefix["ok"]:
             return {"ok":False,"hwnd":hwnd,"last_verified_action_count":i,
@@ -364,11 +477,23 @@ async def pad_create_flow_from_spec(spec: FlowSpec, dry_run: bool = True, confir
             return {"ok":False,"hwnd":hwnd,"last_verified_action_count":i,
                     "error":{"code":"PLAN_PREFIX_CHANGED","message":"Structured plan prefix changed before append."}}
         action=spec.actions[i]
+        if task:
+            pad_orchestrator.tasks.before_mutation(task.task_id, "append", hwnd, i)
         result=await worker.call("plan_add", author.add, hwnd, action, False, True, i)
         if not result["ok"]:
             return {"ok":False,"hwnd":hwnd,"last_verified_action_count":i,"failed_action":action.action,
                     "error":result["error"],"note":"Inspect the partial flow before resuming; no automatic replay."}
         state=result["data"]
+        if progress:
+            if task and task.durable:
+                observed = await worker.call("plan_inventory", author.plan_inventory, hwnd, spec)
+                if not observed["ok"]:
+                    return observed
+                if observed["data"]["verified_prefix_count"] != i + 1:
+                    return {"ok": False, "error": {"code": "APPEND_UNVERIFIED", "message": "Unexpected prefix after append."}}
+                progress(hwnd, i + 1, observed["data"]["task_evidence"])
+            else:
+                progress(hwnd, i + 1, {})
     if spec.save_draft:
         prefix=await worker.call("plan_before_save",author.plan_inventory,hwnd,spec)
         if not prefix["ok"]:
@@ -377,11 +502,176 @@ async def pad_create_flow_from_spec(spec: FlowSpec, dry_run: bool = True, confir
         if prefix["data"]["verified_prefix_count"] != len(spec.actions):
             return {"ok":False,"hwnd":hwnd,"last_verified_action_count":prefix["data"]["verified_prefix_count"],
                     "error":{"code":"PLAN_PREFIX_CHANGED","message":"Complete plan prefix failed verification before Save."}}
-        result=await worker.call("plan_save", author.save, hwnd, False, True)
+        if task:
+            pad_orchestrator.tasks.before_mutation(task.task_id, "save", hwnd, len(spec.actions))
+        result=await worker.call("plan_save", author.save, hwnd, False, True, category="persistence")
         if not result["ok"]:
             return {"ok":False,"hwnd":hwnd,"last_verified_action_count":len(spec.actions),"error":result["error"]}
         state=result["data"]
+    if spec.verify_persistence:
+        if task:
+            pad_orchestrator.tasks.before_mutation(task.task_id, "reopen", hwnd, len(spec.actions))
+        reopened = await worker.call("verify_saved_draft", author.verify_reopen,
+                                     hwnd, spec.name, False, True, category="persistence")
+        if not reopened["ok"]:
+            return {"ok": False, "hwnd": hwnd, "last_verified_action_count": len(spec.actions),
+                    "error": reopened["error"]}
+        state = {**state, **reopened["data"]}
+        if progress:
+            progress(state["hwnd"], len(spec.actions))
     return {**guard,"authored":True,"executed":False,"data":state}
+
+
+async def _execute_mixed(task, progress, limit):
+    tasks = pad_orchestrator.tasks
+    spec, hwnd = task.spec, task.hwnd
+    sequence = mixed.compile_draft(spec, knowledge)
+    start = task.verified_actions
+    if hwnd is None:
+        tasks.before_mutation(task.task_id, "create", None, 0)
+        created = await worker.call("plan_create", author.create, spec.name, False, True)
+        if not created["ok"]:
+            return created
+        hwnd = created["data"]["hwnd"]
+    observed = await worker.call("mixed_inventory", mixed.inspect_prefix, discovered,
+                                 hwnd, spec, task.evidence, start)
+    if not observed["ok"]:
+        return observed
+    evidence = observed["data"]["evidence"]
+    progress(hwnd, start, evidence)
+    state = observed["data"]["state"]
+    stop = min(start + limit, len(spec.steps))
+    if start < stop:
+        categories = await worker.call("native_categories", native_library.list_categories, hwnd, True)
+        if not categories["ok"]:
+            return categories
+        for op in sequence["operations"][start:stop]:
+            ids = [row["category_id"] for row in categories["data"] if row["name"] == op["category_label"]]
+            if len(ids) != 1 or not ids[0]:
+                raise PadError("CATEGORY_AMBIGUOUS", "Require one visible category for " + op["step_id"])
+            op["category"] = ids[0]
+    from pad_mcp.checkpoints import snapshot_digest
+    for index in range(start, stop):
+        op = sequence["operations"][index]
+        if state["action_count"] != op["expected_count"]:
+            raise PadError("PLAN_PREFIX_CHANGED", "Unexpected row count before " + op["step_id"])
+        tasks.before_mutation(task.task_id, "mixed_insert", hwnd, index)
+        result = await worker.call("mixed_insert", mixed.insert, discovered, hwnd, op, op["category"], evidence)
+        if not result["ok"]:
+            return result
+        state = result["data"]
+        evidence = dict(evidence, rows=snapshot_digest(state["actions"]))
+        progress(hwnd, index + 1, evidence)
+    if stop < len(spec.steps):
+        return dict(ok=True, paused=True, hwnd=hwnd)
+    if [row["action"] for row in state["actions"]] != sequence["expected_rows"]:
+        raise PadError("STRUCTURE_MISMATCH", "Complete block sequence differs from the compiled plan.")
+    if spec.save_draft:
+        tasks.before_mutation(task.task_id, "save", hwnd, stop)
+        saved = await worker.call("plan_save", author.save, hwnd, False, True, state["actions"], category="persistence")
+        if not saved["ok"]:
+            return saved
+        state = saved["data"]
+    if spec.verify_persistence:
+        tasks.before_mutation(task.task_id, "reopen", hwnd, stop)
+        reopened = await worker.call("verify_saved_draft", author.verify_reopen, hwnd, spec.name, False, True,
+                                     category="persistence")
+        if not reopened["ok"]:
+            return reopened
+        state = {**state, **reopened["data"]}
+        hwnd = state["hwnd"]
+    return dict(ok=True, authored=True, hwnd=hwnd, data=state, executed=False)
+
+
+@mcp.tool()
+async def pad_compile_conjunction(spec: mixed.MixedDraft, step_id: Short,
+    comparisons: Annotated[list[mixed.Comparison], Field(min_length=2, max_length=20)]) -> dict:
+    """Compile explicit AND comparisons into nested native If nodes without UI writes."""
+    try:
+        revised = mixed.compile_conjunction(spec, step_id, comparisons, knowledge)
+    except PadError as exc:
+        return {"ok": False, "error": {"code": exc.code, "message": exc.message}}
+    except ValueError:
+        return {"ok": False, "error": {"code": "INVALID_PREDICATE_PLAN"}}
+    return {"ok": True, "spec": revised.model_dump(mode="json")}
+
+
+@mcp.tool()
+async def pad_revise_authoring_task(task_id: Short, revision: int, spec: FlowSpec | mixed.MixedDraft,
+                                    dry_run: bool = True) -> dict:
+    """Preview or replace unbuilt steps. Further continuation requires the new revision and confirmation."""
+    try:
+        if isinstance(spec, mixed.MixedDraft):
+            mixed.compile_draft(spec, knowledge)
+        else:
+            from pad_mcp.semantic import validate
+            validate(knowledge, spec.actions)
+    except PadError as exc:
+        return pad_orchestrator.tasks.error(exc.code, exc.message, task_id)
+    return await pad_orchestrator.tasks.revise(task_id, worker.session, revision, spec, dry_run)
+
+
+@mcp.tool()
+async def pad_prepare_authoring_task(spec: FlowSpec | mixed.MixedDraft, existing_hwnd: Handle | None = None, durable: bool = False) -> dict:
+    """Validate and retain a structured plan for bounded continuation. No native writes or execution."""
+    if isinstance(spec, mixed.MixedDraft):
+        try:
+            mixed.compile_draft(spec, knowledge)
+        except PadError as exc:
+            return pad_orchestrator.tasks.error(exc.code, exc.message)
+        evidence = None
+        if existing_hwnd:
+            observed = await worker.call("mixed_preview", mixed.inspect_prefix, discovered, existing_hwnd, spec, {}, 0)
+            if not observed["ok"]:
+                return observed
+            evidence = observed["data"]["evidence"]
+        return pad_orchestrator.tasks.create(spec, worker.session, existing_hwnd, durable, evidence)
+    preview = await _execute_flow_spec(spec, True, False, existing_hwnd)
+    if not preview.get("ok"):
+        return preview
+    return pad_orchestrator.tasks.create(spec, worker.session, existing_hwnd, durable,
+                                         preview.get("task_evidence"), preview["verified_prefix_count"])
+
+
+@mcp.tool()
+async def pad_list_authoring_tasks() -> dict:
+    """List retained task IDs and compact progress without native calls."""
+    return pad_orchestrator.tasks.list_tasks()
+
+
+@mcp.tool()
+async def pad_reconcile_authoring_task(task_id: Short, confirm: bool = False, evidence_changed: bool = False) -> dict:
+    """Confirm renewed draft scope and reconcile the same designer. Never inserts, saves or runs."""
+    async def inspect(task):
+        if task.hwnd is None:
+            if task.pending_mutation or task.verified_actions:
+                return {"ok": False, "error": {"code": "CREATE_UNCERTAIN", "message": "Cannot repeat an uncertain creation."}}
+            return {"ok": True, "data": {"hwnd": None, "verified_prefix_count": 0}}
+        if isinstance(task.spec, mixed.MixedDraft):
+            if task.pending_mutation:
+                return pad_orchestrator.tasks.error("MUTATION_UNCERTAIN", "Inspect the pending native operation before any further edits.")
+            return await worker.call("mixed_reconcile", mixed.inspect_prefix, discovered, task.hwnd, task.spec,
+                                     task.evidence, task.verified_actions, True)
+        return await worker.call("task_reconcile", author.reconcile_task, task.hwnd, task.spec,
+                                 task.verified_actions, task.evidence, task.pending_mutation)
+    return await pad_orchestrator.tasks.reconcile(task_id, worker.session, inspect, confirm, evidence_changed)
+
+
+@mcp.tool()
+async def pad_get_authoring_task(task_id: Short) -> dict:
+    """Read retained task progress without invoking the native worker, including during quarantine."""
+    return pad_orchestrator.tasks.view(task_id)
+
+
+@mcp.tool()
+async def pad_continue_authoring_task(task_id: Short, confirm: bool = False,
+                                       max_actions: Annotated[int, Field(ge=1, le=200)] = 20, revision: int = 1) -> dict:
+    """Advance a retained plan through existing authoring checks; never replay an uncertain advance or run a flow."""
+    async def execute(spec, hwnd, progress):
+        if isinstance(spec, mixed.MixedDraft):
+            return await _execute_mixed(pad_orchestrator.tasks.records[task_id], progress, max_actions)
+        return await _execute_flow_spec(spec, False, True, hwnd, progress, max_actions, pad_orchestrator.tasks.records[task_id])
+    return await pad_orchestrator.tasks.advance(task_id, worker.session, execute, confirm, revision)
 
 
 @mcp.tool()
@@ -486,25 +776,68 @@ async def pad_author_catalog_action(action_id: Short, parameters: dict[str, str]
 @mcp.tool()
 async def pad_begin_discovered_action(hwnd: Handle, category_id: Short, action_id: Short,
                                       dry_run: bool = True, confirm: bool = False,
-                                      before_end: Annotated[int, Field(ge=2)] | None = None) -> dict:
+                                      before_end: Annotated[int, Field(ge=2)] | None = None,
+                                      before_index: Annotated[int, Field(ge=2)] | None = None) -> dict:
     """Resolve an exact KB action; report scan_required on dry-run cache misses, otherwise verify its native leaf before insertion."""
-    return await worker.call("begin_discovered",discovered.begin,hwnd,category_id,action_id,dry_run,confirm,before_end)
+    return await worker.call("begin_discovered",discovered.begin,hwnd,category_id,action_id,dry_run,confirm,before_end,before_index)
 
 @mcp.tool()
 async def pad_commit_discovered_action(hwnd: Handle,
                                        bindings: Annotated[list[FieldBinding], Field(max_length=200)],
-                                       dry_run: bool = True, confirm: bool = False) -> dict:
-    """Configure up to 200 documented native draft fields and save; never grants execution eligibility."""
+                                       dry_run: bool = True, confirm: bool = False,
+                                       save: bool = True) -> dict:
+    """Configure observed native draft fields. Set save=false to inspect newly revealed fields before saving."""
     if len(bindings)>200:
         return {"ok":False,"error":{"code":"TOO_MANY_FIELDS","message":"At most 200 explicit field bindings are supported."}}
     guard = kb_guard.check("pad_commit_discovered_action")
     if not guard["ok"]: return guard
-    return await guarded_call(guard, "commit_discovered", discovered.commit, hwnd, bindings, dry_run, confirm)
+    return await guarded_call(guard, "commit_discovered", discovered.commit, hwnd, bindings, dry_run, confirm, save)
 
 @mcp.tool()
 async def pad_cancel_discovered_action(hwnd: Handle, dry_run: bool = True, confirm: bool = False) -> dict:
     """Cancel the exact pending action dialog and verify the visible sequence is unchanged."""
     return await worker.call("cancel_discovered", discovered.cancel, hwnd, dry_run, confirm)
+
+
+@mcp.tool()
+async def pad_discover_batch(queries: Annotated[list[Short], Field(min_length=1, max_length=200)],
+                             pad_version: Short | None = None, include_schemas: bool = True,
+                             limit: Annotated[int, Field(ge=1, le=5)] = 3) -> dict:
+    """Resolve exact IDs/names or lexical alternatives. Return each unique matched schema once."""
+    from pad_mcp.semantic import catalog
+    from pad_mcp.schema_registry import inspect_schema
+    from pad_mcp.action_resolver import resolve_actions
+    matches, schemas, memo = [], {}, {}
+    try:
+        records = catalog(knowledge)
+        for query in queries:
+            key = query.strip().casefold()
+            if not key:
+                return {"ok": False, "error": {"code": "EMPTY_QUERY"}}
+            if key not in memo:
+                exact = records.get(key, [])
+                if exact:
+                    items = [dict(action_id=a["action_id"], name=a["display_name"],
+                                  category=a["category_name"]) for a in exact[:limit]]
+                else:
+                    items = [dict(action_id=a["action_id"], name=a["display_name"],
+                                  category=a["category"], reasons=a["match_reason"])
+                             for a in resolve_actions(knowledge, query, pad_version, limit)]
+                memo[key] = dict(match="exact" if len(exact)==1 else "ambiguous" if exact else
+                                 "lexical" if items else "unresolved", candidates=items)
+                if include_schemas:
+                    for item in items:
+                        aid = item["action_id"]
+                        if aid not in schemas:
+                            info = inspect_schema(knowledge, aid, pad_version)
+                            schemas[aid] = {k: info[k] for k in ("automation_id", "route", "inputs",
+                                "parameters", "outputs", "version_comparison", "execution_eligible")}
+            matches.append(memo[key])
+    except PadError as exc:
+        return {"ok": False, "error": {"code": exc.code, "message": exc.message}}
+    except (OSError, KeyError, TypeError, ValueError):
+        return {"ok": False, "error": {"code": "KNOWLEDGE_BASE_INVALID"}}
+    return dict(ok=True, matches=matches, schemas=schemas, execution_authorized=False)
 
 
 @mcp.tool()
@@ -638,6 +971,27 @@ async def pad_intelligence_skills() -> dict:
     """List validated skill manifests and whether real runtime handlers are registered."""
     return {"ok": True, "skills": pad_orchestrator.skills.describe(),
             "note": "Registered handlers perform planning and coordination only; none grants PAD write or execution authority."}
+
+
+def configure_profile(service, profile):
+    """Filter SDK registration itself. Expert preserves the complete legacy interface."""
+    from pad_mcp.inspection import GROUPS
+    if profile == "expert":
+        return
+    if profile == "professional":
+        excluded = {"apply_ui_change", "get_screen", "inspect_control", "inspect_ui", "observe_pane"}
+    elif profile in {"discovery", "diagnostics"}:
+        allowed = {"inspection", "ui_navigation"} if profile == "discovery" else {"inspection"}
+        excluded = {name for group, names in GROUPS.items() if group not in allowed for name in names.split()}
+    else:
+        raise ValueError("Unknown PAD_MCP_PROFILE")
+    for name in sorted(excluded):
+        service.remove_tool("pad_" + name)
+
+
+import os
+TOOL_PROFILE = os.environ.get("PAD_MCP_PROFILE", "expert")
+configure_profile(mcp, TOOL_PROFILE)
 
 
 if __name__ == "__main__":

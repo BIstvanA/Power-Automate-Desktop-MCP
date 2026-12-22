@@ -2,11 +2,11 @@
 
 GROUPS = {
     "execution": "run_flow stop_flow restore_execution_eligibility",
-    "designer_change": ("apply_ui_change reopen_flow create_flow add_action save_flow verify_saved_draft "
+    "designer_change": ("apply_ui_change reopen_flow create_flow add_action batch_add_actions save_flow verify_saved_draft "
                         "create_flow_from_spec intelligence_author_flow author_catalog_action begin_discovered_action commit_discovered_action "
-                        "cancel_discovered_action"),
+                        "cancel_discovered_action continue_authoring_task create_subflow bind_native_predicate save_reopen_subflows"),
     "ui_navigation": "list_native_categories scan_action_library scan_native_action_batch show_my_flows",
-    "local_state": "connect disconnect refresh_action_catalog recover_action_dialog",
+    "local_state": "connect disconnect refresh_action_catalog recover_action_dialog prepare_authoring_task revise_authoring_task reconcile_authoring_task",
     "screenshot": "get_screen",
     "inspection": ("get_version get_installed_version list_windows get_status get_active_window "
                    "get_accessibility_tree inspect_control inspect_ui find_control get_flow_metadata "
@@ -14,7 +14,7 @@ GROUPS = {
                    "check_compatibility get_capabilities health_check list_authoring_actions "
                    "get_recovery_state list_console_flows inspect_action_dialog get_flow_actions "
                    "validate_flow get_execution_status search_native_actions read_test_outputs "
-                   "inspect_flow review_plan tool_inventory kb_search kb_get_action resolve_actions intelligence_plan intelligence_skills"),
+                   "inspect_flow compile_conjunction inspect_subflows review_plan tool_inventory kb_search kb_get_action discover_batch resolve_actions intelligence_plan intelligence_skills get_authoring_task list_authoring_tasks"),
 }
 
 
@@ -35,8 +35,21 @@ def inventory(tools, settings, schemas=False):
             "note": "Potential effects only. Per-call checks and confirmations still apply."}
 
 
+NATIVE_BLOCKS = {
+    "LanguageConstructs.If": ("If", "if"),
+    "If.File.IfFile": ("If file exists", "if"),
+    "If.Folder.IfFolderExists": ("If folder exists", "if"),
+    "LanguageConstructs.Loop": ("Loop", "loop"),
+    "LanguageConstructs.Foreach": ("For each", "for_each"),
+    "LanguageConstructs.While": ("Loop condition", "while"),
+    "LanguageConstructs.Switch": ("Switch", "switch"),
+    "LanguageConstructs.Block": ("On block error", "on_block_error"),
+}
+BLOCK_KINDS = {title.casefold(): kind for title, kind in NATIVE_BLOCKS.values()}
+
+
 def outline(snapshot):
-    """Report tentative English If and Loop blocks without exposing row details."""
+    """Report recognized English native blocks without exposing row details."""
     issues, rows, stack = [], [], []
     if not snapshot["complete_single_subflow"]:
         issues.append("incomplete_or_multiple_subflows")
@@ -62,12 +75,12 @@ def outline(snapshot):
             depth -= 1
         rows.append({"index": index, "action": title, "depth": depth,
                      "parent_index": stack[depth-1][0] if depth else None})
-        if label in {"if", "loop"}:
-            stack.append([index, False, label])
+        if label in BLOCK_KINDS:
+            stack.append([index, False, BLOCK_KINDS[label]])
     issues.extend(f"unclosed_{kind}:{i}" for i, _, kind in stack)
     return {"actions": rows, "visible_count": len(rows),
             "reported_count": snapshot["action_count"], "subflows": snapshot["subflow_count"],
             "error_count": snapshot["error_count"], "warnings": issues,
             "incomplete": bool(issues),
-            "note": "Heuristic English Loop/If/Else if/Else/End only. Other blocks and localized "
+            "note": "Heuristic based on recognized English block titles. Other blocks and localized "
                     "labels can invalidate nesting. Never use as authorization or validation."}

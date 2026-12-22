@@ -4,7 +4,7 @@ Connect an MCP client to the native Power Automate Desktop (PAD) console and
 designer on Windows. Search the action library, turn requirements into a plan,
 inspect an existing flow, and build and verify drafts through Windows UI Automation.
 
-**[58 MCP tools](#mcp-tool-directory) · [619 catalog actions](#action-catalog) · [8 PAD Intelligence handlers](#pad-intelligence)**
+**[71 MCP tools](#mcp-tool-directory) · [619 catalog actions](#action-catalog) · [8 PAD Intelligence handlers](#pad-intelligence)**
 
 [Quick start](#quick-start-from-source) · [Authoring guide](#supervised-authoring) · [Windows test evidence](#live-windows-tests) · [Roadmap](docs/NEXT.md)
 
@@ -78,22 +78,36 @@ The catalog includes native actions and connector records. Each record has an
 authoring route based on the evidence available for that action.
 
 Call `pad_list_authoring_actions(include_catalog=true, offset=0, limit=20)` to
-page through the registry. The default call lists the five semantic adapters.
+page through the registry. The default call returns the first 20 of the 200
+registered structured adapters; follow `next_offset` for subsequent pages.
 
 | Route | Records | How to use it |
 |---|---:|---|
-| Semantic | 5 | Use the structured adapter and its parameter checks. |
-| Native draft | 396 | Inspect the live dialog. 295 candidates have at least one uniquely labeled, supported input. |
-| Inspection required | 55 | Resolve missing dialog evidence before configuration. |
-| Manual | 163 | Blocked records or connectors requiring manual handling. |
+| Semantic | 200 | Five adapters have historical native verification. |
+| Native draft | 228 | Inspect the live dialog. |
+| Inspection required | 33 | Resolve missing dialog evidence before configuration. |
+| Manual | 158 | Blocked records or connectors requiring manual handling. |
 
 These routes describe available authoring paths. Required fields, defaults and
 conditional behavior remain unknown wherever the observations lack evidence.
 
-The five structured adapters are **Set variable**, **Wait**, **Get current date
-and time**, **Generate random number** and **Display message**. For other
-actions, use the catalog and live dialog tools to determine which fields can
-be configured in a supervised draft.
+The structured registry contains **200** actions, including five preserved live-tested
+adapters. Native Windows evidence is
+pending for the additions. Use `pad_author_catalog_action` as the supervised
+fallback for unsupported or insufficiently evidenced mappings.
+
+### Continue structured authoring
+
+Use `pad_prepare_authoring_task(spec)` to validate and retain a structured plan,
+then `pad_continue_authoring_task(task_id, confirm=true, max_actions=20)` to
+advance it. `pad_get_authoring_task(task_id)` returns progress without UIA.
+The plan stays on the server across calls; completed requests do not repeat
+native writes. Uncertain advances require reconciliation and cannot be replayed.
+
+Set `spec.verify_persistence=true` to request the existing save/close/reopen
+comparison for an authorized disposable `MCP_Test_` draft. Tasks default to memory. Use durable=true for Windows DPAPI checkpoints
+and never execute flows. See [contracts and migration](docs/MCP_TOOL_CONTRACTS.md)
+and [implementation evidence](docs/PHASE6_IMPLEMENTATION_REPORT.md).
 
 ### Find and inspect an action
 

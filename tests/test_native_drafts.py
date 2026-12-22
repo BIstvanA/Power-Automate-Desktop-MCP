@@ -96,6 +96,7 @@ def test_native_draft_save_checks_button_and_status_without_checkpoint():
         PadError("KB_VERIFICATION_REQUIRED","not semantic"))
     author._dialog=lambda root:None
     author._focus=lambda root:None
+    author._click=lambda root, target:target.invoke()
     author._snapshot=lambda root,meta:dict(current)
     author.checkpoints=SimpleNamespace(revoke=lambda name:None,
                                        record=lambda *args:pytest.fail("native draft must not checkpoint"))
@@ -132,7 +133,8 @@ def test_native_action_result_requires_exactly_one_expected_append():
             return object(),META,"Draft test"
         def _snapshot(self,root,meta):
             return self.live
-        def remember_native_draft(self,meta,flow):
+        def remember_native_draft(self,meta,flow,*,already_observed=False):
+            assert already_observed
             self.recorded.append(flow)
 
     old=[{"action":"Wait","native_label":"Wait"}]

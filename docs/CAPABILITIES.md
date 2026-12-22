@@ -2,7 +2,7 @@
 
 ## Engineering review
 
-The source server exposes 58 tools. Restart the source server to load changes.
+The source server exposes 71 tools in the expert profile. Restart the source server to load changes.
 Use `pad_intelligence_plan` and inspect `engineering_review` independently of
 the planner's success flag. Pass `plan.flow` to `pad_review_plan(flow, hwnd)`
 for a read-only comparison with an exact title and flat visible action order.
@@ -10,6 +10,12 @@ Pass the returned snapshot token as `compare_to` on a later review. The last
 32 digests are held in memory. Matching titles and visible actions cannot
 prove identity across reopen, hidden parameter equality or durable persistence.
 These snapshots cannot restore content.
+
+Structured authoring also supports optionally durable retained tasks through
+`pad_prepare_authoring_task`, `pad_continue_authoring_task` and
+`pad_get_authoring_task`. Optional `FlowSpec.verify_persistence` reuses the
+disposable save/reopen verifier. Protocol and mutation-fault coverage is mocked;
+no new live native verification is claimed. See [contracts](MCP_TOOL_CONTRACTS.md).
 
 | Phase | Source implementation | Evidence boundary |
 |---|---|---|
@@ -35,10 +41,9 @@ documented separately in LIVE_TEST_20261215.md. No live evidence is inferred
 from the inventory. See [architecture and test priorities](architecture/ENGINEERING_BASELINE.md).
 
 Call `pad_list_authoring_actions(include_catalog=true, offset=0, limit=20)` and
-advance offset by the page size. All 619 records have routes. Five use
-`pad_add_action`. 396 are native draft candidates based on recorded dialogs
-(295 have at least one uniquely labeled supported input). 55 need inspection
-and 163 are manual because of blocked evidence or connector IDs.
+advance offset by the page size. All 619 records have routes. The registry reports 200 structured entries,
+228 native draft candidates, 33 requiring inspection and 158 manual entries.
+Only five structured adapters have historical native verification.
 
 Use `pad_author_catalog_action(action_id="Folder.GetFiles")` for preview.
 For a native draft in an approved disposable designer, pass the exact observed
@@ -69,7 +74,7 @@ Offline coverage and mocked dispatch do not establish live behavior or execution
 | Native library navigation | Passive listing does not focus or alter controls; confirmed category scanning is separate from flow writes and never inserts actions |
 | Resumable structured plans | Same-session exact parameter prefix only; current process and complete visible inventory required; appends only remaining steps and never runs |
 | Full-catalog action intent resolution | Implemented for the bundled 619 indexed action records via `pad_resolve_actions`; ranked lexical discovery only, not execution authority |
-| All action parameter schemas and autonomous arbitrary action authoring | Not verified; five semantic adapters only |
+| All action parameter schemas and autonomous arbitrary action authoring | 200 registry adapters; 195 non-live-verified entries pending native Windows evidence |
 | Complex blocks, selector capture, subflows, native backup/restore, publish/import/export | Unsupported as semantic adapters |
 | Durable execution IDs/logs/debugging | Unsupported |
 
@@ -131,3 +136,50 @@ The planner discovers each operation separately, retains unresolved nodes and ca
 The existing five semantic adapters remain the only verified structured adapters. Other exact-identity actions can be handed to the existing native discovery/dialog workflow. No new semantic adapter is claimed.
 
 GitHub Actions run 31 passed on 2026-12-19: 154 tests passed, 2 skipped; the wheel built and installed outside the checkout, and all eight packaged core skills were discovered. This does not constitute a Windows PAD or portable executable verification.
+
+## Phase 2 structured adapter expansion
+
+The authoritative structured registry contains 63 entries: 33 preserved
+Phase 1 entries and 30 Phase 2 entries covering Excel, CSV/text files, data
+tables, text, datetime and list/folder operations. The 30 Phase 2 entries have
+typed semantic schemas, catalog/native IDs and mocked execution-path coverage;
+native compatibility remains pending until independently authorized Windows
+testing supplies live dialog and commit evidence.
+
+Unsupported supplied parameters and unmapped native controls fail before
+mutation. Launch Excel and Close Excel do not execute actions during authoring.
+No Phase 2 action is counted as native-, save/reopen- or runtime-verified.
+See [Phase 2 adapter coverage](PHASE2_STRUCTURED_ADAPTERS.md).
+
+## Phase 3 structured adapter expansion
+
+The authoritative structured registry now contains 93 entries: 33 preserved
+Phase 1 entries, 30 Phase 2 entries and 30 additional Phase 3 entries from the
+bundled catalog. Phase 3 covers text, variables, file conversion, folder and
+clipboard actions. Native compatibility remains pending for every Phase 3
+entry until disposable Windows dialog and commit evidence is independently
+observed. See [Phase 3 adapter coverage](PHASE3_STRUCTURED_ADAPTERS.md).
+
+## Phase 4 structured adapter expansion
+
+The authoritative structured registry now contains 123 entries: 93 preserved
+Phase 1–3 entries and 30 Phase 4 entries from the bundled catalog. Phase 4
+covers data-table and list reconciliation, file/folder, compression,
+cryptography, PDF and XML actions. Six Phase 4 entries remain blocked by missing
+native input or conditional-mapping evidence. Native verification remains
+pending for all Phase 4 entries. See [Phase 4 adapter coverage](PHASE4_STRUCTURED_ADAPTERS.md).
+
+## Phase 5 structured adapter expansion
+
+The authoritative structured registry now contains 200 entries. The 77 Phase 5
+entries cover native scripting, flow control, Azure/AWS/FTP, Outlook/Exchange,
+Excel/XML, browser/UIA, cryptography and related native PAD actions. Sensitive
+credential fields and unobserved controls remain fail-closed. See
+[Phase 5 adapter coverage](PHASE5_STRUCTURED_ADAPTERS.md).
+
+## 2026-12 native authoring reliability update
+
+- Native draft binding now accepts uniquely observed editable controls in the current PAD dialog, even if a historical KB record does not list a particular field. The action identity is still resolved against the KB; live controls determine binding kind.
+- Long native flows can be inventoried using a bounded UIA scroll traversal, and insertion can select a target using its global action index instead of its viewport position. Virtualized lists must still form an unambiguous complete inventory.
+- Configured local operation timeout is 90 seconds to accommodate slower Windows UIA calls; the system still reports uncertain mutations rather than blindly retrying.
+- These improvements are source-code and unit-test verified. Live PAD functionality and end-to-end arbitrary flow construction require testing in an interactive desktop session. Native drafts remain distinct from execution authorization.

@@ -10,7 +10,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from .knowledge import KnowledgeBase
-from .authoring import ADAPTERS
+from .authoring import ADAPTERS, ADAPTER_MATURITY
 
 _TOKEN = re.compile(r"[a-z0-9]+", re.I)
 
@@ -61,7 +61,8 @@ def classify_schema_status(action: Mapping[str, Any]) -> str:
 
 def _execution_status(action: Mapping[str, Any]) -> str:
     adapter = ADAPTERS.get(action.get("display_name"))
-    if adapter and action.get("pad_automation_id") == adapter[1]:
+    if (adapter and action.get("pad_automation_id") == adapter[1]
+            and ADAPTER_MATURITY.get(action.get("display_name")) == "native_verified"):
         return "verified_semantic_adapter"
     return "not_verified_for_execution"
 
@@ -76,7 +77,7 @@ def _version_compatibility(action: Mapping[str, Any], pad_version: str | None) -
     return "unknown"
 
 
-def _score(query_tokens: set[str], action: Mapping[str, Any]) -> tuple[float, list[str]]:
+def _terms(action):
     name = _tokens(action.get("display_name"))
     automation = _tokens(action.get("pad_automation_id"))
     category = _tokens(action.get("category_name"))
@@ -84,6 +85,11 @@ def _score(query_tokens: set[str], action: Mapping[str, Any]) -> tuple[float, li
     details = _tokens(_field_text(action))
     keywords = _tokens(" ".join(action.get("keywords") or []))
     all_terms = name | automation | category | description | details | keywords
+    return name, category, description, details - name - category - description, keywords, all_terms
+
+
+def _score(query_tokens, terms):
+    name, category, description, parameters, keywords, all_terms = terms
     matched = query_tokens & all_terms
     if not matched:
         return 0.0, []
@@ -91,7 +97,7 @@ def _score(query_tokens: set[str], action: Mapping[str, Any]) -> tuple[float, li
     name_hits = query_tokens & name
     category_hits = query_tokens & category
     description_hits = query_tokens & description
-    parameter_hits = query_tokens & (details - name - category - description)
+    parameter_hits = query_tokens & parameters
     keyword_hits = query_tokens & keywords
     score = (
         0.40 * len(name_hits) / max(1, len(query_tokens))
@@ -138,6 +144,10 @@ def resolve_actions(
     if (len(indexed) != len(details) or len(by_id) != len(details)
             or len(set(index_ids)) != len(index_ids) or set(index_ids) != set(detail_ids)):
         raise ValueError("Action index/detail count mismatch, missing IDs or duplicate action IDs")
+    cached = getattr(knowledge_base, "_ranking_index", None)
+    if cached is None or cached[0] is not details or cached[1] is not indexed:
+        cached = (details, indexed, {key: _terms(item) for key, item in by_id.items()})
+        knowledge_base._ranking_index = cached
     query_tokens = _tokens(user_request)
     candidates: list[dict[str, Any]] = []
     for row in indexed:
@@ -154,7 +164,7 @@ def resolve_actions(
         detail_category = action.get("category_name")
         if indexed_category and detail_category and indexed_category != detail_category:
             raise ValueError(f"Conflicting action category for KB action {row.get('action_id')}")
-        score, reasons = _score(query_tokens, action)
+        score, reasons = _score(query_tokens, cached[2][row["action_id"]])
         if score <= 0:
             continue
         version_status = _version_compatibility(action, pad_version)

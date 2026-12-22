@@ -27,6 +27,17 @@ def test_partial():
                                   "branch_after_else:4", "unclosed_if:2"]
 
 
+def test_native_folder_file_and_error_blocks():
+    report = outline(sample([
+        "If folder exists", "Stop flow", "End", "On block error", "For each",
+        "If file exists", "Next loop", "End", "End", "End",
+    ]))
+    assert not report["incomplete"]
+    assert [row["parent_index"] for row in report["actions"]] == [
+        None, 1, None, None, 4, 5, 6, 5, 4, None,
+    ]
+
+
 def test_registry():
     result = asyncio.run(server.pad_tool_inventory(True))
     assert result["count"] == len(asyncio.run(server.mcp.list_tools()))

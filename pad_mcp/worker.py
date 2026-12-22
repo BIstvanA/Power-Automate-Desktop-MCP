@@ -6,7 +6,16 @@ import json
 from uuid import uuid4
 from datetime import datetime, timezone
 from collections import Counter
+from time import perf_counter
+from enum import Enum
 from .models import PadError
+
+class OperationCategory(str, Enum):
+    NATIVE = "native"
+    PERSISTENCE = "persistence"
+
+# Compatibility for existing internal callers; new callers can declare the category.
+PERSISTENCE_OPERATIONS = {"save_flow", "verify_saved_draft", "reopen_flow", "plan_save"}
 
 class Worker:
     def __init__(self, settings, log):
@@ -14,6 +23,7 @@ class Worker:
         self.quarantined = False
         self.session = uuid4().hex
         self.outcomes = Counter()
+        self.timings = Counter()
         self.lock = asyncio.Lock()
         self.pool = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix="PAD-UIA", initializer=self._init)
 
@@ -52,14 +62,19 @@ class Worker:
         emit = self.log.info if outcome == "returned" else self.log.warning
         emit("%s", json.dumps(event))
 
-    async def call(self, operation, fn, *args):
+    async def call(self, operation, fn, *args, category=None):
+        category = OperationCategory(category or (
+            OperationCategory.PERSISTENCE if operation in PERSISTENCE_OPERATIONS else OperationCategory.NATIVE))
+        queued = perf_counter()
         async with self.lock:
+            self.timings["queue_seconds"] += perf_counter() - queued
             if self.quarantined:
                 return {"ok": False, "error": {"code": "QUARANTINED", "message": "Native operation timed out. Inspect PAD and restart this server; do not retry blindly."}}
+            started = perf_counter()
             future = asyncio.get_running_loop().run_in_executor(self.pool, self._native, fn, args)
             try:
                 timeout = self.settings.operation_timeout_seconds
-                if operation in {"save_flow", "verify_saved_draft", "reopen_flow"}:
+                if category == OperationCategory.PERSISTENCE:
                     timeout = max(timeout, self.settings.persistence_timeout_seconds)
                 result = await asyncio.wait_for(asyncio.shield(future), timeout)
                 self.event(operation, "returned")
@@ -77,3 +92,6 @@ class Worker:
             except Exception as exc:
                 self.event(operation, "failed", type(exc).__name__)
                 return {"ok": False, "error": {"code": "NATIVE_ERROR", "message": "Native call failed; UI state may have changed. Re-inspect before retrying."}}
+            finally:
+                self.timings["calls"] += 1
+                self.timings["elapsed_seconds"] += perf_counter() - started

@@ -33,3 +33,12 @@ version = {attr = "pad_mcp.__version__"}
 [tool.setuptools.package-data]
 pad_mcp = ["compatibility.json"]
 pad_intelligence = ["skill_assets/skills.json"]
+
+# Only read-only knowledge used by the source server; no portable binaries or flows.
+[tool.setuptools.data-files]
+"share/power-automate-mcp/PAD_KnowledgeBase/00_project" = ["releases/PowerAutomateMCP/PAD_KnowledgeBase/00_project/PROJECT_STATE.json"]
+"share/power-automate-mcp/PAD_KnowledgeBase/11_index" = ["releases/PowerAutomateMCP/PAD_KnowledgeBase/11_index/SEARCH_INDEX.json"]
+"share/power-automate-mcp/PAD_KnowledgeBase/04_actions" = ["releases/PowerAutomateMCP/PAD_KnowledgeBase/04_actions/PAD_ACTIONS_UNIFIED_COLLECTION.json"]
+"share/power-automate-mcp/PAD_KnowledgeBase/04_selectors" = ["releases/PowerAutomateMCP/PAD_KnowledgeBase/04_selectors/SELECTOR_INDEX.json"]
+"share/power-automate-mcp/PAD_KnowledgeBase/05_syntax" = ["releases/PowerAutomateMCP/PAD_KnowledgeBase/05_syntax/PAD_SYNTAX_REFERENCE.json"]
+"share/power-automate-mcp/PAD_KnowledgeBase/05_conditional_parameters" = ["releases/PowerAutomateMCP/PAD_KnowledgeBase/05_conditional_parameters/PAD_PHASE_05_UNIFIED_COLLECTION.json"]
